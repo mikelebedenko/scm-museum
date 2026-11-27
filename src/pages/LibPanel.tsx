@@ -153,6 +153,9 @@ export function LibPanel(p: Props) {
               { value: "text", label: "Текст" },
             ]}
           />
+          <IconButton className="lib-filter-btn" aria-label="Фільтри">
+            <Icon n="filter" s={20} />
+          </IconButton>
         </div>
         {shown.length === 0 ? (
           <p className="lib-hint">{empty}</p>
