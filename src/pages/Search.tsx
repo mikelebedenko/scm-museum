@@ -221,9 +221,6 @@ export default function Search() {
                 {fmt(s)} – {fmt(e)}
               </span>
             </Tip>
-            <Tip text="Збіг із запитом">
-              <span className="hit-score">{h.score}%</span>
-            </Tip>
           </span>
           <div className="hit-actions">
             <Button size="sm" onClick={open}>

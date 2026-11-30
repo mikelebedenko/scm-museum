@@ -254,7 +254,6 @@
 .lib-story.hit.is-text { grid-template-columns: minmax(0, 1fr); }
 .hit-body { gap: var(--space-2); }
 .hit-actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.hit-score { padding: var(--space-half) var(--space-2); border-radius: var(--radius-pill); background: var(--color-surface-3); color: var(--color-text-muted); font-size: var(--fs-sm); font-weight: var(--fw-medium); }
 
 /* текстова картка матеріалу: значок ліворуч, текст вирівняний */
 .lib-story.is-mat-text { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); }
