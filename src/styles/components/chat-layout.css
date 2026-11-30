@@ -455,12 +455,5 @@
 /* широкий drawer: вміст по центру з комфортною шириною читання */
 .drawer .lib-detail { width: 100%; max-width: 56rem; margin-inline: auto; }
 .drawer { border-radius: var(--radius-xl) 0 0 var(--radius-xl); }
-.drawer-head { width: 100%; max-width: 80rem; margin-inline: auto; }
+.drawer-head { width: 100%; max-width: 56rem; margin-inline: auto; }
 .drawer-head h3:first-child { margin-left: 0; }
-
-/* широкий екран: дві колонки — медіа зліва, інфо та матеріали справа; вузький — одна колонка */
-@media (min-width: 40rem) {
-  .drawer .lib-detail { max-width: 80rem; grid-template-columns: minmax(0, 1fr) clamp(15rem, 34%, 22rem); column-gap: var(--space-6); align-items: start; }
-  .drawer .lib-detail > :first-child { grid-column: 1; grid-row: 1 / span 20; }
-  .drawer .lib-detail > :not(:first-child) { grid-column: 2; }
-}
