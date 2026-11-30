@@ -88,7 +88,7 @@ export function LibPanel(p: Props) {
   useEffect(() => {
     if (stack.length === 0) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setStack((s) => s.slice(0, -1))
+      if (e.key === "Escape") setStack([])
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
@@ -122,6 +122,7 @@ export function LibPanel(p: Props) {
     setType("all")
   }
   const closeTop = () => setStack((s) => s.slice(0, -1))
+  const closeAll = () => setStack([])
   const replaceTop = (n: Nav) => setStack((s) => [...s.slice(0, -1), n])
   const play = (id: string, text = false) =>
     setStack((s) => [...s, { v: "play", id, text, prev: nav }])
@@ -810,27 +811,31 @@ export function LibPanel(p: Props) {
           </Button>
         </div>
       )}
-      {stack.map((d, i) => (
-        <div key={i} className="drawer-layer" style={{ "--depth": stack.length - 1 - i } as React.CSSProperties}>
-          <button className="drawer-backdrop" aria-label="Закрити" onClick={closeTop} />
-          <section className="drawer" role="dialog" aria-label={d.v === "story" ? "Історія" : "Матеріал"}>
-            <header className="drawer-head">
-              {i > 0 && (
-                <IconButton aria-label="Назад" onClick={closeTop}>
-                  <Icon n="back" s={20} />
+      {stack.length > 0 && (() => {
+        const i = stack.length - 1
+        const d = stack[i]
+        return (
+          <div className="drawer-layer">
+            <button className="drawer-backdrop" aria-label="Закрити" onClick={closeAll} />
+            <section className="drawer" role="dialog" aria-label={d.v === "story" ? "Історія" : "Матеріал"}>
+              <header className="drawer-head">
+                {i > 0 && (
+                  <IconButton aria-label="Назад" onClick={closeTop}>
+                    <Icon n="back" s={20} />
+                  </IconButton>
+                )}
+                <h3>{i > 0 && d.v === "play" ? story(storyOf(d.id)).title : "Історія"}</h3>
+                <IconButton aria-label="Закрити" onClick={closeAll}>
+                  <Icon n="close" s={20} />
                 </IconButton>
-              )}
-              <h3>{i > 0 && d.v === "play" ? story(storyOf(d.id)).title : "Історія"}</h3>
-              <IconButton aria-label="Закрити" onClick={closeTop}>
-                <Icon n="close" s={20} />
-              </IconButton>
-            </header>
-            <div className="drawer-body">
-              {d.v === "story" ? renderStory(d) : d.v === "play" ? renderPlay(d) : null}
-            </div>
-          </section>
-        </div>
-      ))}
+              </header>
+              <div key={`${i}:${d.v === "story" ? d.id : d.v === "play" ? `${d.id}:${d.text}` : ""}`} className="drawer-body">
+                {d.v === "story" ? renderStory(d) : d.v === "play" ? renderPlay(d) : null}
+              </div>
+            </section>
+          </div>
+        )
+      })()}
     </aside>
   )
 }
