@@ -22,8 +22,6 @@ import {
   mat,
   fragStart,
   fragEnd,
-  fragQuote,
-  fragWho,
   stories,
   storyCover,
   storyMedia,
@@ -227,9 +225,6 @@ export default function Search() {
               <span className="hit-score">{h.score}%</span>
             </Tip>
           </span>
-          <p className="hit-quote">
-            <b>{fragWho(f)}:</b> «{fragQuote(f)}»
-          </p>
           <div className="hit-actions">
             <Button size="sm" onClick={open}>
               <Icon n="play" s={12} fill />

@@ -33,8 +33,6 @@
 .hits { display: grid; gap: var(--space-3); }
 .hit-body { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
 .hit-body h3 { font: var(--type-h4); }
-.hit-quote { padding-left: var(--space-3); border-left: var(--border-width-thick) solid var(--color-border-strong); font: var(--type-body-sm); font-style: italic; color: var(--color-text-muted); }
-.hit-quote b { font-style: normal; font-weight: var(--fw-medium); color: var(--color-accent); }
 .hit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .ib.bad.on { color: var(--color-danger); }
 
@@ -255,11 +253,8 @@
 .lib-story.hit { grid-template-columns: var(--hit-thumb-width) minmax(0, 1fr); gap: var(--space-4); padding: var(--space-3); }
 .lib-story.hit.is-text { grid-template-columns: minmax(0, 1fr); }
 .hit-body { gap: var(--space-2); }
-.hit-quote { position: relative; padding-left: var(--space-3); border-left: var(--border-width-thick) solid var(--color-border-strong); color: var(--color-text-muted); font-style: italic; font-size: var(--fs-base); line-height: var(--lh-relaxed); }
-.hit-quote b { font-style: normal; font-weight: var(--fw-medium); color: var(--color-accent); }
 .hit-actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .hit-score { padding: var(--space-half) var(--space-2); border-radius: var(--radius-pill); background: var(--color-surface-3); color: var(--color-text-muted); font-size: var(--fs-sm); font-weight: var(--fw-medium); }
-.lib-story-body p.hit-quote { -webkit-line-clamp: 5; }
 
 /* текстова картка матеріалу: значок ліворуч, текст вирівняний */
 .lib-story.is-mat-text { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); }
