@@ -180,7 +180,10 @@ export default function Search() {
     const e = fragEnd(f)
     const key = `${m.id}:${f.id}`
     const fav = data.favs.includes(mm.storyId)
-    const open = () => setPlayReq({ id: mm.id, t: s, e, n: Date.now() })
+    const open = () => {
+      setLibOpen(true)
+      setPlayReq({ id: mm.id, t: s, e, n: Date.now() })
+    }
     return (
       <article
         key={h.fid}
