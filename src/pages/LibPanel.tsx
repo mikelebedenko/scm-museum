@@ -70,6 +70,8 @@ export function LibPanel(p: Props) {
   const act = useActions()
   const status = state.settings.storyStatus
   const [nav, setNav] = useState<Nav>({ v: "menu" })
+  /* стек drawer-ів: історія → матеріал (відео/текст) поверх */
+  const [stack, setStack] = useState<Nav[]>([])
   const [type, setType] = useState<TypeFilter>("all")
   const [sheet, setSheet] = useState(false)
   /* прикріплені аудіофайли до історій (лише в межах сесії, без збереження) */
@@ -78,15 +80,19 @@ export function LibPanel(p: Props) {
 
   useEffect(() => {
     if (p.playReq)
-      setNav({
-        v: "play",
-        id: p.playReq.id,
-        text: false,
-        t: p.playReq.t,
-        e: p.playReq.e,
-        prev: { v: "menu" },
-      })
+      setStack([
+        { v: "story", id: materials.find((m) => m.id === p.playReq!.id)!.storyId, prev: { v: "menu" } },
+        { v: "play", id: p.playReq.id, text: false, t: p.playReq.t, e: p.playReq.e, prev: { v: "menu" } },
+      ])
   }, [p.playReq])
+  useEffect(() => {
+    if (stack.length === 0) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setStack((s) => s.slice(0, -1))
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [stack.length])
   useEffect(() => {
     if (!p.selSummary) setSheet(false)
   }, [p.selSummary])
@@ -115,9 +121,11 @@ export function LibPanel(p: Props) {
     setNav(n)
     setType("all")
   }
+  const closeTop = () => setStack((s) => s.slice(0, -1))
+  const replaceTop = (n: Nav) => setStack((s) => [...s.slice(0, -1), n])
   const play = (id: string, text = false) =>
-    setNav({ v: "play", id, text, prev: nav })
-  const openStory = (id: string) => setNav({ v: "story", id, prev: nav })
+    setStack((s) => [...s, { v: "play", id, text, prev: nav }])
+  const openStory = (id: string) => setStack((s) => [...s, { v: "story", id, prev: nav }])
 
   const storyOf = (mediaId: string) =>
     materials.find((m) => m.id === mediaId)!.storyId
@@ -262,7 +270,7 @@ export function LibPanel(p: Props) {
     const range = `${fmt(fragStart(f))} – ${fmt(fragEnd(f))}`
     const open = () => {
       setSheet(false)
-      setNav({ v: "play", id: m.id, text: false, t: fragStart(f), e: fragEnd(f), prev: nav })
+      setStack((s) => [...s, { v: "play", id: m.id, text: false, t: fragStart(f), e: fragEnd(f), prev: nav }])
     }
     return (
       <article className={`lib-story is-${kind} is-picked`}>
@@ -401,42 +409,13 @@ export function LibPanel(p: Props) {
     </button>
   )
 
-  let title = "Бібліотека"
-  let body: React.ReactNode = null
-  if (nav.v === "all") {
-    title = "Усі історії"
-    body = <StoryRows ids={allIds} empty="Історій немає." />
-  } else if (nav.v === "favs") {
-    title = "Вибрані історії"
-    body = <StoryRows ids={favIds} empty="Позначайте історії зірочкою — вони з’являться тут." />
-  } else if (nav.v === "tags") {
-    title = "Список тегів"
-    body = (
-      <>
-        {data.tags.length === 0 ? (
-          <p className="lib-hint">Тегів ще немає.</p>
-        ) : (
-          <nav className="side-nav lib-menu">
-            {data.tags.map((t) => (
-              <button key={t.id} onClick={() => go({ v: "tag", id: t.id })}>
-                <Icon n="tag" s={24} />
-                <span className="lbl">{t.name}</span>
-                <small>{tagCount(t.id)}</small>
-              </button>
-            ))}
-          </nav>
-        )}
-        <LinkButton onClick={p.onManageTags}>Керувати тегами</LinkButton>
-      </>
-    )
-  } else if (nav.v === "story") {
-    const st = story(nav.id)
-    const cover = storyCover(nav.id)
-    const media = storyMedia(nav.id)
-    const fav = data.favs.includes(nav.id)
+  const renderStory = (d: Extract<Nav, { v: "story" }>): React.ReactNode => {
+    const st = story(d.id)
+    const cover = storyCover(d.id)
+    const media = storyMedia(d.id)
+    const fav = data.favs.includes(d.id)
     const genre = genreOf(st.tags)
-    title = "Історія"
-    body = (
+    return (
       <div className="lib-detail">
         {cover.kind === "video" && (
           <button className="lib-hero" onClick={() => play(cover.id)} aria-label="Відтворити">
@@ -499,7 +478,7 @@ export function LibPanel(p: Props) {
           </p>
         </div>
         <div className="lib-actions">
-          <Button onClick={() => act.toggleFav(nav.id)}>
+          <Button onClick={() => act.toggleFav(d.id)}>
             <Icon n="star" s={14} fill={fav} />
             {fav ? "У вибраному" : "Додати до вибраного"}
           </Button>
@@ -512,7 +491,10 @@ export function LibPanel(p: Props) {
               <button
                 key={t}
                 className="chip lib-tag"
-                onClick={() => setNav({ v: "systag", name: t, prev: nav })}
+                onClick={() => {
+                  setStack([])
+                  setNav({ v: "systag", name: t, prev: nav })
+                }}
               >
                 {t}
               </button>
@@ -527,14 +509,14 @@ export function LibPanel(p: Props) {
         {(() => {
           const extra = media.slice(1)
           const showTr = st.hasText && cover.kind !== "text"
-          const files = attached[nav.id] ?? []
+          const files = attached[d.id] ?? []
           const addFile = (f?: File) => {
             if (!f) return
-            setAttached((a) => ({ ...a, [nav.id]: [...(a[nav.id] ?? []), { name: f.name, size: f.size, url: URL.createObjectURL(f) }] }))
+            setAttached((a) => ({ ...a, [d.id]: [...(a[d.id] ?? []), { name: f.name, size: f.size, url: URL.createObjectURL(f) }] }))
           }
           const removeFile = (url: string) => {
             URL.revokeObjectURL(url)
-            setAttached((a) => ({ ...a, [nav.id]: (a[nav.id] ?? []).filter((x) => x.url !== url) }))
+            setAttached((a) => ({ ...a, [d.id]: (a[d.id] ?? []).filter((x) => x.url !== url) }))
           }
           return (
             <>
@@ -580,11 +562,12 @@ export function LibPanel(p: Props) {
         })()}
       </div>
     )
-  } else if (nav.v === "play") {
-    const cur = nav
+  }
+
+  const renderPlay = (d: Extract<Nav, { v: "play" }>): React.ReactNode => {
+    const cur = d
     const st = story(storyOf(cur.id))
-    title = "Історія"
-    body = (
+    return (
       <div className="lib-detail">
         <Media
           key={`${cur.id}:${cur.text}:${cur.t ?? 0}`}
@@ -595,7 +578,7 @@ export function LibPanel(p: Props) {
           textOnly={cur.text}
           selected={p.storySel.includes(st.id)}
           onToggleSelected={() => p.onToggleStory(st.id)}
-          onClose={back}
+          onClose={closeTop}
         />
         {(() => {
           const all = storyMedia(st.id)
@@ -613,17 +596,47 @@ export function LibPanel(p: Props) {
                   <MatCard
                     key={m.id}
                     m={m}
-                    onOpen={() => setNav({ ...cur, id: m.id, text: false })}
+                    onOpen={() => replaceTop({ ...cur, id: m.id, text: false })}
                   />
                 ))}
                 {showTr && (
-                  <MatCard m={all[0]} asText onOpen={() => setNav({ ...cur, text: true })} />
+                  <MatCard m={all[0]} asText onOpen={() => replaceTop({ ...cur, text: true })} />
                 )}
               </div>
             </>
           )
         })()}
       </div>
+    )
+  }
+
+  let title = "Бібліотека"
+  let body: React.ReactNode = null
+  if (nav.v === "all") {
+    title = "Усі історії"
+    body = <StoryRows ids={allIds} empty="Історій немає." />
+  } else if (nav.v === "favs") {
+    title = "Вибрані історії"
+    body = <StoryRows ids={favIds} empty="Позначайте історії зірочкою — вони з’являться тут." />
+  } else if (nav.v === "tags") {
+    title = "Список тегів"
+    body = (
+      <>
+        {data.tags.length === 0 ? (
+          <p className="lib-hint">Тегів ще немає.</p>
+        ) : (
+          <nav className="side-nav lib-menu">
+            {data.tags.map((t) => (
+              <button key={t.id} onClick={() => go({ v: "tag", id: t.id })}>
+                <Icon n="tag" s={24} />
+                <span className="lbl">{t.name}</span>
+                <small>{tagCount(t.id)}</small>
+              </button>
+            ))}
+          </nav>
+        )}
+        <LinkButton onClick={p.onManageTags}>Керувати тегами</LinkButton>
+      </>
     )
   } else if (nav.v === "systag") {
     title = nav.name
@@ -793,6 +806,22 @@ export function LibPanel(p: Props) {
           </Button>
         </div>
       )}
+      {stack.map((d, i) => (
+        <div key={i} className="drawer-layer" style={{ "--depth": stack.length - 1 - i } as React.CSSProperties}>
+          <button className="drawer-backdrop" aria-label="Закрити" onClick={closeTop} />
+          <section className="drawer" role="dialog" aria-label={d.v === "story" ? "Історія" : "Матеріал"}>
+            <header className="drawer-head">
+              <h3>{d.v === "story" ? "Історія" : "Матеріал"}</h3>
+              <IconButton aria-label="Закрити" onClick={closeTop}>
+                <Icon n="close" s={20} />
+              </IconButton>
+            </header>
+            <div className="drawer-body">
+              {d.v === "story" ? renderStory(d) : d.v === "play" ? renderPlay(d) : null}
+            </div>
+          </section>
+        </div>
+      ))}
     </aside>
   )
 }
