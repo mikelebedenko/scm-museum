@@ -438,3 +438,16 @@
 .drawer-head h3 { margin: 0; font: var(--type-h3); }
 .drawer-body { flex: 1; min-height: 0; overflow: auto; }
 @keyframes drawer-in { from { opacity: 0; transform: translateX(var(--space-6)); } to { opacity: 1; transform: none; } }
+
+/* drawer: однакові поля для всього вмісту, легка смуга прокрутки, спокійніша ієрархія */
+.drawer-head h3 { flex: 1; min-width: 0; margin-left: var(--space-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drawer-head > button:first-child + h3 { margin-left: var(--space-2); }
+.drawer-head h3:first-child { margin-left: 0; }
+.drawer-body { scrollbar-width: thin; scrollbar-color: var(--color-border-strong) transparent; scrollbar-gutter: stable; }
+.drawer .lib-detail { padding: 0 var(--space-4) var(--space-6); }
+.drawer .lib-detail > :is(.lib-detail-head, .lib-hint, .chips, .lib-quote-wrap, .lib-subhead) { padding-inline: 0; }
+.drawer .lib-detail > .lib-sep { display: none; }
+.drawer .lib-subhead { margin-top: var(--space-4); font: var(--type-h4); color: var(--color-text-muted); }
+.lib-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
+.lib-title-row h3 { flex: 1; min-width: 0; }
+.lib-title-row .ib { flex: none; }

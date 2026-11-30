@@ -462,7 +462,17 @@ export function LibPanel(p: Props) {
           </button>
         )}
         <div className="lib-detail-head">
-          <h3>{st.title}</h3>
+          <div className="lib-title-row">
+            <h3>{st.title}</h3>
+            <IconButton
+              className="fav"
+              active={fav}
+              aria-label={fav ? "Видалити з вибраного" : "Додати до вибраного"}
+              onClick={() => act.toggleFav(d.id)}
+            >
+              <Icon n="star" s={20} fill={fav} />
+            </IconButton>
+          </div>
           <p className="lib-meta">
             {cover.kind === "text" && genre ? (
               <span className="lib-genre">{genre}</span>
@@ -476,12 +486,6 @@ export function LibPanel(p: Props) {
             {cover.duration > 0 && ` · ${fmt(cover.duration)}`}
             {cover.kind === "text" && cover.readMin ? ` · ${cover.readMin} хв читання` : ""}
           </p>
-        </div>
-        <div className="lib-actions">
-          <Button onClick={() => act.toggleFav(d.id)}>
-            <Icon n="star" s={14} fill={fav} />
-            {fav ? "У вибраному" : "Додати до вибраного"}
-          </Button>
         </div>
         <p className="lib-hint">{st.summary}</p>
         <div className="chips">
@@ -811,7 +815,12 @@ export function LibPanel(p: Props) {
           <button className="drawer-backdrop" aria-label="Закрити" onClick={closeTop} />
           <section className="drawer" role="dialog" aria-label={d.v === "story" ? "Історія" : "Матеріал"}>
             <header className="drawer-head">
-              <h3>{d.v === "story" ? "Історія" : "Матеріал"}</h3>
+              {i > 0 && (
+                <IconButton aria-label="Назад" onClick={closeTop}>
+                  <Icon n="back" s={20} />
+                </IconButton>
+              )}
+              <h3>{i > 0 && d.v === "play" ? story(storyOf(d.id)).title : "Історія"}</h3>
               <IconButton aria-label="Закрити" onClick={closeTop}>
                 <Icon n="close" s={20} />
               </IconButton>
