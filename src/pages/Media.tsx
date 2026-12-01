@@ -1,3 +1,4 @@
+import { Tabs } from "../components/Tabs"
 import { LinkButton } from "../components/LinkButton"
 import { Button } from "../components/Button"
 import { Chip } from "../components/Chip"
@@ -51,6 +52,7 @@ export default function Media({
   const [speed, setSpeed] = useState(1)
   const [sub, setSub] = useState<"off" | "uk" | "en">("uk")
   const [subMenu, setSubMenu] = useState(false)
+  const [tab, setTab] = useState<"tr" | "info">("tr")
   const cur = useRef<HTMLButtonElement>(null)
   const dur = m?.duration ?? 1
 
@@ -415,7 +417,17 @@ export default function Media({
             </div>
           </section>
           <section className={`mright ${textual ? "is-text" : ""}`}>
-            {textual ? (
+            {!textual && (
+              <Tabs
+                value={tab}
+                onChange={setTab}
+                options={[
+                  { value: "tr", label: "Транскрипція" },
+                  { value: "info", label: "Метадані й теги" },
+                ]}
+              />
+            )}
+            {tab === "tr" || textual ? (
               <div className="trans">
                 {m.segments.map((s, i) => (
                   <button
@@ -430,7 +442,6 @@ export default function Media({
                     }}
                   >
                     {!textual && <time>{fmt(s.s)}</time>}
-                    <b>{s.who}</b>
                     <span>{s.uk}</span>
                   </button>
                 ))}
