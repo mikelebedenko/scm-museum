@@ -451,9 +451,6 @@
 .drawer .lib-detail > :is(.lib-detail-head, .lib-hint, .chips, .lib-quote-wrap, .lib-subhead) { padding-inline: 0; }
 .drawer .lib-detail > .lib-sep { display: none; }
 .drawer .lib-subhead { margin-top: var(--space-4); font: var(--type-h4); color: var(--color-text-muted); }
-.lib-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
-.lib-title-row h3 { flex: 1; min-width: 0; }
-.lib-title-row .ib { flex: none; }
 
 /* широкий drawer: вміст по центру з комфортною шириною читання */
 .drawer .lib-detail { width: 100%; max-width: 56rem; margin-inline: auto; }

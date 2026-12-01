@@ -463,17 +463,6 @@ export function LibPanel(p: Props) {
           </button>
         )}
         <div className="lib-detail-head">
-          <div className="lib-title-row">
-            <h3>{st.title}</h3>
-            <IconButton
-              className="fav"
-              active={fav}
-              aria-label={fav ? "Видалити з вибраного" : "Додати до вибраного"}
-              onClick={() => act.toggleFav(d.id)}
-            >
-              <Icon n="star" s={20} fill={fav} />
-            </IconButton>
-          </div>
           <p className="lib-meta">
             {cover.kind === "text" && genre ? (
               <span className="lib-genre">{genre}</span>
@@ -825,6 +814,19 @@ export function LibPanel(p: Props) {
                   </IconButton>
                 )}
                 <h3>{d.v === "play" ? story(storyOf(d.id)).title : d.v === "story" ? story(d.id).title : "Історія"}</h3>
+                {d.v === "story" && (() => {
+                  const fav = data.favs.includes(d.id)
+                  return (
+                    <IconButton
+                      className="fav"
+                      active={fav}
+                      aria-label={fav ? "Видалити з вибраного" : "Додати до вибраного"}
+                      onClick={() => act.toggleFav(d.id)}
+                    >
+                      <Icon n="star" s={20} fill={fav} />
+                    </IconButton>
+                  )
+                })()}
                 <IconButton aria-label="Закрити" onClick={closeAll}>
                   <Icon n="close" s={20} />
                 </IconButton>
