@@ -433,7 +433,7 @@
 /* drawer-и: історія → матеріал поверх; кожен наступний зверху, попередні виглядають зліва */
 .drawer-layer { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; justify-content: flex-end; }
 .drawer-backdrop { position: absolute; inset: 0; border: 0; padding: 0; background: color-mix(in srgb, var(--color-bg) 55%, transparent); cursor: default; animation: sheet-fade var(--duration-base) ease-out; }
-.drawer { position: relative; display: flex; flex-direction: column; width: calc(100% - var(--space-14)); height: 100%; margin-right: calc(var(--depth, 0) * var(--space-6)); background: var(--color-surface-1); border-left: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-md); animation: drawer-in var(--duration-base) ease-out; }
+.drawer { position: relative; display: flex; flex-direction: column; width: min(58rem, calc(100% - var(--space-14))); height: 100%; margin-right: calc(var(--depth, 0) * var(--space-6)); background: var(--color-surface-1); border-left: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-md); animation: drawer-in var(--duration-base) ease-out; }
 .drawer-head { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: var(--control-lg); padding: var(--space-3) var(--space-4); }
 .drawer-head h3 { margin: 0; font: var(--type-h3); }
 .drawer-body { flex: 1; min-height: 0; overflow: auto; }
@@ -453,9 +453,9 @@
 .lib-title-row .ib { flex: none; }
 
 /* широкий drawer: вміст по центру з комфортною шириною читання */
-.drawer .lib-detail { width: 100%; max-width: 76rem; margin-inline: auto; }
+.drawer .lib-detail { width: 100%; max-width: 56rem; margin-inline: auto; }
 .drawer .lib-hero { width: 100%; max-height: 56vh; }
 .drawer .stage { width: 100%; max-height: 56vh; }
 .drawer { border-radius: var(--radius-xl) 0 0 var(--radius-xl); }
-.drawer-head { width: 100%; max-width: 76rem; margin-inline: auto; }
+.drawer-head { width: 100%; max-width: 56rem; margin-inline: auto; }
 .drawer-head h3:first-child { margin-left: 0; }
