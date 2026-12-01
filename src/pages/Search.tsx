@@ -46,6 +46,7 @@ export default function Search() {
   const [hist, setHist] = useState(false)
   const [hq, setHq] = useState("")
   const end = useRef<HTMLDivElement>(null)
+  const scrollRef = useRef<HTMLDivElement>(null)
   const userRef = useRef<HTMLDivElement>(null)
   const [type, setType] = useState<"all" | "audio" | "video">("all")
   const [lang, setLang] = useState<string[]>([])
@@ -72,6 +73,16 @@ export default function Search() {
   }, [chat?.msgs.length, busy])
 
   const taRef = useRef<HTMLTextAreaElement>(null)
+  // ширина смуги прокрутки: поле запиту вирівнюється з картками
+  useEffect(() => {
+    const el = scrollRef.current
+    if (!el) return
+    const sync = () => el.parentElement?.style.setProperty("--sbw", `${el.offsetWidth - el.clientWidth}px`)
+    sync()
+    const ro = new ResizeObserver(sync)
+    ro.observe(el)
+    return () => ro.disconnect()
+  })
   const newChat = () => {
     setView("chat")
     setTimeout(() => taRef.current?.focus(), 50)
@@ -404,7 +415,7 @@ export default function Search() {
           />
         ) : (
           <>
-            <div className="chat-scroll">
+            <div className="chat-scroll" ref={scrollRef}>
               <div className="chat-col">
                 {empty ? (
                   <div className="home">

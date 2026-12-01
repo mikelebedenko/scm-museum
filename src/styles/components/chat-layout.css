@@ -47,7 +47,7 @@
 /* поле запиту — «таблетка», підпис під ним */
 .chat-dock { display: grid; gap: var(--space-2); }
 .msg-ai .aitext { font: var(--type-body-lg); line-height: var(--lh-relaxed); }
-.chat-dock { position: relative; background: var(--panel-bg); padding-top: var(--space-2); }
+.chat-dock { position: relative; padding-right: var(--sbw, 0px); background: var(--panel-bg); padding-top: var(--space-2); }
 .chat-scroll > .chat-dock { position: sticky; }
 .chat-dock::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--space-6); background: linear-gradient(to top, var(--panel-bg), transparent); pointer-events: none; }
 
