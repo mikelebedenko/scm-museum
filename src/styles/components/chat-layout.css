@@ -453,7 +453,9 @@
 .lib-title-row .ib { flex: none; }
 
 /* широкий drawer: вміст по центру з комфортною шириною читання */
-.drawer .lib-detail { width: 100%; max-width: 56rem; margin-inline: auto; }
+.drawer .lib-detail { width: 100%; max-width: 76rem; margin-inline: auto; }
+.drawer .lib-hero { width: 100%; max-height: 56vh; }
+.drawer .stage { width: 100%; max-height: 56vh; }
 .drawer { border-radius: var(--radius-xl) 0 0 var(--radius-xl); }
-.drawer-head { width: 100%; max-width: 56rem; margin-inline: auto; }
+.drawer-head { width: 100%; max-width: 76rem; margin-inline: auto; }
 .drawer-head h3:first-child { margin-left: 0; }
