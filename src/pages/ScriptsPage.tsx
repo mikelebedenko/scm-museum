@@ -1,6 +1,7 @@
 import { Composer } from "@scm/platform/components/Composer"
 import { useState } from "react"
 import { Button } from "../components/Button"
+import { Segmented } from "../components/Segmented"
 import { Checkbox } from "../components/Checkbox"
 import { IconButton } from "../components/IconButton"
 import { Icon, Modal, Empty, toast } from "../ui"
@@ -15,6 +16,21 @@ import {
   fragEnd,
 } from "../data"
 import { fmt, dt, plural } from "../lib"
+import type { ScriptParams } from "../types"
+
+const EMPTY_PARAMS: ScriptParams = {
+  place: "",
+  period: "",
+  show: "",
+  steps: "",
+  housing: "",
+  area: "",
+  ageFrom: "",
+  ageTo: "",
+  gender: "any",
+}
+const HOUSING = ["Підвал", "Укриття", "Квартира", "Приватний будинок", "Гуртожиток", "Тимчасове житло"]
+const AREAS = ["Місто", "Селище", "Село", "Прифронтова територія"]
 
 /** Запит за замовчуванням, якщо поле порожнє. */
 const DEFAULT_PROMPT = "Короткий огляд історій"
@@ -48,6 +64,10 @@ export function ScriptsPage(p: Props) {
   const [q, setQ] = useState("")
   const openId = p.openId
   const setOpenId = p.onOpenId
+  const [params, setParams] = useState<ScriptParams>(EMPTY_PARAMS)
+  const [paramsOpen, setParamsOpen] = useState(false)
+  const setP = <K extends keyof ScriptParams>(k: K, v: ScriptParams[K]) => setParams((x) => ({ ...x, [k]: v }))
+  const filled = Object.entries(params).filter(([k, v]) => (k === "gender" ? v !== "any" : v.trim() !== "")).length
   const [editing, setEditing] = useState(false)
   const [val, setVal] = useState("")
 
@@ -58,9 +78,10 @@ export function ScriptsPage(p: Props) {
     if (!hasSources || busy) return
     setBusy(true)
     setTimeout(() => {
-      const sc = a.genScript(prompt.trim() || DEFAULT_PROMPT, p.scriptIds)
+      const sc = a.genScript(prompt.trim() || DEFAULT_PROMPT, p.scriptIds, params)
       setBusy(false)
       setPrompt("")
+      setParams(EMPTY_PARAMS)
       setOpenId(sc.id)
     }, 900)
   }
@@ -214,6 +235,72 @@ export function ScriptsPage(p: Props) {
             }}
           />
         </Composer>
+
+        <section className="sc-params">
+          <button
+            type="button"
+            className="sc-params-toggle"
+            aria-expanded={paramsOpen}
+            onClick={() => setParamsOpen((o) => !o)}
+          >
+            <Icon n="down" s={14} />
+            Параметри сценарію{filled > 0 ? ` · ${filled}` : ""}
+          </button>
+          {paramsOpen && (
+            <div className="sc-params-grid">
+              <label className="sc-field">
+                <span>Місце</span>
+                <input className="sc-search" value={params.place} placeholder="Напр., Лисичанськ" onChange={(e) => setP("place", e.target.value)} />
+              </label>
+              <label className="sc-field">
+                <span>Дата або період</span>
+                <input className="sc-search" value={params.period} placeholder="Напр., зима 2022–2023" onChange={(e) => setP("period", e.target.value)} />
+              </label>
+              <label className="sc-field is-wide">
+                <span>Що показати</span>
+                <textarea className="sc-search" rows={2} value={params.show} placeholder="Теми, акценти, настрій" onChange={(e) => setP("show", e.target.value)} />
+              </label>
+              <label className="sc-field is-wide">
+                <span>Послідовність дій</span>
+                <textarea className="sc-search" rows={3} value={params.steps} placeholder={"Один крок в рядок, у порядку для статті:\nпочаток обстрілів\nжиття в укритті\nевакуація"} onChange={(e) => setP("steps", e.target.value)} />
+              </label>
+              <label className="sc-field">
+                <span>Житлові умови</span>
+                <select className="sc-search" value={params.housing} onChange={(e) => setP("housing", e.target.value)}>
+                  <option value="">Будь-які</option>
+                  {HOUSING.map((h) => <option key={h}>{h}</option>)}
+                </select>
+              </label>
+              <label className="sc-field">
+                <span>Місцевість</span>
+                <select className="sc-search" value={params.area} onChange={(e) => setP("area", e.target.value)}>
+                  <option value="">Будь-яка</option>
+                  {AREAS.map((h) => <option key={h}>{h}</option>)}
+                </select>
+              </label>
+              <div className="sc-field">
+                <span>Вік спікерів</span>
+                <div className="sc-age">
+                  <input className="sc-search" inputMode="numeric" aria-label="Вік від" placeholder="від" value={params.ageFrom} onChange={(e) => setP("ageFrom", e.target.value.replace(/\D/g, "").slice(0, 3))} />
+                  <input className="sc-search" inputMode="numeric" aria-label="Вік до" placeholder="до" value={params.ageTo} onChange={(e) => setP("ageTo", e.target.value.replace(/\D/g, "").slice(0, 3))} />
+                </div>
+              </div>
+              <div className="sc-field">
+                <span>Стать спікерів</span>
+                <Segmented
+                  aria-label="Стать спікерів"
+                  value={params.gender}
+                  onChange={(v) => setP("gender", v)}
+                  options={[
+                    { value: "any", label: "Будь-яка" },
+                    { value: "f", label: "Жінки" },
+                    { value: "m", label: "Чоловіки" },
+                  ]}
+                />
+              </div>
+            </div>
+          )}
+        </section>
 
         {!p.canScript && (
           <p className="locknote">

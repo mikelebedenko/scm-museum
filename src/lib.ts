@@ -8,7 +8,7 @@ import {
   story,
   type Fragment,
 } from "./data"
-import type { Hit } from "./types"
+import type { Hit, ScriptParams } from "./types"
 
 export const uid = () => Math.random().toString(36).slice(2, 10)
 export const now = () => new Date().toISOString()
@@ -122,13 +122,28 @@ export function makeAnswer(query: string, hits: Hit[], prev?: string) {
   return `${lead}за запитом «${query.slice(0, 80)}» у ${hits.length} знайдених фрагментах свідки описують: ${top.map((f) => f.desc.toLowerCase()).join("; ")}. Найбільш змістовні історії — ${foundStories.join("; ")}. Цитати й часові межі наведено у фрагментах праворуч.`
 }
 
-export function makeScript(prompt: string, ids: string[]) {
+export function makeScript(prompt: string, ids: string[], params?: ScriptParams) {
   const fr = ids.map(frag)
   const total = fr.reduce(
     (s, f) => (mat(f.mid).kind === "text" ? s : s + fragEnd(f) - fragStart(f)),
     0,
   )
   const head = `СЦЕНАРІЙ\nНапрям: ${prompt}\n${total > 0 ? `Хронометраж джерел: ${fmt(total)} · ` : ""}Фрагментів: ${fr.length}\n`
+  const GENDER = { any: "", f: "жінки", m: "чоловіки" }
+  const age = params?.ageFrom || params?.ageTo ? `${params.ageFrom || "…"}–${params.ageTo || "…"} р.` : ""
+  const rows: [string, string | undefined][] = [
+    ["Місце", params?.place],
+    ["Дата / період", params?.period],
+    ["Житлові умови", params?.housing],
+    ["Місцевість", params?.area],
+    ["Вік спікерів", age],
+    ["Стать спікерів", params ? GENDER[params.gender] : ""],
+    ["Що показати", params?.show],
+  ]
+  const lines = rows.filter(([, v]) => v && v.trim()).map(([k, v]) => `${k}: ${v!.trim()}`)
+  const steps = (params?.steps ?? "").split("\n").map((x) => x.trim()).filter(Boolean)
+  const paramBlock = lines.length ? `\n[ПАРАМЕТРИ]\n${lines.join("\n")}\n` : ""
+  const planBlock = steps.length ? `\n[ПЛАН ДІЙ]\n${steps.map((x, i) => `${i + 1}. ${x}`).join("\n")}\n` : ""
   const intro = `\n[ВСТУП]\nГолос за кадром. ${prompt.replace(/\.$/, "")}. Історії, зібрані в архіві, показують це зсередини — словами людей, які це пережили.\n`
   const body = fr
     .map(
@@ -153,7 +168,7 @@ export function makeScript(prompt: string, ids: string[]) {
     )
     .join("")
   const outro = `\n[ФІНАЛ]\nГолос за кадром. Разом ці свідчення складають картину, яку неможливо звести до цифр. Джерела: ${Array.from(new Set(fr.map((f) => mat(f.mid).title))).join("; ")}.\n`
-  return head + intro + body + outro
+  return head + paramBlock + planBlock + intro + body + outro
 }
 
 export function download(name: string, mime: string, content: string) {

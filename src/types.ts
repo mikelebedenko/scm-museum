@@ -123,3 +123,16 @@ export interface State {
   sessionId: string | null
   notice: string | null
 }
+
+/** Параметри сценарію, які задає дослідник перед генерацією. */
+export interface ScriptParams {
+  place: string
+  period: string
+  show: string
+  steps: string
+  housing: string
+  area: string
+  ageFrom: string
+  ageTo: string
+  gender: "any" | "f" | "m"
+}
