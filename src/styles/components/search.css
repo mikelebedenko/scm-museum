@@ -38,3 +38,15 @@
 .scriptout { margin: 0; white-space: pre-wrap; font: var(--fw-regular) var(--fs-md)/var(--lh-relaxed) var(--font-mono); color: var(--color-text); background: var(--color-surface-1); border: var(--border-width) solid var(--color-border); padding: var(--space-4); max-height: 50vh; overflow: auto; border-radius: var(--radius-md); } .scriptout.big { max-height: none; border: 0; background: none; padding: var(--space-5) var(--space-6); font-size: var(--fs-base); }
 
 .scriptout .script-quote { display: block; margin: var(--space-1) 0; padding: var(--space-1) var(--space-3); border-left: var(--border-width-thick) solid var(--color-accent); background: var(--color-surface-2); border-radius: 0 var(--radius-md) var(--radius-md) 0; color: var(--color-text); font-style: italic; }
+.sc-params { display: grid; gap: var(--space-3); }
+.sc-params-toggle { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; padding: var(--space-1) var(--space-2); margin-left: calc(var(--space-2) * -1); border-radius: var(--radius-md); font: var(--type-h4); color: var(--color-text-muted); }
+.sc-params-toggle:hover { color: var(--color-text); background: var(--color-surface-2); }
+.sc-params-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-4); }
+.sc-field { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
+.sc-field.is-wide { grid-column: 1 / -1; }
+.sc-field > span { font: var(--type-body-sm); color: var(--color-text-muted); }
+.sc-field textarea.sc-search { resize: vertical; font: inherit; }
+.sc-age { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+@media (max-width: 40rem) { .sc-params-grid { grid-template-columns: minmax(0, 1fr); } }
+.sc-params-toggle svg { transition: transform var(--dur-fast, 150ms); transform: rotate(-90deg); }
+.sc-params-toggle[aria-expanded="true"] svg { transform: none; }

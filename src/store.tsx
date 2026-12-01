@@ -15,6 +15,7 @@ import type {
   Msg,
   Role,
   Script,
+  ScriptParams,
 } from "./types"
 import { permsOf } from "./types"
 import { uid, now, search, makeAnswer, makeScript } from "./lib"
@@ -544,12 +545,12 @@ export function useActions() {
         onDone?.(am.id, cid)
       }, 750)
     },
-    genScript: (prompt: string, ids: string[]) => {
+    genScript: (prompt: string, ids: string[], params?: ScriptParams) => {
       const sc: Script = {
         id: uid(),
         title: prompt.slice(0, 54) || "Без назви",
         prompt,
-        body: makeScript(prompt, ids),
+        body: makeScript(prompt, ids, params),
         created: now(),
         sources: Array.from(new Set(ids.map((i) => frag(i).mid))),
       }
