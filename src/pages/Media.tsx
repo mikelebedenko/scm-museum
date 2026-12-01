@@ -443,6 +443,7 @@ export default function Media({
                   >
                     {!textual && <time>{fmt(s.s)}</time>}
                     <span>{s.uk}</span>
+                    <span className="en">{s.en}</span>
                   </button>
                 ))}
               </div>

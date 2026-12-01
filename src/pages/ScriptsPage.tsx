@@ -138,7 +138,17 @@ export function ScriptsPage(p: Props) {
             {dt(open.created)} · {open.sources.length}{" "}
             {plural(open.sources.length, "джерело", "джерела", "джерел")} · Запит: {open.prompt}
           </p>
-          <pre className="scriptout">{open.body}</pre>
+          <pre className="scriptout">
+            {open.body.split("\n").map((ln, i, a) => {
+              const q = /^(?!На екрані)[^«\[]+: «.*»$/.test(ln)
+              return (
+                <span key={i} className={q ? "script-quote" : undefined}>
+                  {ln}
+                  {!q && i < a.length - 1 ? "\n" : ""}
+                </span>
+              )
+            })}
+          </pre>
         </div>
       </div>
     )
