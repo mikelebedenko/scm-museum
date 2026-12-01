@@ -824,7 +824,7 @@ export function LibPanel(p: Props) {
                     <Icon n="back" s={20} />
                   </IconButton>
                 )}
-                <h3>{i > 0 && d.v === "play" ? story(storyOf(d.id)).title : "Історія"}</h3>
+                <h3>{d.v === "play" ? story(storyOf(d.id)).title : d.v === "story" ? story(d.id).title : "Історія"}</h3>
                 <IconButton aria-label="Закрити" onClick={closeAll}>
                   <Icon n="close" s={20} />
                 </IconButton>
