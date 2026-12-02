@@ -70,3 +70,4 @@
 .sc-grip { cursor: grab; color: var(--color-text-subtle); letter-spacing: -0.2em; user-select: none; padding: 0 var(--space-1); touch-action: none; }
 .sc-step-n { min-width: 1.5ch; color: var(--color-text-subtle); font: var(--type-body-sm); text-align: right; }
 .sc-add-step { justify-self: start; }
+.sc-filters { gap: var(--space-3); }

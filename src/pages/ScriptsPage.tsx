@@ -75,6 +75,11 @@ export function ScriptsPage(p: Props) {
   const openId = p.openId
   const setOpenId = p.onOpenId
   const [params, setParams] = useState<ScriptParams>(EMPTY_PARAMS)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const filtersCount =
+    [params.housing, params.area].filter(Boolean).length +
+    (params.ageFrom || params.ageTo ? 1 : 0) +
+    (params.gender !== "any" ? 1 : 0)
   const [dragFrom, setDragFrom] = useState<number | null>(null)
   const [dragOver, setDragOver] = useState<number | null>(null)
   const [focusStep, setFocusStep] = useState<number | null>(null)
@@ -324,40 +329,55 @@ export function ScriptsPage(p: Props) {
             Крок
           </Button>
         </div>
-        <label className="sc-field">
-          <span>Житлові умови</span>
-          <select className="sc-search" value={params.housing} onChange={(e) => setP("housing", e.target.value)}>
-            <option value="">Будь-які</option>
-            {HOUSING.map((h) => <option key={h}>{h}</option>)}
-          </select>
-        </label>
-        <label className="sc-field">
-          <span>Місцевість</span>
-          <select className="sc-search" value={params.area} onChange={(e) => setP("area", e.target.value)}>
-            <option value="">Будь-яка</option>
-            {AREAS.map((h) => <option key={h}>{h}</option>)}
-          </select>
-        </label>
-        <div className="sc-field">
-          <span>Вік спікерів</span>
-          <div className="sc-age">
-            <input className="sc-search" inputMode="numeric" aria-label="Вік від" placeholder="від" value={params.ageFrom} onChange={(e) => setP("ageFrom", e.target.value.replace(/\D/g, "").slice(0, 3))} />
-            <input className="sc-search" inputMode="numeric" aria-label="Вік до" placeholder="до" value={params.ageTo} onChange={(e) => setP("ageTo", e.target.value.replace(/\D/g, "").slice(0, 3))} />
+        <div className="sc-field is-wide sc-filters">
+          <button
+            type="button"
+            className="sc-params-toggle"
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen((o) => !o)}
+          >
+            <Icon n="down" s={14} />
+            Фільтри спікерів{filtersCount > 0 ? ` · ${filtersCount}` : ""}
+          </button>
+          {filtersOpen && (
+            <div className="sc-params-grid">
+          <label className="sc-field">
+            <span>Житлові умови</span>
+            <select className="sc-search" value={params.housing} onChange={(e) => setP("housing", e.target.value)}>
+              <option value="">Будь-які</option>
+              {HOUSING.map((h) => <option key={h}>{h}</option>)}
+            </select>
+          </label>
+          <label className="sc-field">
+            <span>Місцевість</span>
+            <select className="sc-search" value={params.area} onChange={(e) => setP("area", e.target.value)}>
+              <option value="">Будь-яка</option>
+              {AREAS.map((h) => <option key={h}>{h}</option>)}
+            </select>
+          </label>
+          <div className="sc-field">
+            <span>Вік спікерів</span>
+            <div className="sc-age">
+              <input className="sc-search" inputMode="numeric" aria-label="Вік від" placeholder="від" value={params.ageFrom} onChange={(e) => setP("ageFrom", e.target.value.replace(/\D/g, "").slice(0, 3))} />
+              <input className="sc-search" inputMode="numeric" aria-label="Вік до" placeholder="до" value={params.ageTo} onChange={(e) => setP("ageTo", e.target.value.replace(/\D/g, "").slice(0, 3))} />
+            </div>
           </div>
-        </div>
-        <div className="sc-field">
-          <span>Стать спікерів</span>
-          <Segmented
-            className="lib-seg"
-            aria-label="Стать спікерів"
-            value={params.gender}
-            onChange={(v) => setP("gender", v)}
-            options={[
-              { value: "any", label: "Будь-яка" },
-              { value: "f", label: "Жінки" },
-              { value: "m", label: "Чоловіки" },
-            ]}
-          />
+          <div className="sc-field">
+            <span>Стать спікерів</span>
+            <Segmented
+              className="lib-seg"
+              aria-label="Стать спікерів"
+              value={params.gender}
+              onChange={(v) => setP("gender", v)}
+              options={[
+                { value: "any", label: "Будь-яка" },
+                { value: "f", label: "Жінки" },
+                { value: "m", label: "Чоловіки" },
+              ]}
+            />
+          </div>
+            </div>
+          )}
         </div>
       </div>
         </Composer>
