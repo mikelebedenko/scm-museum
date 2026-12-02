@@ -109,5 +109,6 @@
 .sc-quote { display: grid; gap: var(--space-1); margin: 0; padding: var(--space-2) var(--space-4); border-left: var(--border-width-thick) solid var(--color-accent); font-style: italic; line-height: var(--lh-relaxed); }
 .sc-quote b { font-style: normal; font-weight: var(--fw-medium); color: var(--color-text-muted); }
 .sc-link { color: var(--color-text-subtle); font: var(--type-body-sm); }
-.sc-field .sc-add-step.btn { justify-self: start; margin: calc(var(--space-2) - var(--space-1)) 0 0 calc(var(--space-4) + var(--space-5) + var(--space-2) * 2); border: var(--border-width) dashed var(--color-border-strong); background: transparent; color: var(--color-text-muted); }
-.sc-field .sc-add-step.btn:hover { color: var(--color-text); background: var(--color-surface-2); }
+.sc-page .sc-quiet.btn { border: var(--border-width) dashed var(--color-border-strong); background: transparent; color: var(--color-text-muted); }
+.sc-page .sc-quiet.btn:hover { color: var(--color-text); background: var(--color-surface-2); }
+.sc-field .sc-add-step.btn { justify-self: start; margin: calc(var(--space-2) - var(--space-1)) 0 0 calc(var(--space-4) + var(--space-5) + var(--space-2) * 2); }

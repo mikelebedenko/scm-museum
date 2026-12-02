@@ -234,7 +234,7 @@ export function ScriptsPage(p: Props) {
             )
           }
           start={
-            <Button size="sm" onClick={() => setPicker(true)}>
+            <Button size="sm" className="sc-quiet" onClick={() => setPicker(true)}>
               <Icon n="plus" s={14} />
               Джерела{sourcesCount > 0 ? ` · ${sourcesCount}` : ""}
             </Button>
@@ -322,7 +322,7 @@ export function ScriptsPage(p: Props) {
               </li>
             ))}
           </ol>
-          <Button size="sm" className="sc-add-step" onClick={() => addStep(params.steps.length)}>
+          <Button size="sm" className="sc-quiet sc-add-step" onClick={() => addStep(params.steps.length)}>
             <Icon n="plus" s={14} />
             Додати крок
           </Button>
