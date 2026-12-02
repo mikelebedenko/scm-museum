@@ -244,14 +244,17 @@ export function ScriptsPage(p: Props) {
             </Button>
           }
           action={
-            <Button
-              variant="primary"
-              disabled={!p.canScript || busy}
-              onClick={hasSources ? generate : () => setPicker(true)}
-            >
-              <Icon n={hasSources ? "spark" : "plus"} s={14} />
-              {busy ? "Генерація…" : hasSources ? "Згенерувати" : "Додайте джерела"}
-            </Button>
+            <>
+              {!hasSources && p.canScript && <span className="sc-need-src">Спершу додайте джерела</span>}
+              <Button
+                variant="primary"
+                disabled={!hasSources || !p.canScript || busy}
+                onClick={generate}
+              >
+                <Icon n="spark" s={14} />
+                {busy ? "Генерація…" : "Згенерувати"}
+              </Button>
+            </>
           }
         >
       <div className="sc-params-grid">
