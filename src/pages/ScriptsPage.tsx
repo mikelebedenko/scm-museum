@@ -574,7 +574,6 @@ function ScriptView({
               «{sc.quote}»
             </blockquote>
           )}
-          {sc.link && <p className="sc-link">Зв’язка: {sc.link}</p>}
         </article>
       ))}
       {ps.outro && (

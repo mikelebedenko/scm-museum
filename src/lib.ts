@@ -160,10 +160,6 @@ export function makeScript(prompt: string, ids: string[], params?: ScriptParams)
             : `, ${range(fragStart(f), fragEnd(f))}`
         }.\n${
           fragQuote(f) ? `${mat(f.mid).speaker}: «${fragQuote(f)}»` : ""
-        }\nЗв’язка: ${
-          i < fr.length - 1
-            ? "Ця думка знаходить продовження в наступному свідченні."
-            : "Підсумковий акцент сценарію."
         }\n`,
     )
     .join("")
