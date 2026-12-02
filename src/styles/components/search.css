@@ -112,3 +112,8 @@
 .sc-page .sc-quiet.btn { border-color: transparent; background: transparent; color: var(--color-text-muted); }
 .sc-page .sc-quiet.btn:hover { color: var(--color-text); background: var(--color-surface-2); }
 .sc-field .sc-add-step.btn { justify-self: start; margin: calc(var(--space-2) - var(--space-1)) 0 0 calc(var(--space-4) + var(--space-5) + var(--space-2) * 2); }
+
+/* сценарій суцільним потоком: без карточок і підписів «Сцена N» */
+.sc-doc { gap: var(--space-5); }
+.sc-scene { gap: var(--space-2); padding: var(--space-5) 0 0; border: 0; border-top: var(--border-width) solid var(--color-border); border-radius: 0; background: transparent; }
+.sc-scene h3 { font: var(--type-h3); }

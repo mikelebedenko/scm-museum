@@ -520,10 +520,7 @@ function ScriptView({
       )}
       {ps.scenes.map((sc) => (
         <article key={sc.n} className="sc-scene">
-          <header>
-            <span className="sc-scene-n">Сцена {sc.n}</span>
-            <h3>{sc.title}</h3>
-          </header>
+          <h3>{sc.title}</h3>
           <SceneSource sc={sc} onOpen={onOpenSource} />
           {sc.quote && (
             <blockquote className="sc-quote">
