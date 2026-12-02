@@ -234,7 +234,7 @@ export function ScriptsPage(p: Props) {
             )
           }
           start={
-            <Button size="sm" className="sc-quiet" onClick={() => setPicker(true)}>
+            <Button className="sc-quiet" onClick={() => setPicker(true)}>
               <Icon n="plus" s={14} />
               Джерела{sourcesCount > 0 ? ` · ${sourcesCount}` : ""}
             </Button>
