@@ -15,7 +15,7 @@ import {
   fragStart,
   fragEnd,
 } from "../data"
-import { fmt, dt, plural } from "../lib"
+import { fmt, dt, plural, search } from "../lib"
 import type { ScriptParams } from "../types"
 
 const EMPTY_PARAMS: ScriptParams = {
@@ -95,10 +95,13 @@ export function ScriptsPage(p: Props) {
   const hasSources = p.scriptIds.length > 0
 
   const generate = () => {
-    if (!hasSources || busy) return
+    if (busy) return
+    /* без вибраних джерел фрагменти добираються автоматично за параметрами */
+    const query = [params.show, params.place, params.period, ...params.steps, params.housing, params.area].join(" ")
+    const ids = hasSources ? p.scriptIds : search(query, status).slice(0, 6).map((h) => h.fid)
     setBusy(true)
     setTimeout(() => {
-      const sc = a.genScript(promptOf(params), p.scriptIds, params)
+      const sc = a.genScript(promptOf(params), ids, params)
       setBusy(false)
       setParams(EMPTY_PARAMS)
       setOpenId(sc.id)
@@ -245,10 +248,10 @@ export function ScriptsPage(p: Props) {
           }
           action={
             <>
-              {!hasSources && p.canScript && <span className="sc-need-src">Спершу додайте джерела</span>}
+              {!hasSources && p.canScript && <span className="sc-need-src">Без джерел фрагменти підберуться автоматично</span>}
               <Button
                 variant="primary"
-                disabled={!hasSources || !p.canScript || busy}
+                disabled={!p.canScript || busy}
                 onClick={generate}
               >
                 <Icon n="spark" s={14} />
