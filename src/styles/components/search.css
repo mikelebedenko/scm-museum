@@ -73,4 +73,10 @@
 .sc-filters { gap: var(--space-3); }
 .sc-field select.sc-search { appearance: none; -webkit-appearance: none; padding-right: var(--space-8); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right var(--space-4) center; }
 .sc-field .seg2.lib-seg button { border-radius: calc(var(--radius-md) - var(--space-1)); }
-.sc-need-src { margin-right: var(--space-3); font: var(--type-body-sm); color: var(--color-text-muted); }
+
+/* підсумкові правки форми: тихіший блок фільтрів, поля без темного фону, кнопки завжди на видноті */
+.sc-filters { margin-top: var(--space-1); padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-border); }
+.sc-filters > .sc-params-toggle { font: var(--type-body-sm); font-weight: var(--fw-medium); }
+.sc-field .sc-search, .sc-field textarea.sc-search { background: transparent; }
+.sc-field textarea.sc-grow { field-sizing: content; min-height: calc(var(--control-lg) * 1.5); }
+.sc-page .composer .c-bar { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(var(--space-2) * -1); padding: var(--space-2); background: var(--composer-bg); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }

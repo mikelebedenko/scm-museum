@@ -22,7 +22,7 @@ const EMPTY_PARAMS: ScriptParams = {
   place: "",
   period: "",
   show: "",
-  steps: [],
+  steps: [""],
   housing: "",
   area: "",
   ageFrom: "",
@@ -248,7 +248,6 @@ export function ScriptsPage(p: Props) {
           }
           action={
             <>
-              {!hasSources && p.canScript && <span className="sc-need-src">Без джерел фрагменти підберуться автоматично</span>}
               <Button
                 variant="primary"
                 disabled={!p.canScript || busy}
@@ -263,7 +262,7 @@ export function ScriptsPage(p: Props) {
       <div className="sc-params-grid">
         <label className="sc-field is-wide">
           <span>Що показати</span>
-          <textarea className="sc-search" rows={3} value={params.show} placeholder="Теми, акценти, настрій" onChange={(e) => setP("show", e.target.value)} />
+          <textarea className="sc-search sc-grow" rows={2} value={params.show} placeholder="Теми, акценти, настрій" onChange={(e) => setP("show", e.target.value)} />
         </label>
         <label className="sc-field">
           <span>Місце</span>
