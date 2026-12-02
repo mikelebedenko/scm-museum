@@ -1,6 +1,7 @@
 import { Composer } from "@scm/platform/components/Composer"
 import { useState } from "react"
 import { Button } from "../components/Button"
+import { Select } from "../components/Select"
 import { Segmented } from "../components/Segmented"
 import { Checkbox } from "../components/Checkbox"
 import { IconButton } from "../components/IconButton"
@@ -346,20 +347,14 @@ export function ScriptsPage(p: Props) {
           </button>
           {filtersOpen && (
             <div className="sc-params-grid">
-          <label className="sc-field">
+          <div className="sc-field">
             <span>Житлові умови</span>
-            <select className="sc-search" value={params.housing} onChange={(e) => setP("housing", e.target.value)}>
-              <option value="">Будь-які</option>
-              {HOUSING.map((h) => <option key={h}>{h}</option>)}
-            </select>
-          </label>
-          <label className="sc-field">
+            <Select aria-label="Житлові умови" anyLabel="Будь-які" options={HOUSING} value={params.housing} onChange={(v) => setP("housing", v)} />
+          </div>
+          <div className="sc-field">
             <span>Місцевість</span>
-            <select className="sc-search" value={params.area} onChange={(e) => setP("area", e.target.value)}>
-              <option value="">Будь-яка</option>
-              {AREAS.map((h) => <option key={h}>{h}</option>)}
-            </select>
-          </label>
+            <Select aria-label="Місцевість" anyLabel="Будь-яка" options={AREAS} value={params.area} onChange={(v) => setP("area", v)} />
+          </div>
           <div className="sc-field">
             <span>Вік спікерів</span>
             <div className="sc-age">

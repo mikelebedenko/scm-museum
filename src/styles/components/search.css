@@ -55,8 +55,7 @@
 
 /* сторінка «Сценарії»: місце під смугу прокрутки зарезервоване, щоб розкриття параметрів не зсувало вміст */
 .chat-scroll:has(> .sc-page) { scrollbar-gutter: stable; }
-.sc-field input.sc-search, .sc-field select.sc-search { height: var(--control-lg); padding-block: 0; }
-.sc-field .seg2 { height: var(--control-lg); box-sizing: border-box; align-items: stretch; }
+.sc-field input.sc-search, .sc-field .seg2 { height: var(--control-lg); box-sizing: border-box; align-items: stretch; }
 .sc-field .seg2 button { height: auto; }
 
 /* ритм і вигляд полів форми */
@@ -71,7 +70,6 @@
 .sc-step-n { min-width: 1.5ch; color: var(--color-text-subtle); font: var(--type-body-sm); text-align: right; }
 .sc-add-step { justify-self: start; }
 .sc-filters { gap: var(--space-3); }
-.sc-field select.sc-search { appearance: none; -webkit-appearance: none; padding-right: var(--space-8); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right var(--space-4) center; }
 .sc-field .seg2.lib-seg button { border-radius: calc(var(--radius-md) - var(--space-1)); }
 
 /* підсумкові правки форми: тихіший блок фільтрів, поля без темного фону, кнопки завжди на видноті */
@@ -80,3 +78,14 @@
 .sc-field .sc-search, .sc-field textarea.sc-search { background: transparent; }
 .sc-field textarea.sc-grow { field-sizing: content; min-height: calc(var(--control-lg) * 1.5); }
 .sc-page .composer .c-bar { position: sticky; bottom: 0; z-index: 2; margin: 0 calc(var(--space-2) * -1); padding: var(--space-2); background: var(--composer-bg); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+
+/* власний випадний список */
+.sel { position: relative; }
+.sel-btn { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; height: var(--control-lg); padding: 0 var(--space-3) 0 var(--field-padding-x); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: transparent; color: var(--color-text); text-align: left; }
+.sel-btn:focus-visible, .sel-btn[aria-expanded="true"] { border-color: var(--field-border-focus); outline: 0; }
+.sel-btn .is-any { color: var(--color-text); }
+.sel-btn svg { flex: none; color: var(--color-text-muted); }
+.sel-list { position: absolute; z-index: var(--z-popover); top: calc(100% + var(--space-1)); left: 0; right: 0; display: grid; gap: var(--space-half); margin: 0; padding: var(--space-1); list-style: none; background: var(--color-surface-2); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-md); }
+.sel-list button { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: var(--space-2) var(--space-3); border-radius: calc(var(--radius-md) - var(--space-1)); color: var(--color-text); text-align: left; }
+.sel-list button:hover { background: var(--color-surface-3); }
+.sel-list button.on { color: var(--color-accent); }
