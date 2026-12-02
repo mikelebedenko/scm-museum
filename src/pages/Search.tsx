@@ -470,7 +470,7 @@ export default function Search() {
           )
         }
         onClear={clearSel}
-        onGenerate={() => setView("scripts")}
+        onGenerate={view === "scripts" ? undefined : () => setView("scripts")}
         onManageTags={() => setTagsM(true)}
       />
 
