@@ -22,7 +22,7 @@ const EMPTY_PARAMS: ScriptParams = {
   place: "",
   period: "",
   show: "",
-  steps: "",
+  steps: [],
   housing: "",
   area: "",
   ageFrom: "",
@@ -34,6 +34,13 @@ const AREAS = ["Місто", "Селище", "Село", "Прифронтова
 
 /** Запит за замовчуванням, якщо поле порожнє. */
 const DEFAULT_PROMPT = "Короткий огляд історій"
+
+const moveItem = <T,>(arr: T[], from: number, to: number) => {
+  const next = arr.slice()
+  const [it] = next.splice(from, 1)
+  next.splice(to, 0, it)
+  return next
+}
 
 /** Напрям сценарію береться з «Що показати», інакше з місця й періоду. */
 const promptOf = (x: ScriptParams) =>
@@ -68,6 +75,13 @@ export function ScriptsPage(p: Props) {
   const openId = p.openId
   const setOpenId = p.onOpenId
   const [params, setParams] = useState<ScriptParams>(EMPTY_PARAMS)
+  const [dragFrom, setDragFrom] = useState<number | null>(null)
+  const [dragOver, setDragOver] = useState<number | null>(null)
+  const [focusStep, setFocusStep] = useState<number | null>(null)
+  const addStep = (at: number) => {
+    setParams((x) => ({ ...x, steps: [...x.steps.slice(0, at), "", ...x.steps.slice(at)] }))
+    setFocusStep(at)
+  }
   const setP = <K extends keyof ScriptParams>(k: K, v: ScriptParams[K]) => setParams((x) => ({ ...x, [k]: v }))
   const [editing, setEditing] = useState(false)
   const [val, setVal] = useState("")
@@ -227,18 +241,18 @@ export function ScriptsPage(p: Props) {
           action={
             <Button
               variant="primary"
-              disabled={!hasSources || !p.canScript || busy}
-              onClick={generate}
+              disabled={!p.canScript || busy}
+              onClick={hasSources ? generate : () => setPicker(true)}
             >
-              <Icon n="spark" s={14} />
-              {busy ? "Генерація…" : "Згенерувати"}
+              <Icon n={hasSources ? "spark" : "plus"} s={14} />
+              {busy ? "Генерація…" : hasSources ? "Згенерувати" : "Додайте джерела"}
             </Button>
           }
         >
       <div className="sc-params-grid">
         <label className="sc-field is-wide">
           <span>Що показати</span>
-          <textarea className="sc-search" rows={2} value={params.show} placeholder="Теми, акценти, настрій" onChange={(e) => setP("show", e.target.value)} />
+          <textarea className="sc-search" rows={3} value={params.show} placeholder="Теми, акценти, настрій" onChange={(e) => setP("show", e.target.value)} />
         </label>
         <label className="sc-field">
           <span>Місце</span>
@@ -248,10 +262,68 @@ export function ScriptsPage(p: Props) {
           <span>Дата або період</span>
           <input className="sc-search" value={params.period} placeholder="Напр., зима 2022–2023" onChange={(e) => setP("period", e.target.value)} />
         </label>
-        <label className="sc-field is-wide">
+        <div className="sc-field is-wide">
           <span>Послідовність дій</span>
-          <textarea className="sc-search" rows={3} value={params.steps} placeholder={"Один крок в рядок, у порядку для статті:\nпочаток обстрілів\nжиття в укритті\nевакуація"} onChange={(e) => setP("steps", e.target.value)} />
-        </label>
+          <ol className="sc-steps">
+            {params.steps.map((st, i) => (
+              <li
+                key={i}
+                className={dragOver === i && dragFrom !== null && dragFrom !== i ? "is-over" : undefined}
+                draggable={dragFrom === i}
+                onDragOver={(e) => {
+                  if (dragFrom === null) return
+                  e.preventDefault()
+                  setDragOver(i)
+                }}
+                onDrop={() => {
+                  if (dragFrom === null || dragFrom === i) return
+                  setP("steps", moveItem(params.steps, dragFrom, i))
+                  setDragFrom(null)
+                  setDragOver(null)
+                }}
+                onDragEnd={() => {
+                  setDragFrom(null)
+                  setDragOver(null)
+                }}
+              >
+                <span
+                  className="sc-grip"
+                  aria-hidden
+                  onPointerDown={() => setDragFrom(i)}
+                  onPointerUp={() => setDragFrom(null)}
+                >
+                  ⋮⋮
+                </span>
+                <span className="sc-step-n">{i + 1}</span>
+                <input
+                  className="sc-search"
+                  value={st}
+                  autoFocus={focusStep === i}
+                  placeholder={i === 0 ? "Напр., початок обстрілів" : "Наступний крок"}
+                  aria-label={`Крок ${i + 1}`}
+                  onChange={(e) => setP("steps", params.steps.map((x, j) => (j === i ? e.target.value : x)))}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && st.trim()) {
+                      e.preventDefault()
+                      addStep(i + 1)
+                    }
+                  }}
+                />
+                <IconButton
+                  size="sm"
+                  aria-label={`Видалити крок ${i + 1}`}
+                  onClick={() => setP("steps", params.steps.filter((_, j) => j !== i))}
+                >
+                  <Icon n="close" s={14} />
+                </IconButton>
+              </li>
+            ))}
+          </ol>
+          <Button size="sm" className="sc-add-step" onClick={() => addStep(params.steps.length)}>
+            <Icon n="plus" s={14} />
+            Крок
+          </Button>
+        </div>
         <label className="sc-field">
           <span>Житлові умови</span>
           <select className="sc-search" value={params.housing} onChange={(e) => setP("housing", e.target.value)}>

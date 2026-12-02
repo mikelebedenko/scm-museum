@@ -129,7 +129,7 @@ export interface ScriptParams {
   place: string
   period: string
   show: string
-  steps: string
+  steps: string[]
   housing: string
   area: string
   ageFrom: string

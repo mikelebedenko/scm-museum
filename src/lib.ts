@@ -141,7 +141,7 @@ export function makeScript(prompt: string, ids: string[], params?: ScriptParams)
     ["Що показати", params?.show],
   ]
   const lines = rows.filter(([, v]) => v && v.trim()).map(([k, v]) => `${k}: ${v!.trim()}`)
-  const steps = (params?.steps ?? "").split("\n").map((x) => x.trim()).filter(Boolean)
+  const steps = (params?.steps ?? []).map((x) => x.trim()).filter(Boolean)
   const paramBlock = lines.length ? `\n[ПАРАМЕТРИ]\n${lines.join("\n")}\n` : ""
   const planBlock = steps.length ? `\n[ПЛАН ДІЙ]\n${steps.map((x, i) => `${i + 1}. ${x}`).join("\n")}\n` : ""
   const intro = `\n[ВСТУП]\nГолос за кадром. ${prompt.replace(/\.$/, "")}. Історії, зібрані в архіві, показують це зсередини — словами людей, які це пережили.\n`

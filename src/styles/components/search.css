@@ -58,3 +58,15 @@
 .sc-field input.sc-search, .sc-field select.sc-search { height: var(--control-lg); padding-block: 0; }
 .sc-field .seg2 { height: var(--control-lg); box-sizing: border-box; align-items: stretch; }
 .sc-field .seg2 button { height: auto; }
+
+/* ритм і вигляд полів форми */
+.sc-params-grid { gap: var(--space-4); }
+.sc-field > span { font-size: var(--fs-sm); }
+.sc-field .sc-search, .sc-field textarea { margin: 0; }
+.sc-field .seg2.lib-seg { padding: var(--space-1); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--field-bg); }
+.sc-steps { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.sc-steps li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); border-radius: var(--radius-md); }
+.sc-steps li.is-over { box-shadow: 0 -2px 0 var(--color-accent); }
+.sc-grip { cursor: grab; color: var(--color-text-subtle); letter-spacing: -0.2em; user-select: none; padding: 0 var(--space-1); touch-action: none; }
+.sc-step-n { min-width: 1.5ch; color: var(--color-text-subtle); font: var(--type-body-sm); text-align: right; }
+.sc-add-step { justify-self: start; }
