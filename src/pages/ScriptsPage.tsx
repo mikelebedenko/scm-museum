@@ -324,7 +324,7 @@ export function ScriptsPage(p: Props) {
           </ol>
           <Button size="sm" className="sc-add-step" onClick={() => addStep(params.steps.length)}>
             <Icon n="plus" s={14} />
-            Крок
+            Додати крок
           </Button>
         </div>
         <div className="sc-field is-wide sc-filters">

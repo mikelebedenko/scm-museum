@@ -63,11 +63,11 @@
 .sc-field .sc-search, .sc-field textarea { margin: 0; }
 .sc-field .seg2.lib-seg { padding: var(--space-1); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--field-bg); }
 .sc-steps { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.sc-steps li { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); border-radius: var(--radius-md); }
+.sc-steps li { display: grid; grid-template-columns: var(--space-4) var(--space-5) minmax(0, 1fr) var(--control-sm); align-items: center; gap: var(--space-2); border-radius: var(--radius-md); }
 .sc-steps li.is-over { box-shadow: 0 -2px 0 var(--color-accent); }
 .sc-grip { cursor: grab; color: var(--color-text-subtle); letter-spacing: -0.2em; user-select: none; padding: 0 var(--space-1); touch-action: none; }
 .sc-step-n { min-width: 1.5ch; color: var(--color-text-subtle); font: var(--type-body-sm); text-align: right; }
-.sc-add-step { justify-self: start; }
+
 .sc-filters { gap: var(--space-3); }
 .sc-field .seg2.lib-seg button { border-radius: calc(var(--radius-md) - var(--space-1)); }
 
@@ -109,3 +109,5 @@
 .sc-quote { display: grid; gap: var(--space-1); margin: 0; padding: var(--space-2) var(--space-4); border-left: var(--border-width-thick) solid var(--color-accent); font-style: italic; line-height: var(--lh-relaxed); }
 .sc-quote b { font-style: normal; font-weight: var(--fw-medium); color: var(--color-text-muted); }
 .sc-link { color: var(--color-text-subtle); font: var(--type-body-sm); }
+.sc-field .sc-add-step.btn { justify-self: start; margin: calc(var(--space-2) - var(--space-1)) 0 0 calc(var(--space-4) + var(--space-5) + var(--space-2) * 2); border: var(--border-width) dashed var(--color-border-strong); background: transparent; color: var(--color-text-muted); }
+.sc-field .sc-add-step.btn:hover { color: var(--color-text); background: var(--color-surface-2); }
