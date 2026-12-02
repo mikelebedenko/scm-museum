@@ -466,12 +466,13 @@ function SceneSource({ sc, onOpen }: { sc: ParsedScene; onOpen?: (mid: string, t
       <Icon n={mt ? TYPE_ICON[mt.kind] : "video"} s={14} />
       <span className="sc-source-kind">{kind}</span>
       <span className="sc-source-title">«{title}»</span>
-      {from && to && <span className="sc-source-time">{from}–{to}</span>}
-      {mt && onOpen && (
-        <Button size="sm" onClick={() => onOpen(mt.id, from ? toSec(from) : 0, to ? toSec(to) : 0)}>
-          <Icon n="play" s={12} fill />
-          {from ? `Відкрити з ${from}` : "Відкрити"}
-        </Button>
+      {from && to && mt && onOpen ? (
+        <button type="button" className="sc-source-time is-link" title="Відкрити в плеєрі" onClick={() => onOpen(mt.id, toSec(from), toSec(to))}>
+          <Icon n="play" s={11} fill />
+          {from}–{to}
+        </button>
+      ) : (
+        from && to && <span className="sc-source-time">{from}–{to}</span>
       )}
     </div>
   )
@@ -486,7 +487,7 @@ function ScriptView({
   onOpenSource?: (mid: string, t: number, e: number) => void
 }) {
   const ps = parseScript(script.body)
-  const [mode, setMode] = useState<"text" | "struct">("text")
+  const [mode, setMode] = useState<"text" | "struct">("struct")
   const meta = (
     <p className="sc-meta">
       {dt(script.created)} · {script.sources.length} {plural(script.sources.length, "джерело", "джерела", "джерел")}

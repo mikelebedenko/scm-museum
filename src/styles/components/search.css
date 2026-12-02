@@ -121,3 +121,5 @@
 .sc-doc-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .sc-doc-bar .sc-meta { padding: 0; }
 .scriptout .script-quote { display: block; margin: var(--space-1) 0; padding: var(--space-1) var(--space-3); border-left: var(--border-width-thick) solid var(--color-accent); background: var(--color-surface-2); border-radius: 0 var(--radius-md) var(--radius-md) 0; color: var(--color-text); font-style: italic; }
+.sc-source-time.is-link { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-accent); }
+.sc-source-time.is-link:hover { text-decoration: underline; }
