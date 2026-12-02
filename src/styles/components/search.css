@@ -55,3 +55,6 @@
 
 /* сторінка «Сценарії»: місце під смугу прокрутки зарезервоване, щоб розкриття параметрів не зсувало вміст */
 .chat-scroll:has(> .sc-page) { scrollbar-gutter: stable; }
+.sc-field input.sc-search, .sc-field select.sc-search { height: var(--control-lg); padding-block: 0; }
+.sc-field .seg2 { height: var(--control-lg); box-sizing: border-box; align-items: stretch; }
+.sc-field .seg2 button { height: auto; }
