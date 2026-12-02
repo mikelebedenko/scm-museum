@@ -412,6 +412,10 @@ export default function Search() {
             onClearSources={clearSel}
             openId={scriptOpenId}
             onOpenId={setScriptOpenId}
+            onOpenSource={(id, t, e) => {
+              setLibOpen(true)
+              setPlayReq({ id, t, e, n: Date.now() })
+            }}
           />
         ) : (
           <>

@@ -13,10 +13,11 @@ import {
   storyMedia,
   frag,
   mat,
+  materials,
   fragStart,
   fragEnd,
 } from "../data"
-import { fmt, dt, plural, search } from "../lib"
+import { fmt, dt, plural, search, parseScript, type ParsedScene } from "../lib"
 import type { ScriptParams } from "../types"
 
 const EMPTY_PARAMS: ScriptParams = {
@@ -61,6 +62,8 @@ type Props = {
   onClearSources: () => void
   /** Відкритий сценарій (керується ззовні, щоб його можна було відкрити з лівої панелі). */
   openId: string | null
+  /** Відкрити фрагмент у плеєрі правої панелі. */
+  onOpenSource?: (mid: string, t: number, e: number) => void
   onOpenId: (id: string | null) => void
 }
 
@@ -178,21 +181,10 @@ export function ScriptsPage(p: Props) {
               </IconButton>
             </div>
           </div>
-          <p className="sc-meta">
-            {dt(open.created)} · {open.sources.length}{" "}
-            {plural(open.sources.length, "джерело", "джерела", "джерел")} · Запит: {open.prompt}
-          </p>
-          <pre className="scriptout">
-            {open.body.split("\n").map((ln, i, a) => {
-              const q = /^(?!На екрані)[^«\[]+: «.*»$/.test(ln)
-              return (
-                <span key={i} className={q ? "script-quote" : undefined}>
-                  {ln}
-                  {!q && i < a.length - 1 ? "\n" : ""}
-                </span>
-              )
-            })}
-          </pre>
+          <ScriptView
+            script={open}
+            onOpenSource={p.onOpenSource}
+          />
         </div>
       </div>
     )
@@ -454,6 +446,99 @@ export function ScriptsPage(p: Props) {
             {pickable.length === 0 && <li className="muted">Нічого не знайдено</li>}
           </ul>
         </Modal>
+      )}
+    </div>
+  )
+}
+
+const toSec = (t: string) => {
+  const [m, x] = t.split(":").map(Number)
+  return m * 60 + x
+}
+
+function SceneSource({ sc, onOpen }: { sc: ParsedScene; onOpen?: (mid: string, t: number, e: number) => void }) {
+  const m = sc.screen.match(/^(.+?) — «(.+?)»(?:, (\d+:\d{2}) [—–-] (\d+:\d{2}))?\.?$/)
+  if (!m) return sc.screen ? <p className="sc-source">{sc.screen}</p> : null
+  const [, kind, title, from, to] = m
+  const mt = materials.find((x) => x.title === title)
+  return (
+    <div className="sc-source">
+      <Icon n={mt ? TYPE_ICON[mt.kind] : "video"} s={14} />
+      <span className="sc-source-kind">{kind}</span>
+      <span className="sc-source-title">«{title}»</span>
+      {from && to && <span className="sc-source-time">{from}–{to}</span>}
+      {mt && onOpen && (
+        <Button size="sm" onClick={() => onOpen(mt.id, from ? toSec(from) : 0, to ? toSec(to) : 0)}>
+          <Icon n="play" s={12} fill />
+          {from ? `Відкрити з ${from}` : "Відкрити"}
+        </Button>
+      )}
+    </div>
+  )
+}
+
+/** Сценарій у структурованому вигляді: параметри, план, сцени з джерелами та цитатами. */
+function ScriptView({
+  script,
+  onOpenSource,
+}: {
+  script: { body: string; created: string; sources: string[] }
+  onOpenSource?: (mid: string, t: number, e: number) => void
+}) {
+  const ps = parseScript(script.body)
+  if (!ps) return <pre className="scriptout">{script.body}</pre>
+  return (
+    <div className="sc-doc">
+      <p className="sc-meta">
+        {dt(script.created)} · {script.sources.length} {plural(script.sources.length, "джерело", "джерела", "джерел")}
+      </p>
+      {ps.prompt && <p className="sc-direction">{ps.prompt}</p>}
+      {ps.params.length > 0 && (
+        <div className="sc-chips">
+          {ps.params.map(([k, v]) => (
+            <span key={k} className="sc-chip">
+              <b>{k}</b> {v}
+            </span>
+          ))}
+        </div>
+      )}
+      {ps.plan.length > 0 && (
+        <section className="sc-block">
+          <h2 className="sc-sub">План дій</h2>
+          <ol className="sc-plan">
+            {ps.plan.map((x, i) => (
+              <li key={i}>{x}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {ps.intro && (
+        <section className="sc-block">
+          <h2 className="sc-sub">Вступ</h2>
+          <p className="sc-voice">{ps.intro}</p>
+        </section>
+      )}
+      {ps.scenes.map((sc) => (
+        <article key={sc.n} className="sc-scene">
+          <header>
+            <span className="sc-scene-n">Сцена {sc.n}</span>
+            <h3>{sc.title}</h3>
+          </header>
+          <SceneSource sc={sc} onOpen={onOpenSource} />
+          {sc.quote && (
+            <blockquote className="sc-quote">
+              <b>{sc.speaker}</b>
+              «{sc.quote}»
+            </blockquote>
+          )}
+          {sc.link && <p className="sc-link">Зв’язка: {sc.link}</p>}
+        </article>
+      ))}
+      {ps.outro && (
+        <section className="sc-block">
+          <h2 className="sc-sub">Фінал</h2>
+          <p className="sc-voice">{ps.outro}</p>
+        </section>
       )}
     </div>
   )

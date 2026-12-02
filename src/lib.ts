@@ -206,3 +206,55 @@ export const plural = (n: number, one: string, few: string, many: string) => {
   if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few
   return many
 }
+
+export type ParsedScene = { n: number; title: string; screen: string; speaker: string; quote: string; link: string }
+export type ParsedScript = {
+  prompt: string
+  meta: string
+  params: [string, string][]
+  plan: string[]
+  intro: string
+  scenes: ParsedScene[]
+  outro: string
+}
+
+/** Розбирає текст сценарію (формат makeScript) на структуру для показу; null — якщо формат не впізнано. */
+export function parseScript(body: string): ParsedScript | null {
+  const parts = body.split(/\n(?=\[[^\]\n]+\])/)
+  const head = parts.shift() ?? ""
+  const out: ParsedScript = { prompt: "", meta: "", params: [], plan: [], intro: "", scenes: [], outro: "" }
+  for (const ln of head.split("\n")) {
+    if (ln.startsWith("Напрям:")) out.prompt = ln.slice(7).trim()
+    else if (/Фрагментів:/.test(ln)) out.meta = ln.trim()
+  }
+  for (const part of parts) {
+    const m = part.match(/^\[([^\]]+)\]\s*([^\n]*)\n?([\s\S]*)$/)
+    if (!m) continue
+    const [, tag, rest, text] = m
+    const lines = (tag.startsWith("СЦЕНА") ? text : `${rest}\n${text}`).split("\n").map((x) => x.trim()).filter(Boolean)
+    if (tag === "ПАРАМЕТРИ") {
+      out.params = lines.map((l) => {
+        const i = l.indexOf(":")
+        return [l.slice(0, i), l.slice(i + 1).trim()] as [string, string]
+      })
+    } else if (tag === "ПЛАН ДІЙ") out.plan = lines.map((l) => l.replace(/^\d+\.\s*/, ""))
+    else if (tag === "ВСТУП") out.intro = lines.join(" ")
+    else if (tag === "ФІНАЛ") out.outro = lines.join(" ")
+    else if (tag.startsWith("СЦЕНА")) {
+      const sc: ParsedScene = { n: Number(tag.replace(/\D/g, "")) || out.scenes.length + 1, title: rest.trim(), screen: "", speaker: "", quote: "", link: "" }
+      for (const l of lines) {
+        if (l.startsWith("На екрані:")) sc.screen = l.slice(10).trim()
+        else if (l.startsWith("Зв’язка:")) sc.link = l.slice(8).trim()
+        else {
+          const q = l.match(/^([^«]+): «(.*)»$/)
+          if (q) {
+            sc.speaker = q[1]
+            sc.quote = q[2]
+          }
+        }
+      }
+      out.scenes.push(sc)
+    }
+  }
+  return out.scenes.length ? out : null
+}
