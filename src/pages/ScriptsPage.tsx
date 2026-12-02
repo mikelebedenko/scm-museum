@@ -487,57 +487,15 @@ function ScriptView({
   onOpenSource?: (mid: string, t: number, e: number) => void
 }) {
   const ps = parseScript(script.body)
-  const [mode, setMode] = useState<"text" | "struct">("struct")
   const meta = (
     <p className="sc-meta">
       {dt(script.created)} · {script.sources.length} {plural(script.sources.length, "джерело", "джерела", "джерел")}
     </p>
   )
-  if (!ps || mode === "text") {
-    return (
-      <div className="sc-doc">
-        <div className="sc-doc-bar">
-          {meta}
-          {ps && (
-            <Segmented
-              aria-label="Вигляд сценарію"
-              value={mode}
-              onChange={setMode}
-              options={[
-                { value: "text", label: "Текст" },
-                { value: "struct", label: "Структура" },
-              ]}
-            />
-          )}
-        </div>
-        <pre className="scriptout">
-          {script.body.split("\n").map((ln, i, a) => {
-            const q = /^(?!На екрані)[^«\[]+: «.*»$/.test(ln)
-            return (
-              <span key={i} className={q ? "script-quote" : undefined}>
-                {ln}
-                {!q && i < a.length - 1 ? "\n" : ""}
-              </span>
-            )
-          })}
-        </pre>
-      </div>
-    )
-  }
+  if (!ps) return <pre className="scriptout">{script.body}</pre>
   return (
     <div className="sc-doc">
-      <div className="sc-doc-bar">
-        {meta}
-        <Segmented
-          aria-label="Вигляд сценарію"
-          value={mode}
-          onChange={setMode}
-          options={[
-            { value: "text", label: "Текст" },
-            { value: "struct", label: "Структура" },
-          ]}
-        />
-      </div>
+      {meta}
       {ps.prompt && <p className="sc-direction">{ps.prompt}</p>}
       {ps.params.length > 0 && (
         <div className="sc-chips">
