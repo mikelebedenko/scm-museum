@@ -45,7 +45,9 @@
 .sc-field { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
 .sc-field.is-wide { grid-column: 1 / -1; }
 .sc-field > span { font: var(--type-body-sm); color: var(--color-text-muted); }
-.sc-field textarea.sc-search { resize: vertical; font: inherit; }
+.sc-field .sc-search { margin-bottom: 0; }
+.sc-field textarea.sc-search { resize: vertical; font: inherit; border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); padding: var(--field-padding-y) var(--field-padding-x); background: var(--field-bg); }
+.sc-field textarea.sc-search:focus { border-color: var(--field-border-focus); }
 .sc-age { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 @media (max-width: 40rem) { .sc-params-grid { grid-template-columns: minmax(0, 1fr); } }
 .sc-params-toggle svg { transition: transform var(--dur-fast, 150ms); transform: rotate(-90deg); }
