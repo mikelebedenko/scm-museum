@@ -50,3 +50,6 @@
 @media (max-width: 40rem) { .sc-params-grid { grid-template-columns: minmax(0, 1fr); } }
 .sc-params-toggle svg { transition: transform var(--dur-fast, 150ms); transform: rotate(-90deg); }
 .sc-params-toggle[aria-expanded="true"] svg { transform: none; }
+
+/* сторінка «Сценарії»: місце під смугу прокрутки зарезервоване, щоб розкриття параметрів не зсувало вміст */
+.chat-scroll:has(> .sc-page) { scrollbar-gutter: stable; }
