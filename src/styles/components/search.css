@@ -120,3 +120,4 @@
 
 .sc-source-time.is-link { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--color-accent); }
 .sc-source-time.is-link:hover { text-decoration: underline; }
+.sc-page .c-bar .sc-quiet.btn { margin-left: calc(var(--space-4) * -1); }
