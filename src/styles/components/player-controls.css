@@ -24,3 +24,8 @@
 .hitchip { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; height: var(--control-sm); padding: 0 var(--space-2) 0 var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent-subtle); color: var(--color-accent); font: var(--fw-medium) var(--fs-sm) var(--font-mono); }
 .hitchip i { width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--color-accent); }
 .hitchip span { margin-left: var(--space-1); padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-text-on-accent); font: var(--fw-semibold) var(--fs-xs) var(--font-sans); } .hitchip:hover span { background: var(--color-accent-hover); }
+
+/* вибір одного варіанта (субтитри): кружок із крапкою */
+.radio { display: grid; place-items: center; flex: none; width: var(--space-4); height: var(--space-4); border: var(--border-width-thick) solid var(--color-border-strong); border-radius: var(--radius-full); }
+.on > .radio { border-color: var(--color-accent); }
+.on > .radio::after { content: ""; width: var(--space-2); height: var(--space-2); border-radius: var(--radius-full); background: var(--color-accent); }

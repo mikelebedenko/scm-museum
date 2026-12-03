@@ -330,7 +330,7 @@ export default function Media({
                       className="submenu"
                     >
                       <div className="pop-t">Субтитри</div>
-                      <div className="pop-list">
+                      <div className="pop-list" role="radiogroup" aria-label="Субтитри">
                         {([
                           ["off", "Вимкнені"],
                           ["uk", "Українська"],
@@ -338,15 +338,15 @@ export default function Media({
                         ] as const).map(([k, v]) => (
                           <button
                             key={k}
+                            role="radio"
+                            aria-checked={sub === k}
                             className={sub === k ? "on" : ""}
                             onClick={() => {
                               setSub(k)
                               setSubMenu(false)
                             }}
                           >
-                            <span className="box">
-                              {sub === k && <Icon n="check" s={11} />}
-                            </span>
+                            <span className="radio" />
                             {v}
                           </button>
                         ))}
