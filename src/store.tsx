@@ -474,6 +474,15 @@ export function useActions() {
         d.scripts = d.scripts.filter((x) => x.id !== id)
         addLog(s, "Видалення сценарію", "ok", actor)
       }),
+    updateScript: (id: string, title: string, body: string) =>
+      update((s) => {
+        const sc = D(s).scripts.find((x) => x.id === id)
+        if (sc) {
+          sc.title = title
+          sc.body = body
+          addLog(s, "Редагування сценарію", "ok", actor)
+        }
+      }),
     renameScript: (id: string, title: string) =>
       update((s) => {
         const sc = D(s).scripts.find((x) => x.id === id)

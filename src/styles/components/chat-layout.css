@@ -49,6 +49,8 @@
 .msg-ai .aitext { font: var(--type-body-lg); line-height: var(--lh-relaxed); }
 .chat-dock { position: relative; padding-right: var(--sbw, 0px); background: var(--panel-bg); padding-top: var(--space-2); }
 .chat-scroll > .chat-dock { position: sticky; }
+/* коротке згасання, щоб картки не обрізались різким краєм над полем запиту */
+.chat-dock::before { content: ""; position: absolute; left: 0; right: var(--sbw, 0px); bottom: 100%; height: var(--space-6); background: linear-gradient(to bottom, transparent, var(--panel-bg)); pointer-events: none; }
 
 /* розгорнута панель — картка з заголовком, як «Джерела» в референсі */
 .side:not(.is-rail) { padding: var(--space-4); background: var(--panel-bg); border-radius: var(--panel-radius); }
@@ -381,7 +383,6 @@
 .sc-row-date { flex: none; color: var(--color-text-subtle); font-size: var(--fs-md); }
 .sc-detail-head { display: flex; align-items: center; gap: var(--space-2); }
 .sc-detail-head .sc-h1 { flex: 1; min-width: 0; font: var(--type-h2); }
-.sc-name { flex: 1; }
 .sc-actions { display: flex; gap: var(--space-half); flex: none; }
 .sc-meta { color: var(--color-text-subtle); font-size: var(--fs-md); }
 .sc-search { width: 100%; box-sizing: border-box; margin-bottom: var(--space-3); padding: var(--field-padding-y) var(--field-padding-x); background: var(--field-bg); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); color: var(--color-text); }
@@ -424,13 +425,6 @@
 .lib-crumb { padding-left: 0; }
 .lib-crumb > button:first-child { margin-left: calc(var(--space-1) * 0.5); }
 
-/* прикріплені аудіофайли в «Додаткових матеріалах» */
-.lib-attach { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface-2); }
-.lib-attach-head { display: flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); }
-.lib-attach-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-size: var(--fs-md); }
-.lib-attach-head small { color: var(--color-text-subtle); font-size: var(--fs-xs); }
-.lib-attach audio { width: 100%; }
-.lib-attach-btn { margin-top: var(--space-3); width: 100%; }
 .lib-to-script { justify-self: start; margin-top: var(--space-2); }
 
 /* drawer-и: історія → матеріал поверх; кожен наступний зверху, попередні виглядають зліва */

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "../components/Button"
 import { Segmented } from "../components/Segmented"
 import { FilterButton } from "../components/FilterButton"
@@ -22,7 +22,7 @@ import {
   fragEnd,
   type Material,
 } from "../data"
-import { fmt } from "../lib"
+import { fmt, dt } from "../lib"
 
 type Nav =
   | { v: "menu" }
@@ -65,6 +65,8 @@ type Props = {
   /** Відкрити сторінку «Сценарії» з цією історією як джерелом. */
   onToScript: (id: string) => void
   onManageTags: () => void
+  /** Лише на сторінці «Сценарії»: список згенерованих сценаріїв поруч із бібліотекою. */
+  scripts?: { openId: string | null; onOpen: (id: string) => void }
 }
 
 export function LibPanel(p: Props) {
@@ -76,10 +78,8 @@ export function LibPanel(p: Props) {
   /* стек drawer-ів: історія → матеріал (відео/текст) поверх */
   const [stack, setStack] = useState<Nav[]>([])
   const [type, setType] = useState<TypeFilter>("all")
+  const [tab, setTab] = useState<"scripts" | "lib">("scripts")
   const [sheet, setSheet] = useState(false)
-  /* прикріплені аудіофайли до історій (лише в межах сесії, без збереження) */
-  const [attached, setAttached] = useState<Record<string, { name: string; size: number; url: string }[]>>({})
-  const fileRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (p.playReq)
@@ -519,15 +519,7 @@ export function LibPanel(p: Props) {
         {(() => {
           const extra = media.slice(1)
           const showTr = st.hasText && cover.kind !== "text"
-          const files = attached[d.id] ?? []
-          const addFile = (f?: File) => {
-            if (!f) return
-            setAttached((a) => ({ ...a, [d.id]: [...(a[d.id] ?? []), { name: f.name, size: f.size, url: URL.createObjectURL(f) }] }))
-          }
-          const removeFile = (url: string) => {
-            URL.revokeObjectURL(url)
-            setAttached((a) => ({ ...a, [d.id]: (a[d.id] ?? []).filter((x) => x.url !== url) }))
-          }
+          if (extra.length === 0 && !showTr) return null
           return (
             <>
               <hr className="lib-sep" />
@@ -539,34 +531,7 @@ export function LibPanel(p: Props) {
                 {showTr && (
                   <MatCard m={media[0]} asText onOpen={() => play(media[0].id, true)} />
                 )}
-                {files.map((f) => (
-                  <div key={f.url} className="lib-attach">
-                    <div className="lib-attach-head">
-                      <Icon n="audio" s={16} />
-                      <span className="lib-attach-name">{f.name}</span>
-                      <small>{(f.size / 1048576).toFixed(1)} МБ</small>
-                      <IconButton aria-label="Прибрати файл" onClick={() => removeFile(f.url)}>
-                        <Icon n="close" s={16} />
-                      </IconButton>
-                    </div>
-                    <audio controls src={f.url} />
-                  </div>
-                ))}
               </div>
-              <input
-                ref={fileRef}
-                type="file"
-                accept="audio/*"
-                hidden
-                onChange={(e) => {
-                  addFile(e.target.files?.[0])
-                  e.target.value = ""
-                }}
-              />
-              <Button className="lib-attach-btn" onClick={() => fileRef.current?.click()}>
-                <Icon n="plus" s={14} />
-                Прикріпити аудіофайл
-              </Button>
             </>
           )
         })()}
@@ -664,6 +629,7 @@ export function LibPanel(p: Props) {
 
   if (!p.open) {
     const railGo = (to: Nav) => {
+      setTab("lib")
       go(to)
       p.onToggle()
     }
@@ -672,6 +638,15 @@ export function LibPanel(p: Props) {
       { icon: "star", label: "Вибрані історії", run: () => railGo({ v: "favs" }) },
       { icon: "tag", label: "Список тегів", run: () => railGo({ v: "tags" }) },
     ]
+    if (p.scripts)
+      items.unshift({
+        icon: "file",
+        label: "Згенеровані сценарії",
+        run: () => {
+          setTab("scripts")
+          p.onToggle()
+        },
+      })
     return (
       <aside className="lib-rail" aria-label="Бібліотека">
         <Tip text="Показати бібліотеку">
@@ -682,7 +657,7 @@ export function LibPanel(p: Props) {
         <hr className="lib-rail-sep" />
         {items.map((it, i) => (
           <span key={it.label} className="lib-rail-item">
-            {i === 1 && <hr className="lib-rail-sep" />}
+            {it.icon === "star" && <hr className="lib-rail-sep" />}
             <Tip text={it.label}>
               <IconButton aria-label={it.label} onClick={it.run}>
                 <Icon n={it.icon} s={22} />
@@ -730,12 +705,48 @@ export function LibPanel(p: Props) {
     <aside className="lib" aria-label="Бібліотека">
       <div className="lib-main">
         <div className="lib-scroll">
-            {nav.v === "menu" ? (
+            {p.scripts && (
+              <div className="lib-head">
+                <Segmented
+                  className="lib-seg"
+                  aria-label="Права панель"
+                  value={tab}
+                  onChange={setTab}
+                  options={[
+                    { value: "scripts", label: "Сценарії" },
+                    { value: "lib", label: "Бібліотека" },
+                  ]}
+                />
+                {collapseBtn}
+              </div>
+            )}
+            {p.scripts && tab === "scripts" ? (
+              data.scripts.length === 0 ? (
+                <p className="lib-hint">Згенерованих сценаріїв ще немає.</p>
+              ) : (
+                <ul className="sc-list">
+                  {data.scripts.map((sc) => (
+                    <li key={sc.id}>
+                      <button
+                        className="sc-row"
+                        aria-current={p.scripts?.openId === sc.id || undefined}
+                        onClick={() => p.scripts?.onOpen(sc.id)}
+                      >
+                        <span className="sc-row-title">{sc.title}</span>
+                        <span className="sc-row-date">{dt(sc.created)}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )
+            ) : nav.v === "menu" ? (
               <>
-                <div className="lib-head">
-                  <h2 className="side-head lib-title">Бібліотека</h2>
-                  {collapseBtn}
-                </div>
+                {!p.scripts && (
+                  <div className="lib-head">
+                    <h2 className="side-head lib-title">Бібліотека</h2>
+                    {collapseBtn}
+                  </div>
+                )}
                 <nav className="side-nav lib-menu lib-menu-main">
                     <NavItem icon="grid" label="Усі історії" count={allIds.length} to={{ v: "all" }} />
                     <hr className="lib-sep" />
@@ -750,7 +761,7 @@ export function LibPanel(p: Props) {
                     <Icon n="back" s={20} />
                   </IconButton>
                   <span>{title}</span>
-                  {collapseBtn}
+                  {!p.scripts && collapseBtn}
                 </div>
                 <div className="lib-body">{body}</div>
               </>

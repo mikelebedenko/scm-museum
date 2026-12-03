@@ -214,6 +214,34 @@ export type ParsedScript = {
   outro: string
 }
 
+export type ScriptEdit = {
+  intro: string
+  outro: string
+  /** За порядком сцен у тексті. */
+  scenes: { title: string; removed: boolean }[]
+}
+
+/** Вносить правки в текст сценарію, не чіпаючи джерела й цитати; сцени перенумеровуються. */
+export function editScript(body: string, e: ScriptEdit) {
+  const line = (x: string) => x.replace(/\s*\n\s*/g, " ").trim()
+  let i = 0
+  let n = 0
+  return body
+    .split(/\n(?=\[[^\]\n]+\])/)
+    .map((part) => {
+      if (part.startsWith("[ВСТУП]")) return `[ВСТУП]\n${line(e.intro)}\n`
+      if (part.startsWith("[ФІНАЛ]")) return `[ФІНАЛ]\n${line(e.outro)}\n`
+      if (!part.startsWith("[СЦЕНА")) return part
+      const sc = e.scenes[i++]
+      if (!sc || sc.removed) return null
+      const [first, ...rest] = part.split("\n")
+      const title = line(sc.title) || first.replace(/^\[[^\]]+\]\s*/, "")
+      return [`[СЦЕНА ${++n}] ${title}`, ...rest].join("\n")
+    })
+    .filter((x) => x !== null)
+    .join("\n")
+}
+
 /** Розбирає текст сценарію (формат makeScript) на структуру для показу; null — якщо формат не впізнано. */
 export function parseScript(body: string): ParsedScript | null {
   const parts = body.split(/\n(?=\[[^\]\n]+\])/)

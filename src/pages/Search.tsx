@@ -481,6 +481,7 @@ export default function Search() {
           setView("scripts")
         }}
         onManageTags={() => setTagsM(true)}
+        scripts={view === "scripts" ? { openId: scriptOpenId, onOpen: setScriptOpenId } : undefined}
       />
 
       {tagsM && <TagsModal onClose={() => setTagsM(false)} />}
