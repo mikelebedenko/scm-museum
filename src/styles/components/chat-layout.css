@@ -200,7 +200,7 @@
 .lib-story .lib-thumb-sel { z-index: 2; }
 .lib-story:hover { background: var(--color-surface-3); }
 
-/* додаткові матеріали історії */
+/* матеріали історії */
 .lib-subhead { font: var(--type-h3); color: var(--color-text); }
 .lib-detail > .lib-sep { margin: var(--space-2) 0; }
 .lib-kind-ico { flex: none; display: inline-grid; place-items: center; color: var(--color-text-subtle); }

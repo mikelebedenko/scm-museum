@@ -523,7 +523,7 @@ export function LibPanel(p: Props) {
           return (
             <>
               <hr className="lib-sep" />
-              <h4 className="lib-subhead">Додаткові матеріали</h4>
+              <h4 className="lib-subhead">Матеріали</h4>
               <div className="lib-cards">
                 {extra.map((m) => (
                   <MatCard key={m.id} m={m} onOpen={() => play(m.id)} />
@@ -565,7 +565,7 @@ export function LibPanel(p: Props) {
           return (
             <>
               <hr className="lib-sep" />
-              <h4 className="lib-subhead">Додаткові матеріали</h4>
+              <h4 className="lib-subhead">Матеріали</h4>
               <div className="lib-cards">
                 {others.map((m) => (
                   <MatCard
