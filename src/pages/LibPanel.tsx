@@ -60,8 +60,6 @@ type Props = {
   onToggleFrag: (id: string) => void
   onSetStories: (ids: string[], on: boolean) => void
   onClear: () => void
-  /** Перехід до генерації; на сторінці «Сценарії» не передається — там своя кнопка. */
-  onGenerate?: () => void
   /** Відкрити сторінку «Сценарії» з цією історією як джерелом. */
   onToScript: (id: string) => void
   onManageTags: () => void
@@ -821,12 +819,6 @@ export function LibPanel(p: Props) {
             </button>
             <LinkButton onClick={p.onClear}>Очистити все</LinkButton>
           </div>
-          {p.onGenerate && (
-            <Button variant="primary" disabled={!p.canScript} onClick={p.onGenerate}>
-              <Icon n="spark" s={14} />
-              Згенерувати сценарій
-            </Button>
-          )}
         </div>
       )}
       {stack.length > 0 && (() => {

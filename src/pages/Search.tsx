@@ -156,15 +156,6 @@ export default function Search() {
 
   const composer = (
     <Composer
-      end={
-        <Button
-          disabled={!perms.has("script") || scriptIds.length === 0}
-          onClick={() => setView("scripts")}
-        >
-          <Icon n="spark" s={14} />
-          Згенерувати сценарій
-        </Button>
-      }
       send={{ label: "Шукати", disabled: busy || !input.trim(), onClick: () => send(input) }}
     >
       <textarea
@@ -474,7 +465,6 @@ export default function Search() {
           )
         }
         onClear={clearSel}
-        onGenerate={view === "scripts" ? undefined : () => setView("scripts")}
         onToScript={(id) => {
           setStorySel((cur) => (cur.includes(id) ? cur : [...cur, id]))
           setScriptOpenId(null)

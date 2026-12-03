@@ -180,8 +180,7 @@
 /* структура панелі: прокрутка + нижня панель вибору + шторка */
 .lib { padding: 0; gap: 0; overflow: hidden; }
 .lib-scroll { flex: 1; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
-.lib-bar { flex: none; display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); background: var(--panel-bg); border-top: var(--border-width) solid var(--color-border); }
-.lib-bar .btn { width: 100%; }
+.lib-bar { flex: none; display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--panel-bg); border-top: var(--border-width) solid var(--color-border); }
 .lib-sheet { flex: 1; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); animation: sheet-in var(--duration-base) ease-out; }
 @keyframes sheet-in { from { opacity: 0; transform: translateY(var(--space-4)); } to { opacity: 1; transform: none; } }
 .sel-toggle { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--fs-md); }
