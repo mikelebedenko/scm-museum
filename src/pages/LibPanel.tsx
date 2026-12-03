@@ -62,6 +62,8 @@ type Props = {
   onClear: () => void
   /** Перехід до генерації; на сторінці «Сценарії» не передається — там своя кнопка. */
   onGenerate?: () => void
+  /** Відкрити сторінку «Сценарії» з цією історією як джерелом. */
+  onToScript: (id: string) => void
   onManageTags: () => void
 }
 
@@ -495,6 +497,19 @@ export function LibPanel(p: Props) {
               </button>
             ))}
         </div>
+        {p.canScript && (
+          <Button
+            variant="primary"
+            className="lib-to-script"
+            onClick={() => {
+              setStack([])
+              p.onToScript(d.id)
+            }}
+          >
+            <Icon n="spark" s={14} />
+            До сценарію
+          </Button>
+        )}
         {cover.kind === "text" && cover.segments[0] && (
           <div className="lib-quote-wrap">
             <p className="lib-quote">«{cover.segments[0].uk}»</p>

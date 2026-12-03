@@ -431,6 +431,7 @@
 .lib-attach-head small { color: var(--color-text-subtle); font-size: var(--fs-xs); }
 .lib-attach audio { width: 100%; }
 .lib-attach-btn { margin-top: var(--space-3); width: 100%; }
+.lib-to-script { justify-self: start; margin-top: var(--space-2); }
 
 /* drawer-и: історія → матеріал поверх; кожен наступний зверху, попередні виглядають зліва */
 .drawer-layer { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; justify-content: flex-end; }

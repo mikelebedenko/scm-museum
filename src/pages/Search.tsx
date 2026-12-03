@@ -475,6 +475,11 @@ export default function Search() {
         }
         onClear={clearSel}
         onGenerate={view === "scripts" ? undefined : () => setView("scripts")}
+        onToScript={(id) => {
+          setStorySel((cur) => (cur.includes(id) ? cur : [...cur, id]))
+          setScriptOpenId(null)
+          setView("scripts")
+        }}
         onManageTags={() => setTagsM(true)}
       />
 
