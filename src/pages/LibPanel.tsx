@@ -63,7 +63,7 @@ type Props = {
   /** Відкрити сторінку «Сценарії» з цією історією як джерелом. */
   onToScript: (id: string) => void
   onManageTags: () => void
-  /** Лише на сторінці «Сценарії»: список згенерованих сценаріїв поруч із бібліотекою. */
+  /** Лише на сторінці «Сценарії»: замість бібліотеки панель показує згенеровані сценарії. */
   scripts?: { openId: string | null; onOpen: (id: string) => void }
 }
 
@@ -76,7 +76,6 @@ export function LibPanel(p: Props) {
   /* стек drawer-ів: історія → матеріал (відео/текст) поверх */
   const [stack, setStack] = useState<Nav[]>([])
   const [type, setType] = useState<TypeFilter>("all")
-  const [tab, setTab] = useState<"scripts" | "lib">("scripts")
   const [sheet, setSheet] = useState(false)
 
   useEffect(() => {
@@ -625,30 +624,25 @@ export function LibPanel(p: Props) {
     body = <StoryRows ids={tagStories(nav.id)} empty="З цим тегом ще немає історій." />
   }
 
+  const panelName = p.scripts ? "Сценарії" : "Бібліотека"
+  const showLabel = p.scripts ? "Показати сценарії" : "Показати бібліотеку"
+
   if (!p.open) {
     const railGo = (to: Nav) => {
-      setTab("lib")
       go(to)
       p.onToggle()
     }
-    const items: { icon: IconName; label: string; run: () => void }[] = [
-      { icon: "grid", label: "Усі історії", run: () => railGo({ v: "all" }) },
-      { icon: "star", label: "Вибрані історії", run: () => railGo({ v: "favs" }) },
-      { icon: "tag", label: "Список тегів", run: () => railGo({ v: "tags" }) },
-    ]
-    if (p.scripts)
-      items.unshift({
-        icon: "file",
-        label: "Згенеровані сценарії",
-        run: () => {
-          setTab("scripts")
-          p.onToggle()
-        },
-      })
+    const items: { icon: IconName; label: string; run: () => void }[] = p.scripts
+      ? [{ icon: "file", label: "Згенеровані сценарії", run: p.onToggle }]
+      : [
+          { icon: "grid", label: "Усі історії", run: () => railGo({ v: "all" }) },
+          { icon: "star", label: "Вибрані історії", run: () => railGo({ v: "favs" }) },
+          { icon: "tag", label: "Список тегів", run: () => railGo({ v: "tags" }) },
+        ]
     return (
-      <aside className="lib-rail" aria-label="Бібліотека">
-        <Tip text="Показати бібліотеку">
-          <IconButton aria-label="Показати бібліотеку" onClick={p.onToggle}>
+      <aside className="lib-rail" aria-label={panelName}>
+        <Tip text={showLabel}>
+          <IconButton aria-label={showLabel} onClick={p.onToggle}>
             <Icon n="panelR" s={20} />
           </IconButton>
         </Tip>
@@ -669,7 +663,7 @@ export function LibPanel(p: Props) {
   const collapseBtn = (
     <IconButton
       className="lib-collapse"
-      aria-label="Сховати бібліотеку"
+      aria-label={p.scripts ? "Сховати сценарії" : "Сховати бібліотеку"}
       onClick={p.onToggle}
     >
       <Icon n="panelR" s={20} />
@@ -698,53 +692,43 @@ export function LibPanel(p: Props) {
   ]
     .filter(Boolean)
     .join(" · ")
-  const showBar = !!p.selSummary
+  /* на сторінці «Сценарії» вибрані джерела вже видно в полі запиту */
+  const showBar = !p.scripts && !!p.selSummary
   return (
-    <aside className="lib" aria-label="Бібліотека">
+    <aside className="lib" aria-label={panelName}>
       <div className="lib-main">
         <div className="lib-scroll">
-            {p.scripts && (
-              <div className="lib-head">
-                <Segmented
-                  className="lib-seg"
-                  aria-label="Права панель"
-                  value={tab}
-                  onChange={setTab}
-                  options={[
-                    { value: "scripts", label: "Сценарії" },
-                    { value: "lib", label: "Бібліотека" },
-                  ]}
-                />
-                {collapseBtn}
-              </div>
-            )}
-            {p.scripts && tab === "scripts" ? (
-              data.scripts.length === 0 ? (
-                <p className="lib-hint">Згенерованих сценаріїв ще немає.</p>
-              ) : (
-                <ul className="sc-list">
-                  {data.scripts.map((sc) => (
-                    <li key={sc.id}>
-                      <button
-                        className="sc-row"
-                        aria-current={p.scripts?.openId === sc.id || undefined}
-                        onClick={() => p.scripts?.onOpen(sc.id)}
-                      >
-                        <span className="sc-row-title">{sc.title}</span>
-                        <span className="sc-row-date">{dt(sc.created)}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )
+            {p.scripts ? (
+              <>
+                <div className="lib-head">
+                  <h2 className="side-head lib-title">Сценарії</h2>
+                  {collapseBtn}
+                </div>
+                {data.scripts.length === 0 ? (
+                  <p className="lib-hint">Згенерованих сценаріїв ще немає.</p>
+                ) : (
+                  <ul className="sc-list">
+                    {data.scripts.map((sc) => (
+                      <li key={sc.id}>
+                        <button
+                          className="sc-row"
+                          aria-current={p.scripts?.openId === sc.id || undefined}
+                          onClick={() => p.scripts?.onOpen(sc.id)}
+                        >
+                          <span className="sc-row-title">{sc.title}</span>
+                          <span className="sc-row-date">{dt(sc.created)}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
             ) : nav.v === "menu" ? (
               <>
-                {!p.scripts && (
-                  <div className="lib-head">
-                    <h2 className="side-head lib-title">Бібліотека</h2>
-                    {collapseBtn}
-                  </div>
-                )}
+                <div className="lib-head">
+                  <h2 className="side-head lib-title">Бібліотека</h2>
+                  {collapseBtn}
+                </div>
                 <nav className="side-nav lib-menu lib-menu-main">
                     <NavItem icon="grid" label="Усі історії" count={allIds.length} to={{ v: "all" }} />
                     <hr className="lib-sep" />
@@ -759,13 +743,13 @@ export function LibPanel(p: Props) {
                     <Icon n="back" s={20} />
                   </IconButton>
                   <span>{title}</span>
-                  {!p.scripts && collapseBtn}
+                  {collapseBtn}
                 </div>
                 <div className="lib-body">{body}</div>
               </>
             )}
           </div>
-        {sheet && (
+        {sheet && showBar && (
           <>
             <button className="lib-backdrop" aria-label="Закрити список" onClick={() => setSheet(false)} />
         <div className="lib-sheet" role="dialog" aria-label="Джерела для сценарію">

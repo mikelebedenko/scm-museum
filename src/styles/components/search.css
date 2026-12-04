@@ -125,7 +125,6 @@
 /* список згенерованих сценаріїв у правій панелі: назва над датою */
 .lib .sc-row { flex-direction: column; align-items: stretch; justify-content: center; gap: var(--space-half); }
 .lib .sc-row[aria-current] { background: var(--color-surface-3); }
-.lib-head > .lib-seg { flex: 1; min-width: 0; }
 
 /* правка сценарію */
 .sc-edit { display: grid; gap: var(--space-4); padding-inline: var(--space-4); }
