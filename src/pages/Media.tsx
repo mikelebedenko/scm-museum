@@ -21,6 +21,8 @@ import { fmt } from "../lib"
 import { TagPicker, UserTagChips } from "./shared"
 
 const SPEEDS = [0.5, 1, 1.5, 2]
+/** Скільки системних тегів видно до «+N». */
+const TAGS_SHOWN = 5
 
 export default function Media({
   id,
@@ -56,6 +58,7 @@ export default function Media({
   const [sub, setSub] = useState<"off" | "uk" | "en">("uk")
   const [subMenu, setSubMenu] = useState(false)
   const [trLang, setTrLang] = useState<"uk" | "en">("uk")
+  const [allTags, setAllTags] = useState(false)
   const cur = useRef<HTMLButtonElement>(null)
   const dur = m?.duration ?? 1
 
@@ -126,6 +129,9 @@ export default function Media({
         : null
   const seg = idx >= 0 ? m.segments[idx] : null
   const frs = fragments.filter((f) => f.mid === m.id)
+  /* жанр уже показано міткою над тегами */
+  const genre = m.kind === "text" ? genreOf(story(m.storyId).tags)?.toLowerCase() : undefined
+  const sysTags = m.tags.filter((x) => x.toLowerCase() !== genre)
 
   return (
     <div className={`mpanel ${inline ? "inline" : ""}`}>
@@ -377,7 +383,21 @@ export default function Media({
             <div className={`mtitle ${textual ? "is-text" : ""}`}>
               <div>
                 {inline && eyebrow && <div className="meyebrow">{eyebrow}</div>}
-                <h1>{inline ? m.story : m.title}</h1>
+                <div className="mtitle-row">
+                  <h1>{inline ? m.story : m.title}</h1>
+                  <IconButton
+                    className="fav"
+                    active={fav}
+                    aria-label={fav ? "Видалити з вибраного" : "Додати до вибраного"}
+                    title={fav ? "Видалити з вибраного" : "Додати до вибраного"}
+                    onClick={() => {
+                      a.toggleFav(m.storyId)
+                      toast(fav ? "Історію видалено з вибраного" : "Історію додано до вибраного")
+                    }}
+                  >
+                    <Icon n="star" s={20} fill={fav} />
+                  </IconButton>
+                </div>
                 <p>
                   {m.kind === "text" && genreOf(story(m.storyId).tags) ? (
                     <span className="lib-genre">{genreOf(story(m.storyId).tags)}</span>
@@ -393,44 +413,31 @@ export default function Media({
                   {` · ${LANG[m.lang]}`}
                 </p>
                 <div className="chips mtags">
-                  {m.tags
-                    /* жанр уже показано міткою над тегами */
-                    .filter((x) => m.kind !== "text" || x.toLowerCase() !== genreOf(story(m.storyId).tags)?.toLowerCase())
-                    .map((x) => (
-                      <Chip key={x}>{x}</Chip>
-                    ))}
+                  {(allTags ? sysTags : sysTags.slice(0, TAGS_SHOWN)).map((x) => (
+                    <Chip key={x}>{x}</Chip>
+                  ))}
+                  {!allTags && sysTags.length > TAGS_SHOWN && (
+                    <button type="button" className="chip mtags-more" onClick={() => setAllTags(true)}>
+                      +{sysTags.length - TAGS_SHOWN}
+                    </button>
+                  )}
+                </div>
+                <div className="chips mtags is-mine">
                   <UserTagChips storyId={m.storyId} removable />
                   <TagPicker storyId={m.storyId} />
                 </div>
               </div>
               <div className="mactions">
-                <Button
-                  variant={fav ? "primary" : "default"}
-                  onClick={() => {
-                    a.toggleFav(m.storyId)
-                    toast(
-                      fav
-                        ? "Історію видалено з вибраного"
-                        : "Історію додано до вибраного",
-                    )
-                  }}
-                >
-                  <Icon n="star" s={14} fill={fav} />
-                  {fav ? "У вибраному" : "Додати до вибраного"}
-                </Button>
-                {onToggleSelected && (
-                  <Button
-                      variant={selected ? "primary" : "default"}
-                    onClick={onToggleSelected}
-                  >
-                    <Icon n={selected ? "check" : "plus"} s={14} />
-                    {selected ? "У сценарії" : "Додати до сценарію"}
-                  </Button>
-                )}
                 {onToScript && (
                   <Button variant="primary" onClick={onToScript}>
                     <Icon n="spark" s={14} />
                     До сценарію
+                  </Button>
+                )}
+                {onToggleSelected && (
+                  <Button className="mpick" aria-pressed={selected} onClick={onToggleSelected}>
+                    <Icon n={selected ? "check" : "plus"} s={14} />
+                    {selected ? "У добірці" : "Додати в добірку"}
                   </Button>
                 )}
               </div>
