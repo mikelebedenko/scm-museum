@@ -6,7 +6,7 @@ import { Segmented } from "../components/Segmented"
 import { Checkbox } from "../components/Checkbox"
 import { IconButton } from "../components/IconButton"
 import { LinkButton } from "../components/LinkButton"
-import { Icon, Modal, toast } from "../ui"
+import { Icon, Modal, Tip, toast } from "../ui"
 import { useActions, useMe, useStore } from "../store"
 import {
   stories,
@@ -177,29 +177,34 @@ export function ScriptsPage(p: Props) {
             <h1 className="sc-h1">{open.title}</h1>
             <div className="sc-actions">
               {p.canScript && (
-                <IconButton aria-label="Редагувати як новий сценарій" title="Редагувати як новий сценарій" onClick={() => startFrom(open)}>
-                  <Icon n="edit" s={18} />
-                </IconButton>
+                <Button onClick={() => startFrom(open)}>
+                  <Icon n="spark" s={14} />
+                  Створити на основі
+                </Button>
               )}
-              <IconButton
-                aria-label="Копіювати"
-                onClick={() => {
-                  navigator.clipboard?.writeText(open.body)
-                  toast("Скопійовано")
-                }}
-              >
-                <Icon n="copy" s={18} />
-              </IconButton>
-              <IconButton
-                aria-label="Видалити"
-                onClick={() => {
-                  a.deleteScript(open.id)
-                  setOpenId(null)
-                  toast("Сценарій видалено")
-                }}
-              >
-                <Icon n="trash" s={18} />
-              </IconButton>
+              <Tip text="Копіювати текст">
+                <IconButton
+                  aria-label="Копіювати текст"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(open.body)
+                    toast("Текст сценарію скопійовано")
+                  }}
+                >
+                  <Icon n="copy" s={18} />
+                </IconButton>
+              </Tip>
+              <Tip text="Видалити">
+                <IconButton
+                  aria-label="Видалити"
+                  onClick={() => {
+                    a.deleteScript(open.id)
+                    setOpenId(null)
+                    toast("Сценарій видалено")
+                  }}
+                >
+                  <Icon n="trash" s={18} />
+                </IconButton>
+              </Tip>
             </div>
           </div>
           <ScriptView script={open} onOpenSource={p.onOpenSource} />
