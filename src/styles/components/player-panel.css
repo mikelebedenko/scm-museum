@@ -77,3 +77,10 @@
 .mpanel.inline .mtitle .mtags:not(.is-mine) { margin-top: var(--space-4); }
 .mpanel.inline .mright:not(.is-text) { margin-top: var(--space-4); }
 .mpanel.inline .mtitle p:not(.msum):first-child { margin-top: 0; }
+
+/* сховати транскрипцію: стрілка зліва від заголовка */
+.tr-toggle { display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-md); font: inherit; color: inherit; }
+.tr-toggle svg { color: var(--color-text-muted); transition: transform var(--duration-base); }
+.tr-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.mpanel.inline .tr-head:has(.tr-toggle) { padding-block: var(--space-2); }
+.mpanel.inline .trans[hidden] { display: none; }

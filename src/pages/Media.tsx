@@ -74,6 +74,12 @@ export default function Media({
     else void player.current?.requestFullscreen()
   }
   const dur = m?.duration ?? 1
+  /* транскрипцію можна сховати; вибір запам’ятовується для всіх історій */
+  const [trHidden, setTrHidden] = useState(() => localStorage.getItem("museum.trHidden") === "1")
+  const toggleTr = () => {
+    localStorage.setItem("museum.trHidden", trHidden ? "0" : "1")
+    setTrHidden(!trHidden)
+  }
 
   useEffect(() => {
     setT(t0)
@@ -440,19 +446,28 @@ export default function Media({
           </section>
           <section className={`mright ${textual ? "is-text" : ""}`}>
             <div className="tr-head">
-              {!textual && <h4>Транскрипція</h4>}
-              <Segmented
-                className="lib-seg tr-lang"
-                aria-label="Мова тексту"
-                value={trLang}
-                onChange={setTrLang}
-                options={[
-                  { value: "uk", label: "Укр" },
-                  { value: "en", label: "Eng" },
-                ]}
-              />
+              {!textual && (
+                <h4>
+                  <button type="button" className="tr-toggle" aria-expanded={!trHidden} onClick={toggleTr}>
+                    <Icon n="down" s={16} />
+                    Транскрипція
+                  </button>
+                </h4>
+              )}
+              {(textual || !trHidden) && (
+                <Segmented
+                  className="lib-seg tr-lang"
+                  aria-label="Мова тексту"
+                  value={trLang}
+                  onChange={setTrLang}
+                  options={[
+                    { value: "uk", label: "Укр" },
+                    { value: "en", label: "Eng" },
+                  ]}
+                />
+              )}
             </div>
-              <div className="trans" lang={trLang}>
+              <div className="trans" lang={trLang} hidden={!textual && trHidden}>
                 {m.segments.map((s, i) => (
                   <button
                     key={i}
