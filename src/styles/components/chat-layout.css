@@ -405,6 +405,9 @@
 .drawer-head { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: var(--control-lg); padding: var(--space-3) var(--space-4); }
 .drawer-head h3 { margin: 0; font: var(--type-h3); }
 .drawer-body { flex: 1; min-height: 0; overflow: auto; }
+/* крестик на затемненні зліва: там клік теж закриває */
+.drawer-out-close { position: absolute; top: var(--space-4); right: calc(100% + var(--space-2)); display: grid; place-items: center; width: var(--control-md); height: var(--control-md); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-full); background: var(--color-surface-2); color: var(--color-text-muted); }
+.drawer-out-close:hover, .drawer-backdrop:hover + .drawer .drawer-out-close { background: var(--color-surface-3); color: var(--color-text); }
 /* назва історії живе лише в шапці */
 .drawer-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); }
 .drawer .drawer-head .drawer-title h3 { flex: 0 1 auto; margin: 0; font: var(--type-h2); }

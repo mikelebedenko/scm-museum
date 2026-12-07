@@ -609,6 +609,10 @@ export function LibPanel(p: Props) {
           <div className="drawer-layer">
             <button className="drawer-backdrop" aria-label="Закрити" onClick={closeAll} />
             <section className="drawer" role="dialog" aria-label="Матеріал">
+              {/* підказка, що клік поза панеллю її закриває */}
+              <button type="button" className="drawer-out-close" aria-label="Закрити панель" onClick={closeAll}>
+                <Icon n="close" s={20} />
+              </button>
               <header className="drawer-head">
                 {i > 0 && (
                   <IconButton aria-label="Назад" onClick={closeTop}>
