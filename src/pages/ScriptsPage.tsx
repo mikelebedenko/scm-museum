@@ -285,42 +285,6 @@ export function ScriptsPage(p: Props) {
         )}
 
         <Composer
-          context={
-            sourcesCount > 0 && (
-            <div className="sc-sources-row">
-              {p.storySel.slice(0, 6).map((id) => (
-                <span key={id} className="sc-src">
-                  <span>{story(id).title}</span>
-                  <button aria-label="Прибрати джерело" onClick={() => p.onToggleStory(id)}>
-                    <Icon n="close" s={12} />
-                  </button>
-                </span>
-              ))}
-              {p.fragSel.slice(0, Math.max(0, 6 - p.storySel.length)).map((fid) => {
-                const f = frag(fid)
-                return (
-                  <span key={fid} className="sc-src">
-                    <span>
-                      {mat(f.mid).story} · {fmt(fragStart(f))}–{fmt(fragEnd(f))}
-                    </span>
-                    <button aria-label="Прибрати фрагмент" onClick={() => p.onToggleFrag(fid)}>
-                      <Icon n="close" s={12} />
-                    </button>
-                  </span>
-                )
-              })}
-              {sourcesCount > 6 && (
-                <span className="sc-src is-more">+{sourcesCount - 6} ще</span>
-              )}
-            </div>
-            )
-          }
-          start={
-            <Button className="sc-quiet" onClick={() => setPicker(true)}>
-              <Icon n="plus" s={14} />
-              Джерела{sourcesCount > 0 ? ` · ${sourcesCount}` : ""}
-            </Button>
-          }
           action={
             <>
               <Button
@@ -452,6 +416,41 @@ export function ScriptsPage(p: Props) {
           </div>
             </div>
           )}
+        </div>
+        <div className="sc-field is-wide">
+          <span>Джерела{sourcesCount > 0 ? ` · ${sourcesCount}` : ""}</span>
+          {sourcesCount > 0 && (
+            <div className="sc-sources-row">
+              {p.storySel.slice(0, 6).map((id) => (
+                <span key={id} className="sc-src">
+                  <span>{story(id).title}</span>
+                  <button aria-label="Прибрати джерело" onClick={() => p.onToggleStory(id)}>
+                    <Icon n="close" s={12} />
+                  </button>
+                </span>
+              ))}
+              {p.fragSel.slice(0, Math.max(0, 6 - p.storySel.length)).map((fid) => {
+                const f = frag(fid)
+                return (
+                  <span key={fid} className="sc-src">
+                    <span>
+                      {mat(f.mid).story} · {fmt(fragStart(f))}–{fmt(fragEnd(f))}
+                    </span>
+                    <button aria-label="Прибрати фрагмент" onClick={() => p.onToggleFrag(fid)}>
+                      <Icon n="close" s={12} />
+                    </button>
+                  </span>
+                )
+              })}
+              {sourcesCount > 6 && (
+                <span className="sc-src is-more">+{sourcesCount - 6} ще</span>
+              )}
+            </div>
+          )}
+          <Button size="sm" className="sc-quiet sc-add-source" onClick={() => setPicker(true)}>
+            <Icon n="plus" s={14} />
+            Додати джерела
+          </Button>
         </div>
       </div>
         </Composer>
