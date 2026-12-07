@@ -31,9 +31,6 @@ export default function Media({
   onClose,
   inline = false,
   textOnly = false,
-  selected,
-  onToggleSelected,
-  onToScript,
 }: {
   id: string
   t0?: number
@@ -41,10 +38,6 @@ export default function Media({
   onClose: () => void
   inline?: boolean
   textOnly?: boolean
-  selected?: boolean
-  onToggleSelected?: () => void
-  /** Відкрити сторінку «Сценарії» з цією історією як джерелом. */
-  onToScript?: () => void
 }) {
   const { state } = useStore()
   const { data } = useMe()
@@ -413,20 +406,6 @@ export default function Media({
                   {` · ${LANG[m.lang]}`}
                 </p>
                 <p className="msum">{story(m.storyId).summary}</p>
-                <div className="mactions">
-                  {onToScript && (
-                    <Button variant="primary" onClick={onToScript}>
-                      <Icon n="spark" s={14} />
-                      До сценарію
-                    </Button>
-                  )}
-                  {onToggleSelected && (
-                    <Button className="mpick" aria-pressed={selected} onClick={onToggleSelected}>
-                      <Icon n={selected ? "check" : "plus"} s={14} />
-                      {selected ? "У добірці" : "Додати в добірку"}
-                    </Button>
-                  )}
-                </div>
                 <div className="chips mtags">
                   {(allTags ? sysTags : sysTags.slice(0, TAGS_SHOWN)).map((x) => (
                     <Chip key={x}>{x}</Chip>

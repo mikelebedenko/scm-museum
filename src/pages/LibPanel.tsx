@@ -360,16 +360,6 @@ export function LibPanel(p: Props) {
           e0={cur.e}
           inline
           textOnly={cur.text}
-          selected={p.storySel.includes(st.id)}
-          onToggleSelected={() => p.onToggleStory(st.id)}
-          onToScript={
-            p.canScript
-              ? () => {
-                  setStack([])
-                  p.onToScript(st.id)
-                }
-              : undefined
-          }
           onClose={closeTop}
         />
         {(() => {
@@ -620,6 +610,8 @@ export function LibPanel(p: Props) {
       {stack.length > 0 && (() => {
         const i = stack.length - 1
         const d = stack[i]
+        const sid = d.v === "play" ? storyOf(d.id) : ""
+        const picked = p.storySel.includes(sid)
         return (
           <div className="drawer-layer">
             <button className="drawer-backdrop" aria-label="Закрити" onClick={closeAll} />
@@ -630,7 +622,35 @@ export function LibPanel(p: Props) {
                     <Icon n="back" s={20} />
                   </IconButton>
                 )}
-                <h3>{d.v === "play" ? story(storyOf(d.id)).title : "Історія"}</h3>
+                <h3>{d.v === "play" ? story(sid).title : "Історія"}</h3>
+                {d.v === "play" && (
+                  <div className="drawer-actions">
+                    {p.canScript && (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        aria-label="До сценарію"
+                        onClick={() => {
+                          setStack([])
+                          p.onToScript(sid)
+                        }}
+                      >
+                        <Icon n="spark" s={14} />
+                        <span>До сценарію</span>
+                      </Button>
+                    )}
+                    <Button
+                      className="mpick"
+                      size="sm"
+                      aria-pressed={picked}
+                      aria-label={picked ? "У добірці" : "Додати в добірку"}
+                      onClick={() => p.onToggleStory(sid)}
+                    >
+                      <Icon n={picked ? "check" : "plus"} s={14} />
+                      <span>{picked ? "У добірці" : "В добірку"}</span>
+                    </Button>
+                  </div>
+                )}
                 <IconButton aria-label="Закрити" onClick={closeAll}>
                   <Icon n="close" s={20} />
                 </IconButton>

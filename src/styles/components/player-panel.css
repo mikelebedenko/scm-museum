@@ -34,11 +34,6 @@
 .mpanel.inline .mright.is-text .tl { padding-left: 0; padding-right: 0; border-left: 0; }
 .mpanel.inline .mright.is-text .tl:hover { background: none; }
 
-.mpanel.inline .mactions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
-.mpanel.inline .mactions .btn { height: var(--control-md); gap: var(--space-2); }
-.mpanel.inline .mactions .btn.mpick { border-color: var(--color-border-strong); background: transparent; color: var(--color-text-muted); }
-.mpanel.inline .mactions .btn.mpick:hover { background: var(--color-surface-3); color: var(--color-text); }
-.mpanel.inline .mactions .btn.mpick[aria-pressed="true"] { color: var(--color-accent); }
 .mpanel.inline .mtitle p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 
 /* текстовий режим: розділювач між шапкою та текстом */
@@ -60,4 +55,3 @@
 
 /* короткий опис історії під рядком з автором і датою */
 .mpanel .mtitle p.msum { display: block; max-width: 80ch; margin-top: var(--space-3); color: var(--color-text); font-size: var(--fs-base); line-height: var(--lh-snug); }
-.mpanel .mtitle .mactions + .mtags { margin-top: var(--space-4); }
