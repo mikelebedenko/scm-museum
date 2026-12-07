@@ -151,6 +151,19 @@ export default function Media({
   const genre = m.kind === "text" ? genreOf(story(m.storyId).tags)?.toLowerCase() : undefined
   const sysTags = m.tags.filter((x) => x.toLowerCase() !== genre)
 
+  const langSwitch = (
+    <Segmented
+      className="lib-seg tr-lang"
+      aria-label="Мова тексту"
+      value={trLang}
+      onChange={setTrLang}
+      options={[
+        { value: "uk", label: "Укр" },
+        { value: "en", label: "Eng" },
+      ]}
+    />
+  )
+
   return (
     <div className={`mpanel ${inline ? "inline" : ""}`}>
       <div className="media">
@@ -412,20 +425,23 @@ export default function Media({
             <div className={`mtitle ${textual ? "is-text" : ""}`}>
               <div>
                 {inline && eyebrow && <div className="meyebrow">{eyebrow}</div>}
-                <p>
-                  {m.kind === "text" && genreOf(story(m.storyId).tags) ? (
-                    <span className="lib-genre">{genreOf(story(m.storyId).tags)}</span>
-                  ) : (
-                    <span className={`kind ${textual ? "text" : m.kind}`}>
-                      <Icon n={textual ? "file" : (m.kind as "video" | "audio")} s={12} />
-                      {textual ? "Текст" : m.kind === "video" ? "Відео" : "Аудіо"}
-                    </span>
-                  )}
-                  {m.speaker} · {m.recorded}
-                  {!textual && m.duration > 0 && ` · ${fmt(m.duration)}`}
-                  {m.kind === "text" && m.readMin ? ` · ${m.readMin} хв читання` : ""}
-                  {` · ${LANG[m.lang]}`}
-                </p>
+                <div className="mmeta-row">
+                  <p>
+                    {m.kind === "text" && genreOf(story(m.storyId).tags) ? (
+                      <span className="lib-genre">{genreOf(story(m.storyId).tags)}</span>
+                    ) : (
+                      <span className={`kind ${textual ? "text" : m.kind}`}>
+                        <Icon n={textual ? "file" : (m.kind as "video" | "audio")} s={12} />
+                        {textual ? "Текст" : m.kind === "video" ? "Відео" : "Аудіо"}
+                      </span>
+                    )}
+                    {m.speaker} · {m.recorded}
+                    {!textual && m.duration > 0 && ` · ${fmt(m.duration)}`}
+                    {m.kind === "text" && m.readMin ? ` · ${m.readMin} хв читання` : ""}
+                    {` · ${LANG[m.lang]}`}
+                  </p>
+                  {textual && langSwitch}
+                </div>
                 <p className="msum">{story(m.storyId).summary}</p>
                 <div className="chips mtags">
                   {(allTags ? sysTags : sysTags.slice(0, TAGS_SHOWN)).map((x) => (
@@ -445,28 +461,17 @@ export default function Media({
             </div>
           </section>
           <section className={`mright ${textual ? "is-text" : ""}`}>
-            <div className="tr-head">
-              {!textual && (
+            {!textual && (
+              <div className="tr-head">
                 <h4>
                   <button type="button" className="tr-toggle" aria-expanded={!trHidden} onClick={toggleTr}>
                     <Icon n="down" s={16} />
                     Транскрипція
                   </button>
                 </h4>
-              )}
-              {(textual || !trHidden) && (
-                <Segmented
-                  className="lib-seg tr-lang"
-                  aria-label="Мова тексту"
-                  value={trLang}
-                  onChange={setTrLang}
-                  options={[
-                    { value: "uk", label: "Укр" },
-                    { value: "en", label: "Eng" },
-                  ]}
-                />
-              )}
-            </div>
+                {!trHidden && langSwitch}
+              </div>
+            )}
               <div className="trans" lang={trLang} hidden={!textual && trHidden}>
                 {m.segments.map((s, i) => (
                   <button

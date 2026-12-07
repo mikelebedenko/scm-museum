@@ -84,3 +84,10 @@
 .tr-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
 .mpanel.inline .tr-head:has(.tr-toggle) { padding-block: var(--space-2); }
 .mpanel.inline .trans[hidden] { display: none; }
+
+/* текстова історія: мова в рядку з даними, сам текст — головний, зручний для читання */
+.mmeta-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.mpanel.inline .mtitle .mmeta-row { margin-top: var(--space-2); }
+.mpanel.inline .mtitle .mmeta-row:first-child { margin-top: 0; }
+.mpanel.inline .mtitle .mmeta-row p:not(.msum) { margin-top: 0; }
+.mpanel.inline .mright.is-text .tl span { max-width: 70ch; color: var(--color-text); font-size: var(--fs-lg); line-height: var(--lh-relaxed); }
