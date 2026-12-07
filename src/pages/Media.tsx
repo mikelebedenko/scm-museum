@@ -1,4 +1,5 @@
 import { Tabs } from "../components/Tabs"
+import { Segmented } from "../components/Segmented"
 import { LinkButton } from "../components/LinkButton"
 import { Button } from "../components/Button"
 import { Chip } from "../components/Chip"
@@ -56,6 +57,7 @@ export default function Media({
   const [sub, setSub] = useState<"off" | "uk" | "en">("uk")
   const [subMenu, setSubMenu] = useState(false)
   const [tab, setTab] = useState<"tr" | "info">("tr")
+  const [trLang, setTrLang] = useState<"uk" | "en">("uk")
   const cur = useRef<HTMLButtonElement>(null)
   const dur = m?.duration ?? 1
 
@@ -437,7 +439,18 @@ export default function Media({
               />
             )}
             {tab === "tr" || textual ? (
-              <div className="trans">
+              <>
+              <Segmented
+                className="lib-seg tr-lang"
+                aria-label="Мова тексту"
+                value={trLang}
+                onChange={setTrLang}
+                options={[
+                  { value: "uk", label: "Укр" },
+                  { value: "en", label: "Eng" },
+                ]}
+              />
+              <div className="trans" lang={trLang}>
                 {m.segments.map((s, i) => (
                   <button
                     key={i}
@@ -451,11 +464,11 @@ export default function Media({
                     }}
                   >
                     {!textual && <time>{fmt(s.s)}</time>}
-                    <span>{s.uk}</span>
-                    <span className="en">{s.en}</span>
+                    <span>{s[trLang]}</span>
                   </button>
                 ))}
               </div>
+              </>
             ) : (
               <div className="info">
                 <dl>

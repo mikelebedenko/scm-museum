@@ -18,4 +18,7 @@
 
 .tl.no-time { grid-template-columns: minmax(0, 1fr); }
 
-.tl span.en { font-size: var(--fs-sm); color: var(--color-text-subtle); }
+/* перемикач мови тексту над транскрипцією */
+.lib-seg.tr-lang { flex: none; align-self: flex-end; width: auto; margin: var(--space-2) var(--space-3) 0; }
+
+.mpanel.inline .mright.is-text .tr-lang { margin-right: 0; }
