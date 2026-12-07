@@ -6,7 +6,7 @@ import { Segmented } from "../components/Segmented"
 import { Checkbox } from "../components/Checkbox"
 import { IconButton } from "../components/IconButton"
 import { LinkButton } from "../components/LinkButton"
-import { Icon, Modal, Tip, toast } from "../ui"
+import { Icon, Modal, Popover, toast } from "../ui"
 import { useActions, useMe, useStore } from "../store"
 import {
   stories,
@@ -129,6 +129,7 @@ export function ScriptsPage(p: Props) {
   /* сценарій, на основі якого заповнено форму; сам він не змінюється */
   const [baseId, setBaseId] = useState<string | null>(null)
   const [confirmDel, setConfirmDel] = useState(false)
+  const [menu, setMenu] = useState(false)
   const base = data.scripts.find((s) => s.id === baseId) ?? null
   const startFrom = (sc: Script) => {
     const picked = pickedOf(sc)
@@ -177,37 +178,63 @@ export function ScriptsPage(p: Props) {
                 <Icon n="back" s={20} />
               </IconButton>
               <h1 className="sc-h1">{open.title}</h1>
-            </div>
-            <div className="sc-info-row">
-              <p className="sc-meta">
-                {dt(open.created)} · {open.sources.length} {plural(open.sources.length, "джерело", "джерела", "джерел")}
-              </p>
-              <div className="sc-actions">
-                {p.canScript && (
-                  <Button size="sm" className="sc-from" onClick={() => startFrom(open)}>
-                    <Icon n="spark" s={14} />
-                    Створити на основі
-                  </Button>
-                )}
-                <Tip text="Копіювати текст">
-                  <IconButton
-                    size="sm"
-                    aria-label="Копіювати текст"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(open.body)
-                      toast("Текст сценарію скопійовано")
-                    }}
-                  >
-                    <Icon n="copy" s={16} />
-                  </IconButton>
-                </Tip>
-                <Tip text="Видалити">
-                  <IconButton size="sm" aria-label="Видалити" onClick={() => setConfirmDel(true)}>
-                    <Icon n="trash" s={16} />
-                  </IconButton>
-                </Tip>
+              <div className="sc-more" onKeyDown={(e) => e.key === "Escape" && setMenu(false)}>
+                <IconButton
+                  aria-label="Дії зі сценарієм"
+                  aria-haspopup="menu"
+                  aria-expanded={menu}
+                  /* інакше клік по кнопці спершу закриє меню як «клік повз», а тоді відкриє знову */
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={() => setMenu(!menu)}
+                >
+                  <span aria-hidden>⋯</span>
+                </IconButton>
+                <Popover open={menu} onClose={() => setMenu(false)} className="sc-menu">
+                  <div className="pop-list" role="menu">
+                    {p.canScript && (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setMenu(false)
+                          startFrom(open)
+                        }}
+                      >
+                        <Icon n="spark" s={16} />
+                        Створити на основі
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setMenu(false)
+                        navigator.clipboard?.writeText(open.body)
+                        toast("Текст сценарію скопійовано")
+                      }}
+                    >
+                      <Icon n="copy" s={16} />
+                      Копіювати текст
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="is-danger"
+                      onClick={() => {
+                        setMenu(false)
+                        setConfirmDel(true)
+                      }}
+                    >
+                      <Icon n="trash" s={16} />
+                      Видалити
+                    </button>
+                  </div>
+                </Popover>
               </div>
             </div>
+            <p className="sc-meta">
+              {dt(open.created)} · {open.sources.length} {plural(open.sources.length, "джерело", "джерела", "джерел")}
+            </p>
           </header>
           <ScriptView script={open} onOpenSource={p.onOpenSource} />
         </div>
