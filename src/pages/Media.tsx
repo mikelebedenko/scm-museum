@@ -4,6 +4,7 @@ import { Button } from "../components/Button"
 import { Chip } from "../components/Chip"
 import { IconButton } from "../components/IconButton"
 import { SkipIcon } from "../components/SkipIcon"
+import { FullscreenIcon } from "../components/FullscreenIcon"
 import { useEffect, useRef, useState } from "react"
 import { useMe, useStore, useActions } from "../store"
 import { Icon, Empty, Popover, toast } from "../ui"
@@ -54,6 +55,24 @@ export default function Media({
   const [trLang, setTrLang] = useState<"uk" | "en">("uk")
   const [allTags, setAllTags] = useState(false)
   const cur = useRef<HTMLButtonElement>(null)
+  /* панель керування лежить на відео й ховається під час перегляду */
+  const player = useRef<HTMLDivElement>(null)
+  const idleTimer = useRef<number>(undefined)
+  const [idle, setIdle] = useState(false)
+  const wake = () => {
+    setIdle(false)
+    window.clearTimeout(idleTimer.current)
+    idleTimer.current = window.setTimeout(() => setIdle(true), 2500)
+  }
+  useEffect(() => {
+    if (play) wake()
+    else setIdle(false)
+    return () => window.clearTimeout(idleTimer.current)
+  }, [play])
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else void player.current?.requestFullscreen()
+  }
   const dur = m?.duration ?? 1
 
   useEffect(() => {
@@ -146,6 +165,13 @@ export default function Media({
           <section className="mleft">
             {!textual && (
               <>
+            <div
+              ref={player}
+              className={`player ${m.kind} ${play ? "playing" : ""} ${play && idle && !subMenu ? "is-idle" : ""}`}
+              onPointerMove={wake}
+              onPointerDown={wake}
+              onPointerLeave={() => play && setIdle(true)}
+            >
             <div
               className={`stage ${m.kind} ${play ? "playing" : ""}`}
               onClick={() => setPlay(!play)}
@@ -243,14 +269,6 @@ export default function Media({
               <div className="prow">
                 <div className="pl-grp">
                   <button
-                    className="skip"
-                    onClick={() => setT(Math.max(0, t - 10))}
-                    aria-label="Назад на 10 секунд"
-                    title="Назад на 10 секунд"
-                  >
-                    <SkipIcon />
-                  </button>
-                  <button
                     className="pp"
                     onClick={() => setPlay(!play)}
                     aria-label={play ? "Пауза" : "Відтворити"}
@@ -260,17 +278,20 @@ export default function Media({
                   </button>
                   <button
                     className="skip"
+                    onClick={() => setT(Math.max(0, t - 10))}
+                    aria-label="Назад на 10 секунд"
+                    title="Назад на 10 секунд"
+                  >
+                    <SkipIcon />
+                  </button>
+                  <button
+                    className="skip"
                     onClick={() => setT(Math.min(dur, t + 10))}
                     aria-label="Вперед на 10 секунд"
                     title="Вперед на 10 секунд"
                   >
                     <SkipIcon forward />
                   </button>
-                  <span className="ptime">
-                    <b>{fmt(t)}</b> / {fmt(dur)}
-                  </span>
-                </div>
-                <div className="pr-grp">
                   <span className="volwrap">
                   <IconButton
                     onClick={() => setMuted(!muted)}
@@ -298,6 +319,11 @@ export default function Media({
                     aria-label="Гучність"
                   />
                   </span>
+                  <span className="ptime">
+                    <b>{fmt(t)}</b> / {fmt(dur)}
+                  </span>
+                </div>
+                <div className="pr-grp">
                   <button
                     className="pill"
                     onClick={() =>
@@ -354,8 +380,15 @@ export default function Media({
                       </div>
                     </Popover>
                   </span>
+                  {m.kind === "video" && document.fullscreenEnabled && (
+                    <IconButton onClick={toggleFullscreen} aria-label="На весь екран" title="На весь екран">
+                      <FullscreenIcon />
+                    </IconButton>
+                  )}
                 </div>
               </div>
+            </div>
+            </div>
               {e0 > t0 && (
                 <button
                   className="hitchip"
@@ -369,7 +402,6 @@ export default function Media({
                   <span>До початку</span>
                 </button>
               )}
-            </div>
               </>
             )}
             <div className={`mtitle ${textual ? "is-text" : ""}`}>

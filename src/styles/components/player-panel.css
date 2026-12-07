@@ -53,3 +53,21 @@
 
 /* короткий опис історії під рядком з автором і датою */
 .mpanel .mtitle p.msum { display: block; max-width: 80ch; margin-top: var(--space-3); color: var(--color-text); font-size: var(--fs-base); line-height: var(--lh-snug); }
+
+/* ---------- керування поверх кадру, як у відеосервісах ---------- */
+.mpanel.inline .player { position: relative; }
+.mpanel.inline .player .pbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: var(--z-raised); margin: 0; padding: var(--space-6) var(--space-3) var(--space-2); gap: 0; border-radius: 0 0 var(--radius-md) var(--radius-md); background: linear-gradient(transparent, var(--color-overlay-strong)); color: var(--color-text-on-media); transition: opacity var(--duration-base); }
+.mpanel.inline .player.video.is-idle { cursor: none; }
+.mpanel.inline .player.video.is-idle .pbar:not(:has(:focus-visible)) { opacity: 0; pointer-events: none; }
+.mpanel.inline .player :is(.pp, .skip, .pill, .pill.on, .ptime, .ptime b, .volwrap > button, .pr-grp > button) { color: var(--color-text-on-media); }
+.mpanel.inline .player :is(.pp, .skip, .pill, .volwrap > button, .pr-grp > button) { background: transparent; }
+.mpanel.inline .player :is(.pp, .skip, .pill, .volwrap > button, .pr-grp > button):hover { background: color-mix(in srgb, var(--color-text-on-media) 16%, transparent); }
+.mpanel.inline .player .pill.on svg:first-child { color: var(--color-accent); }
+.mpanel.inline .player .volwrap .vol { left: 0; right: auto; }
+.mpanel.inline .player .cue { bottom: calc(var(--control-md) * 2 + var(--space-3)); transition: bottom var(--duration-base); }
+.mpanel.inline .player.video.is-idle .cue { bottom: var(--space-3); }
+.mpanel.inline .player:fullscreen { display: grid; align-content: center; background: var(--p-black); }
+.mpanel.inline .player:fullscreen .stage { max-height: 100vh; border: 0; border-radius: 0; }
+@media (max-width: 40rem) {
+  .mpanel.inline .player .volwrap, .mpanel.inline .player .skip { display: none; }
+}
