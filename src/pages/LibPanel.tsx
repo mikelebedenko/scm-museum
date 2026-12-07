@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, type MouseEvent } from "react"
 import { Button } from "../components/Button"
 import { Segmented } from "../components/Segmented"
 import { FilterButton } from "../components/FilterButton"
@@ -22,6 +22,22 @@ import {
   type Material,
 } from "../data"
 import { fmt, dt } from "../lib"
+
+/** Крестик зовні панелі їде за курсором по висоті, поки той над затемненням. */
+function followClose(e: MouseEvent<HTMLDivElement>) {
+  const el = e.target as HTMLElement
+  if (!el.closest(".drawer-backdrop, .drawer-out-close")) return restClose(e)
+  if (!matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return
+  const btn = e.currentTarget.querySelector<HTMLElement>(".drawer-out-close")
+  const box = btn?.parentElement?.getBoundingClientRect()
+  if (!btn || !box) return
+  const edge = btn.offsetHeight
+  btn.style.top = `${Math.min(Math.max(e.clientY - box.top, edge), box.height - edge)}px`
+}
+
+function restClose(e: MouseEvent<HTMLDivElement>) {
+  e.currentTarget.querySelector<HTMLElement>(".drawer-out-close")?.style.removeProperty("top")
+}
 
 type Nav =
   | { v: "menu" }
@@ -606,7 +622,7 @@ export function LibPanel(p: Props) {
         const sid = d.v === "play" ? storyOf(d.id) : ""
         const fav = data.favs.includes(sid)
         return (
-          <div className="drawer-layer">
+          <div className="drawer-layer" onMouseMove={followClose} onMouseLeave={restClose}>
             <button className="drawer-backdrop" aria-label="Закрити" onClick={closeAll} />
             <section className="drawer" role="dialog" aria-label="Матеріал">
               {/* підказка, що клік поза панеллю її закриває */}

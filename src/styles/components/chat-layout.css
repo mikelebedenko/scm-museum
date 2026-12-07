@@ -407,7 +407,9 @@
 .drawer-body { flex: 1; min-height: 0; overflow: auto; }
 /* крестик на затемненні зліва: там клік теж закриває */
 .drawer-out-close { position: absolute; top: 50%; translate: 0 -50%; right: calc(100% + var(--space-6)); display: grid; place-items: center; width: var(--control-md); height: var(--control-md); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-full); background: var(--color-surface-2); color: var(--color-text-muted); }
-.drawer-out-close:hover, .drawer-backdrop:hover + .drawer .drawer-out-close { background: var(--color-surface-3); color: var(--color-text); }
+.drawer-out-close:hover, .drawer-backdrop:hover + .drawer .drawer-out-close { background: var(--color-surface-3); color: var(--color-text); scale: 1.1; }
+.drawer-out-close { transition: top var(--duration-base) ease-out, scale var(--duration-base) ease-out, background-color var(--duration-base) ease-out; }
+@media (prefers-reduced-motion: reduce) { .drawer-out-close { transition: none; scale: none; } }
 /* назва історії живе лише в шапці */
 .drawer-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); }
 .drawer .drawer-head .drawer-title h3 { flex: 0 1 auto; margin: 0; font: var(--type-h2); }
