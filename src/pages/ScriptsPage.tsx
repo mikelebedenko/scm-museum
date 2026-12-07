@@ -174,7 +174,7 @@ export function ScriptsPage(p: Props) {
         <div className="sc-page is-detail">
           <header className="sc-head">
             <div className="sc-title-row">
-              <IconButton className="sc-back" aria-label="До нового сценарію" onClick={() => setOpenId(null)}>
+              <IconButton size="sm" className="sc-back" aria-label="До нового сценарію" onClick={() => setOpenId(null)}>
                 <Icon n="back" s={20} />
               </IconButton>
               <h1 className="sc-h1">{open.title}</h1>

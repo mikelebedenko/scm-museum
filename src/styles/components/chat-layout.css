@@ -347,7 +347,8 @@
 /* назва, дата й дія — на одному лівому краю з текстом; стрілка «назад» виступає ліворуч від назви */
 .sc-head { display: grid; justify-items: start; gap: var(--space-1); margin: 0 var(--space-4) 0 var(--control-md); padding-bottom: var(--space-3); border-bottom: var(--border-width) solid var(--color-border); }
 .sc-title-row { display: flex; align-items: center; width: calc(100% + var(--control-md)); margin-left: calc(var(--control-md) * -1); }
-.sc-title-row .sc-back { flex: none; }
+/* менша кнопка, щоб її фон під курсором не торкався назви */
+.sc-title-row .sc-back { flex: none; margin-right: calc(var(--control-md) - var(--control-sm)); }
 /* дії зі сценарієм — у меню «⋯» */
 .sc-more { position: relative; flex: none; }
 .sc-menu { top: calc(100% + var(--space-1)); right: 0; left: auto; width: max-content; padding: var(--space-2); }
