@@ -351,6 +351,10 @@
 .sc-head .sc-h1 { flex: 1; min-width: 0; font: var(--type-h2); text-wrap: balance; }
 /* в іскри є порожнє поле всередині значка — компенсуємо, щоб відступи кнопки виглядали рівними */
 .sc-info-row .btn svg { margin-left: calc(var(--space-half) * -1); }
+/* головна дія групи: м’який фон без рамки; відстані між трьома діями однакові */
+.sc-info-row .sc-actions { gap: var(--space-2); }
+.sc-info-row .btn.sc-from { margin: 0; border-color: transparent; background: var(--color-surface-3); color: var(--color-text); }
+.sc-info-row .btn.sc-from:hover { background: var(--color-surface-4); }
 /* дата ліворуч, усі дії — однією групою праворуч */
 .sc-info-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); width: 100%; }
 .sc-page.is-detail > :is(.sc-doc, .scriptout) { margin: 0 var(--space-4) 0 var(--control-md); }

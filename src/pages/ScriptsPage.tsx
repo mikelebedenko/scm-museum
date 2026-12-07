@@ -184,7 +184,7 @@ export function ScriptsPage(p: Props) {
               </p>
               <div className="sc-actions">
                 {p.canScript && (
-                  <Button size="sm" className="sc-quiet" onClick={() => startFrom(open)}>
+                  <Button size="sm" className="sc-from" onClick={() => startFrom(open)}>
                     <Icon n="spark" s={14} />
                     Створити на основі
                   </Button>
