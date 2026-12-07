@@ -267,8 +267,9 @@
 /* текстовий герой: «сторінка» з блідими рядками, що тане донизу; кнопка внизу */
 
 /* єдина сітка бібліотеки: ліва вісь (значки, заголовки, стрілка «назад») і права (лічильники, кнопка згортання) */
-.lib-crumb { margin-left: 0; padding: 0 var(--space-2); }
-.lib-head { padding-right: var(--space-2); }
+.lib-crumb { margin-left: 0; padding: 0 0 0 var(--space-2); }
+/* кнопка згортання панелі — на одній осі з кнопкою фільтра та краєм карток */
+.lib-head { padding-right: var(--space-3); }
 .lib-sep { margin: var(--space-2) 0; }
 .lib-sheet-head { padding: 0 var(--space-4); }
 
