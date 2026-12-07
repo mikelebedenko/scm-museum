@@ -417,31 +417,10 @@ export default function Search() {
 
       <LibPanel
         storySel={storySel}
-        selSummary={
-          scriptIds.length > 0
-            ? [
-                storySel.length ? `${storySel.length} іст.` : "",
-                picked.length ? `${picked.length} фрагм.` : "",
-              ]
-                .filter(Boolean)
-                .join(" · ")
-            : ""
-        }
         canScript={perms.has("script")}
         open={libOpen}
         onToggle={() => setLibOpen(!libOpen)}
-        fragSel={sel}
         playReq={playReq}
-        onToggleStory={toggleStory}
-        onToggleFrag={toggleSel}
-        onSetStories={(ids, on) =>
-          setStorySel((cur) =>
-            on
-              ? Array.from(new Set([...cur, ...ids]))
-              : cur.filter((x) => !ids.includes(x)),
-          )
-        }
-        onClear={clearSel}
         onToScript={(id) => {
           setStorySel((cur) => (cur.includes(id) ? cur : [...cur, id]))
           setScriptOpenId(null)

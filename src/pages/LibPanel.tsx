@@ -14,11 +14,7 @@ import {
   story,
   storyMedia,
   storyCover,
-  frag,
   genreOf,
-  mat,
-  fragStart,
-  fragEnd,
   type Material,
 } from "../data"
 import { fmt, dt } from "../lib"
@@ -47,16 +43,10 @@ const TYPE_ICON: Record<string, IconName> = {
 
 type Props = {
   storySel: string[]
-  selSummary: string
   canScript: boolean
   open: boolean
   onToggle: () => void
-  fragSel: string[]
   playReq: { id: string; t: number; e: number; n: number } | null
-  onToggleStory: (id: string) => void
-  onToggleFrag: (id: string) => void
-  onSetStories: (ids: string[], on: boolean) => void
-  onClear: () => void
   /** Відкрити сторінку «Сценарії» з цією історією як джерелом. */
   onToScript: (id: string) => void
   onManageTags: () => void
@@ -73,7 +63,6 @@ export function LibPanel(p: Props) {
   /* відкритий матеріал у drawer: відео, аудіо або текст */
   const [stack, setStack] = useState<Nav[]>([])
   const [type, setType] = useState<TypeFilter>("all")
-  const [sheet, setSheet] = useState(false)
 
   useEffect(() => {
     if (p.playReq)
@@ -87,16 +76,6 @@ export function LibPanel(p: Props) {
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [stack.length])
-  useEffect(() => {
-    if (!p.selSummary) setSheet(false)
-  }, [p.selSummary])
-  useEffect(() => {
-    if (!sheet) return
-    const f = (e: KeyboardEvent) => e.key === "Escape" && setSheet(false)
-    addEventListener("keydown", f)
-    return () => removeEventListener("keydown", f)
-  }, [sheet])
-
   const isOpen = (id: string) => status[id] === "Відкрита"
   const allIds = stories.filter((s) => isOpen(s.id)).map((s) => s.id)
   const favIds = data.favs.filter(isOpen)
@@ -178,7 +157,7 @@ export function LibPanel(p: Props) {
     )
   }
 
-  const StoryCard = ({ id, picked = false }: { id: string; picked?: boolean }) => {
+  const StoryCard = ({ id }: { id: string }) => {
     const st = story(id)
     const cover = storyCover(id)
     const types = typesOf(id)
@@ -187,7 +166,7 @@ export function LibPanel(p: Props) {
     const sel = p.storySel.includes(id)
     // вигляд картки: за обраним типом, інакше за основним (відео → аудіо → текст)
     const kind: "video" | "audio" | "text" =
-      !picked && type !== "all" && types.has(type)
+      type !== "all" && types.has(type)
         ? type
         : types.has("video")
           ? "video"
@@ -203,23 +182,10 @@ export function LibPanel(p: Props) {
             dur > 0 && fmt(dur),
             st.hasText && "є транскрипція",
           ]
-    const removeBtn = (
-      <IconButton
-        className="lib-card-remove"
-        size="sm"
-        aria-label="Прибрати зі сценарію"
-        onClick={() => p.onToggleStory(id)}
-      >
-        <Icon n="close" s={16} />
-      </IconButton>
-    )
-    const openCard = () => {
-      if (picked) setSheet(false)
-      openKind(id, kind)
-    }
+    const openCard = () => openKind(id, kind)
     return (
       <article
-        className={`lib-story is-mat is-story is-${kind} ${sel && !picked ? "selected" : ""} ${picked ? "is-picked" : ""}`}
+        className={`lib-story is-mat is-story is-${kind} ${sel ? "selected" : ""}`}
       >
         <span className="lib-kind-ico lib-kind-ico-lg">
           <Icon n={TYPE_ICON[kind]} s={20} />
@@ -231,44 +197,6 @@ export function LibPanel(p: Props) {
           <p>{st.summary}</p>
           <span className="found-meta">{facts.filter(Boolean).join(" · ")}</span>
         </div>
-        {picked && removeBtn}
-      </article>
-    )
-  }
-
-  const FragCard = ({ fid }: { fid: string }) => {
-    const f = frag(fid)
-    const m = mat(f.mid)
-    const kind = m.kind
-    const range = `${fmt(fragStart(f))} – ${fmt(fragEnd(f))}`
-    const open = () => {
-      setSheet(false)
-      setStack((s) => [...s, { v: "play", id: m.id, text: false, t: fragStart(f), e: fragEnd(f), prev: nav }])
-    }
-    return (
-      <article className={`lib-story is-${kind} is-picked`}>
-        <div className="lib-story-body">
-          <button className="lib-story-title" onClick={open}>
-            {m.story}
-          </button>
-          <p>{f.desc}</p>
-          <span className="found-meta">
-            <Tip text={TYPE_LABEL[kind]}>
-              <Icon n={TYPE_ICON[kind]} s={14} />
-            </Tip>
-            <Tip text="Позначений фрагмент">
-              <span>{range}</span>
-            </Tip>
-          </span>
-        </div>
-        <IconButton
-          className="lib-card-remove"
-          size="sm"
-          aria-label="Прибрати фрагмент"
-          onClick={() => p.onToggleFrag(fid)}
-        >
-          <Icon n="close" s={16} />
-        </IconButton>
       </article>
     )
   }
@@ -469,31 +397,6 @@ export function LibPanel(p: Props) {
       <Icon n="panelR" s={20} />
     </IconButton>
   )
-  const fragRows = p.fragSel
-  const sheetDur =
-    p.storySel.reduce(
-      (a, id) =>
-        a + storyMedia(id).reduce((x, m) => x + (m.kind === "text" ? 0 : m.duration), 0),
-      0,
-    ) +
-    fragRows.reduce((a, fid) => {
-      const f = frag(fid)
-      return mat(f.mid).kind === "text" ? a : a + fragEnd(f) - fragStart(f)
-    }, 0)
-  const sheetRead = p.storySel.reduce(
-    (a, id) => a + storyMedia(id).reduce((x, m) => x + (m.readMin ?? 0), 0),
-    0,
-  )
-  const sheetSummary = [
-    p.storySel.length ? `${p.storySel.length} іст.` : "",
-    fragRows.length ? `${fragRows.length} фрагм.` : "",
-    sheetDur > 0 ? `${fmt(sheetDur)} запису` : "",
-    sheetRead > 0 ? `${sheetRead} хв читання` : "",
-  ]
-    .filter(Boolean)
-    .join(" · ")
-  /* на сторінці «Сценарії» вибрані джерела вже видно в полі запиту */
-  const showBar = !p.scripts && !!p.selSummary
   return (
     <aside className="lib" aria-label={panelName}>
       <div className="lib-main">
@@ -549,62 +452,7 @@ export function LibPanel(p: Props) {
               </>
             )}
           </div>
-        {sheet && showBar && (
-          <>
-            <button className="lib-backdrop" aria-label="Закрити список" onClick={() => setSheet(false)} />
-        <div className="lib-sheet" role="dialog" aria-label="Джерела для сценарію">
-          <span className="lib-sheet-handle" aria-hidden />
-          <div className="lib-sheet-head">
-            <div>
-              <h3 className="lib-sheet-title">Джерела для сценарію</h3>
-              <p className="lib-sheet-sum">{sheetSummary}</p>
-            </div>
-            <IconButton size="sm" aria-label="Закрити" onClick={() => setSheet(false)}>
-              <Icon n="close" s={16} />
-            </IconButton>
-          </div>
-          {p.storySel.length > 0 && (
-            <>
-              {fragRows.length > 0 && <h4 className="lib-subhead">Історії</h4>}
-              <div className="lib-cards">
-                {p.storySel.map((id) => (
-                  <StoryCard key={id} id={id} picked />
-                ))}
-              </div>
-            </>
-          )}
-          {fragRows.length > 0 && (
-            <>
-              {p.storySel.length > 0 && <hr className="lib-sep" />}
-              <h4 className="lib-subhead">Фрагменти</h4>
-              <div className="lib-cards">
-                {fragRows.map((fid) => (
-                  <FragCard key={fid} fid={fid} />
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-          </>
-        )}
       </div>
-      {showBar && (
-        <div className="lib-bar">
-          <div className="sel-row">
-            <button
-              className="sel-toggle"
-              aria-expanded={sheet}
-              onClick={() => setSheet(!sheet)}
-            >
-              <span>Вибрано: {p.selSummary}</span>
-              <span className={`acc-chev ${sheet ? "" : "is-open"}`}>
-                <Icon n="down" s={16} />
-              </span>
-            </button>
-            <LinkButton onClick={p.onClear}>Очистити все</LinkButton>
-          </div>
-        </div>
-      )}
       {stack.length > 0 && (() => {
         const i = stack.length - 1
         const d = stack[i]
