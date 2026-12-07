@@ -120,22 +120,14 @@
 
 /* картки історій у правій панелі */
 .lib-cards { display: grid; gap: var(--space-3); }
-.lib-story { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2); border: var(--border-width) solid var(--card-border); border-radius: var(--radius-lg); background: var(--card-bg); }
+.lib-story { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2); border: var(--border-width) solid var(--card-border); border-radius: var(--radius-lg); background: var(--card-bg); }
 .lib-story:hover { border-color: var(--card-border-hover); }
 .lib-story.selected { border-color: var(--card-border-selected); box-shadow: var(--ring-accent); }
-.lib-thumb { position: relative; align-self: start; aspect-ratio: 16 / 10; border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface-3); }
-.lib-thumb > button { display: block; width: 100%; height: 100%; }
-.lib-thumb img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .lib-story-body { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
 .lib-story-title { text-align: left; font: var(--type-label); color: var(--color-text); }
 .lib-story-body p { color: var(--color-text-muted); font-size: var(--fs-sm); line-height: var(--lh-snug); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .lib-detail { display: grid; gap: var(--space-3); align-content: start; }
 .lib-detail h3 { font: var(--type-h3); }
-.lib-hero { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface-3); }
-.lib-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.lib-hero-play { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-text-on-media); }
-.lib-hero-play::before { content: ""; position: absolute; width: var(--control-lg, 48px); height: var(--control-lg, 48px); border-radius: var(--radius-full); background: var(--color-overlay-strong); }
-.lib-hero-play svg { position: relative; }
 .lib-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--space-2); }
 .lib-actions .btn { width: 100%; min-width: 0; padding: 0 var(--space-2); font-size: var(--fs-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -171,8 +163,7 @@
 .lib-body .lnk { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; padding: 0 var(--space-2); }
 
 /* різний вигляд карток за типом: відео — прев’ю, аудіо — іконка, текст — без зображення */
-.lib-thumb-audio { width: 100%; height: 100%; display: grid; place-items: center; color: var(--color-accent); background: radial-gradient(ellipse at 30% 20%, var(--p-warm-800), var(--color-surface-sunken) 70%); }
-.lib-story.is-text { grid-template-columns: minmax(0, 1fr); padding: var(--space-3) var(--space-4); }
+.lib-story.is-text { padding: var(--space-3) var(--space-4); }
 
 /* модалка сценарію */
 .sc-sources { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
@@ -196,7 +187,6 @@
 .lib-story-title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .lib-story-title:focus-visible { outline: 0; }
 .lib-story:has(.lib-story-title:focus-visible) { outline: var(--focus-outline); outline-offset: 2px; }
-.lib-story .lib-thumb-sel { z-index: 2; }
 .lib-story:hover { background: var(--color-surface-3); }
 
 /* матеріали історії */
@@ -235,9 +225,7 @@
 
 /* екран історії: єдиний для відео, аудіо й тексту */
 .lib-detail h3 { font: var(--type-h2); text-wrap: balance; }
-.lib-detail-head { display: grid; gap: var(--space-2); }
 .lib-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); color: var(--color-text-subtle); font-size: var(--fs-md); }
-.lib-hero.is-audio .lib-thumb-audio { width: 100%; height: 100%; }
 .lib-excerpt .btn { justify-self: start; }
 
 /* заголовок «Чати» — на одній вертикалі з рядками меню та підписами */
@@ -253,48 +241,30 @@
 /* «+» у «Новий чат»: видимий край значка на одній вертикалі із заголовком і списком */
 
 /* картка результату в чаті — та сама анатомія, що й картки бібліотеки */
-.lib-story.hit { grid-template-columns: var(--hit-thumb-width) minmax(0, 1fr); gap: var(--space-4); padding: var(--space-3); }
-.lib-story.hit.is-text { grid-template-columns: minmax(0, 1fr); }
+.lib-story.hit { gap: var(--space-4); padding: var(--space-3); }
 .hit-body { gap: var(--space-2); }
 .hit-actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 
-/* текстова картка матеріалу: значок ліворуч, текст вирівняний */
-.lib-story.is-mat-text { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); }
+/* картка матеріалу: значок типу ліворуч, текст вирівняний */
+.lib-story.is-mat { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); }
 .lib-kind-ico-lg { width: var(--control-md); height: var(--control-md); border-radius: var(--radius-md); background: var(--color-surface-3); }
-.lib-story.is-mat-text .lib-story-body { padding-top: var(--space-half); }
+.lib-story.is-mat .lib-story-body { padding-top: var(--space-half); }
 
 /* мітки типу й жанру — одна форма */
 .lib-meta .kind, .mtitle p .kind { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-half) var(--space-2); border-radius: var(--radius-pill); background: var(--color-surface-3); color: var(--color-text-muted); font-size: var(--fs-xs); font-weight: var(--fw-medium); letter-spacing: var(--ls-normal); text-transform: none; }
 .lib-meta .kind.video, .lib-meta .kind.audio, .lib-meta .kind.text, .mtitle p .kind.video, .mtitle p .kind.audio, .mtitle p .kind.text { color: var(--color-text-muted); }
 
 /* текстова історія: герой як у аудіо, цитата й «Читати далі» */
-.lib-hero.is-text .lib-thumb-audio { width: 100%; height: 100%; display: block; }
-.lib-quote-wrap { display: grid; gap: var(--space-2); justify-items: start; }
-.lib-quote { padding-left: var(--space-3); border-left: var(--border-width-thick) solid var(--color-border-strong); color: var(--color-text-muted); font-style: italic; line-height: var(--lh-relaxed); }
 
 /* аудіо-герой: хвиля на всю ширину, кнопка відтворення акцентна й не зливається з нею */
-.lib-hero-play.is-accent::before { background: var(--color-accent); }
-.lib-hero-play.is-accent svg { position: relative; margin-left: var(--space-half); color: var(--color-text-on-accent); }
 
 /* текстовий герой: «сторінка» з рядками та підписана кнопка «Читати» */
-.lib-read-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: var(--space-2); height: var(--control-md); padding: 0 var(--space-5); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-text-on-accent); font: var(--type-label); }
 
 /* клікабельні теги */
-.lib-tag { cursor: pointer; transition: var(--duration-base); }
-.lib-tag:hover { border-color: var(--color-accent); color: var(--color-accent); }
 
 /* аудіо-герой: симетрична хвиля з «вікном» під кнопку, тривалість унизу */
 
 /* текстовий герой: «сторінка» з блідими рядками, що тане донизу; кнопка внизу */
-.lib-page { position: absolute; top: 14%; bottom: 0; left: 50%; transform: translateX(-50%); width: 58%; display: grid; align-content: start; gap: var(--space-3); padding: var(--space-5) var(--space-5) 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--color-surface-3); -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent); mask-image: linear-gradient(to bottom, black 45%, transparent); }
-.lib-page i { display: block; height: var(--space-2); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-text) 14%, transparent); }
-.lib-page i.t { width: 55%; height: var(--space-3); background: color-mix(in srgb, var(--color-text) 30%, transparent); margin-bottom: var(--space-1); }
-.lib-page i:nth-child(3) { width: 92%; }
-.lib-page i:nth-child(4) { width: 96%; }
-.lib-page i:nth-child(5) { width: 70%; }
-.lib-page i:nth-child(6) { width: 88%; }
-.lib-page i:nth-child(7) { width: 94%; }
-.lib-hero.is-text .lib-read-btn { top: auto; bottom: var(--space-5); transform: translateX(-50%); box-shadow: var(--shadow-md); }
 
 /* єдина сітка бібліотеки: ліва вісь (значки, заголовки, стрілка «назад») і права (лічильники, кнопка згортання) */
 .lib-crumb { margin-left: 0; padding: 0 var(--space-2); }
@@ -312,12 +282,6 @@
 
 
 /* аудіо-герой — той самий шаблон, що й текстовий: «сторінка» всередині та кнопка внизу */
-.lib-page.is-audio { gap: var(--space-4); align-content: center; padding-top: 0; padding-bottom: var(--space-14); -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent); mask-image: linear-gradient(to bottom, black 72%, transparent); }
-.lib-wave-mini i.on { background: color-mix(in srgb, var(--color-accent) 75%, transparent); }
-.lib-wave-mini { display: flex; align-items: center; gap: var(--space-half); height: var(--space-14); }
-.lib-wave-mini i { flex: 1; min-width: 0; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-text) 24%, transparent); }
-.lib-page.is-audio i.trk { width: 100%; height: var(--space-1); background: color-mix(in srgb, var(--color-text) 14%, transparent); }
-.lib-hero.is-audio .lib-read-btn { top: auto; bottom: var(--space-5); transform: translateX(-50%); box-shadow: var(--shadow-md); }
 
 /* шторка «Для сценарію» — накладка поверх бібліотеки з затемненням; повертається кліком по фону, ×, Esc або рядком «Вибрано» */
 .lib-main { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -336,7 +300,6 @@
 .lib-sheet-head { align-items: center; }
 
 /* картинка карточки — на одній лівій осі з текстом заголовків (16px від краю контейнера) */
-.lib .lib-story:not(.is-text) { padding-left: var(--space-4); }
 
 /* згорнуті панелі: значки стоять на тій самій висоті, що й у розгорнутих — без «підстрибування» */
 .side.is-rail { padding-top: var(--space-4); }
@@ -424,7 +387,6 @@
 .lib-crumb { padding-left: 0; }
 .lib-crumb > button:first-child { margin-left: calc(var(--space-1) * 0.5); }
 
-.lib-to-script { justify-self: start; margin-top: var(--space-2); }
 
 /* drawer-и: історія → матеріал поверх; кожен наступний зверху, попередні виглядають зліва */
 .drawer-layer { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; justify-content: flex-end; }
@@ -447,7 +409,6 @@
 
 /* широкий drawer: вміст по центру з комфортною шириною читання */
 .drawer .lib-detail { width: 100%; max-width: 56rem; margin-inline: auto; }
-.drawer .lib-hero { width: 100%; max-height: 56vh; }
 .drawer .stage { width: 100%; max-height: 56vh; }
 .drawer { border-radius: var(--radius-xl) 0 0 var(--radius-xl); }
 .drawer-head { width: 100%; max-width: 56rem; margin-inline: auto; }

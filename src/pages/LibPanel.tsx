@@ -14,7 +14,6 @@ import {
   story,
   storyMedia,
   storyCover,
-  thumbUrl,
   frag,
   genreOf,
   mat,
@@ -30,8 +29,6 @@ type Nav =
   | { v: "favs" }
   | { v: "tags" }
   | { v: "tag"; id: string }
-  | { v: "story"; id: string; prev: Nav }
-  | { v: "systag"; name: string; prev: Nav }
   | { v: "play"; id: string; text: boolean; t?: number; e?: number; prev: Nav }
 
 type TypeFilter = "all" | "video" | "audio" | "text"
@@ -73,17 +70,14 @@ export function LibPanel(p: Props) {
   const act = useActions()
   const status = state.settings.storyStatus
   const [nav, setNav] = useState<Nav>({ v: "menu" })
-  /* стек drawer-ів: історія → матеріал (відео/текст) поверх */
+  /* відкритий матеріал у drawer: відео, аудіо або текст */
   const [stack, setStack] = useState<Nav[]>([])
   const [type, setType] = useState<TypeFilter>("all")
   const [sheet, setSheet] = useState(false)
 
   useEffect(() => {
     if (p.playReq)
-      setStack([
-        { v: "story", id: materials.find((m) => m.id === p.playReq!.id)!.storyId, prev: { v: "menu" } },
-        { v: "play", id: p.playReq.id, text: false, t: p.playReq.t, e: p.playReq.e, prev: { v: "menu" } },
-      ])
+      setStack([{ v: "play", id: p.playReq.id, text: false, t: p.playReq.t, e: p.playReq.e, prev: { v: "menu" } }])
   }, [p.playReq])
   useEffect(() => {
     if (stack.length === 0) return
@@ -111,7 +105,7 @@ export function LibPanel(p: Props) {
   const tagCount = (tagId: string) => tagStories(tagId).length
 
   const back = () => {
-    if (nav.v === "story" || nav.v === "play" || nav.v === "systag") { setNav(nav.prev); return }
+    if (nav.v === "play") { setNav(nav.prev); return }
     if (nav.v === "tag") setNav({ v: "tags" })
     else setNav({ v: "menu" })
     setType("all")
@@ -126,7 +120,12 @@ export function LibPanel(p: Props) {
   const replaceTop = (n: Nav) => setStack((s) => [...s.slice(0, -1), n])
   const play = (id: string, text = false) =>
     setStack((s) => [...s, { v: "play", id, text, prev: nav }])
-  const openStory = (id: string) => setStack((s) => [...s, { v: "story", id, prev: nav }])
+  /* картка історії відкриває одразу матеріал того ж типу, що й картка */
+  const openKind = (id: string, kind: "video" | "audio" | "text") => {
+    const m = storyMedia(id).find((x) => x.kind === kind)
+    if (m) play(m.id, kind === "text")
+    else play(storyCover(id).id, kind === "text")
+  }
 
   const storyOf = (mediaId: string) =>
     materials.find((m) => m.id === mediaId)!.storyId
@@ -205,36 +204,16 @@ export function LibPanel(p: Props) {
         <Icon n="close" s={16} />
       </IconButton>
     )
-    const goStory = () => {
+    const openCard = () => {
       if (picked) setSheet(false)
-      openStory(id)
+      openKind(id, kind)
     }
     return (
       <article
         className={`lib-story is-${kind} ${sel && !picked ? "selected" : ""} ${picked ? "is-picked" : ""}`}
       >
-        {kind === "text" ? null : (
-          <div className="lib-thumb">
-            <button onClick={goStory} aria-label={`Відкрити історію ${st.title}`}>
-              {kind === "video" ? (
-                <img
-                  src={thumbUrl(cover.id, 320, 200)}
-                  alt=""
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.style.visibility = "hidden"
-                  }}
-                />
-              ) : (
-                <span className="lib-thumb-audio">
-                  <Icon n="audio" s={36} />
-                </span>
-              )}
-            </button>
-          </div>
-        )}
         <div className="lib-story-body">
-          <button className="lib-story-title" onClick={goStory}>
+          <button className="lib-story-title" onClick={openCard}>
             {st.title}
           </button>
           <p>{st.summary}</p>
@@ -275,26 +254,6 @@ export function LibPanel(p: Props) {
     }
     return (
       <article className={`lib-story is-${kind} is-picked`}>
-        {kind !== "text" && (
-          <div className="lib-thumb">
-            <button onClick={open} aria-label={`Відкрити фрагмент ${range}`}>
-              {kind === "video" ? (
-                <img
-                  src={thumbUrl(m.id, 320, 200)}
-                  alt=""
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.style.visibility = "hidden"
-                  }}
-                />
-              ) : (
-                <span className="lib-thumb-audio">
-                  <Icon n="audio" s={36} />
-                </span>
-              )}
-            </button>
-          </div>
-        )}
         <div className="lib-story-body">
           <button className="lib-story-title" onClick={open}>
             {m.story}
@@ -338,31 +297,10 @@ export function LibPanel(p: Props) {
       ? "Текст розмови або матеріал від третьої сторони"
       : `${m.speaker} · ${m.recorded}`
     return (
-      <article className={`lib-story is-${kind} ${kind === "text" ? "is-mat-text" : ""} ${current ? "selected" : ""}`}>
-        {kind !== "text" ? (
-          <div className="lib-thumb">
-            <button onClick={onOpen} aria-label={`Відкрити ${heading}`}>
-              {kind === "video" ? (
-                <img
-                  src={thumbUrl(m.id, 320, 200)}
-                  alt=""
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.style.visibility = "hidden"
-                  }}
-                />
-              ) : (
-                <span className="lib-thumb-audio">
-                  <Icon n="audio" s={36} />
-                </span>
-              )}
-            </button>
-          </div>
-        ) : (
-          <span className="lib-kind-ico lib-kind-ico-lg">
-            <Icon n="file" s={22} />
-          </span>
-        )}
+      <article className={`lib-story is-${kind} is-mat ${current ? "selected" : ""}`}>
+        <span className="lib-kind-ico lib-kind-ico-lg">
+          <Icon n={TYPE_ICON[kind]} s={22} />
+        </span>
         <div className="lib-story-body">
           <button className="lib-story-title" onClick={onOpen}>
             {heading}
@@ -410,132 +348,6 @@ export function LibPanel(p: Props) {
     </button>
   )
 
-  const renderStory = (d: Extract<Nav, { v: "story" }>): React.ReactNode => {
-    const st = story(d.id)
-    const cover = storyCover(d.id)
-    const media = storyMedia(d.id)
-    const fav = data.favs.includes(d.id)
-    const genre = genreOf(st.tags)
-    return (
-      <div className="lib-detail">
-        {cover.kind === "video" && (
-          <button className="lib-hero" onClick={() => play(cover.id)} aria-label="Відтворити">
-            <img src={thumbUrl(cover.id, 640, 360)} alt="" onError={(e) => { e.currentTarget.style.visibility = "hidden" }} />
-            <span className="lib-hero-play"><Icon n="play" s={20} fill /></span>
-          </button>
-        )}
-        {cover.kind === "audio" && (
-          <button className="lib-hero is-audio" onClick={() => play(cover.id)} aria-label="Слухати">
-            <span className="lib-thumb-audio" />
-            <span className="lib-page is-audio" aria-hidden>
-              <span className="lib-wave-mini">
-                {Array.from({ length: 40 }).map((_, i) => {
-                  const rnd = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1
-                  const mod = 0.8 + 0.2 * Math.sin(i / 5)
-                  return (
-                    <i
-                      key={i}
-                      className={i < 8 ? "on" : undefined}
-                      style={{ height: `${Math.round(20 + 70 * rnd * mod)}%` }}
-                    />
-                  )
-                })}
-              </span>
-              <i className="trk" />
-            </span>
-            <span className="lib-read-btn">
-              <Icon n="play" s={14} fill />
-              Слухати
-            </span>
-          </button>
-        )}
-        {cover.kind === "text" && (
-          <button className="lib-hero is-text" onClick={() => play(cover.id, true)} aria-label="Читати">
-            <span className="lib-thumb-audio" />
-            <span className="lib-page" aria-hidden>
-              <i className="t" />
-              <i /><i /><i /><i /><i /><i />
-            </span>
-            <span className="lib-read-btn">
-              <Icon n="file" s={16} />
-              Читати
-            </span>
-          </button>
-        )}
-        <div className="lib-detail-head">
-          <p className="lib-meta">
-            {cover.kind === "text" && genre ? (
-              <span className="lib-genre">{genre}</span>
-            ) : (
-              <span className={`kind ${cover.kind}`}>
-                <Icon n={TYPE_ICON[cover.kind]} s={12} />
-                {TYPE_LABEL[cover.kind]}
-              </span>
-            )}
-            {cover.speaker} · {cover.recorded}
-            {cover.duration > 0 && ` · ${fmt(cover.duration)}`}
-            {cover.kind === "text" && cover.readMin ? ` · ${cover.readMin} хв читання` : ""}
-          </p>
-        </div>
-        <p className="lib-hint">{st.summary}</p>
-        <div className="chips">
-          {st.tags
-            .filter((t) => !genre || t.toLowerCase() !== genre.toLowerCase())
-            .map((t) => (
-              <button
-                key={t}
-                className="chip lib-tag"
-                onClick={() => {
-                  setStack([])
-                  setNav({ v: "systag", name: t, prev: nav })
-                }}
-              >
-                {t}
-              </button>
-            ))}
-        </div>
-        {p.canScript && (
-          <Button
-            variant="primary"
-            className="lib-to-script"
-            onClick={() => {
-              setStack([])
-              p.onToScript(d.id)
-            }}
-          >
-            <Icon n="spark" s={14} />
-            До сценарію
-          </Button>
-        )}
-        {cover.kind === "text" && cover.segments[0] && (
-          <div className="lib-quote-wrap">
-            <p className="lib-quote">«{cover.segments[0].uk}»</p>
-            <LinkButton onClick={() => play(cover.id, true)}>Читати далі</LinkButton>
-          </div>
-        )}
-        {(() => {
-          const extra = media.slice(1)
-          const showTr = st.hasText && cover.kind !== "text"
-          if (extra.length === 0 && !showTr) return null
-          return (
-            <>
-              <hr className="lib-sep" />
-              <h4 className="lib-subhead">Матеріали</h4>
-              <div className="lib-cards">
-                {extra.map((m) => (
-                  <MatCard key={m.id} m={m} onOpen={() => play(m.id)} />
-                ))}
-                {showTr && (
-                  <MatCard m={media[0]} asText onOpen={() => play(media[0].id, true)} />
-                )}
-              </div>
-            </>
-          )
-        })()}
-      </div>
-    )
-  }
-
   const renderPlay = (d: Extract<Nav, { v: "play" }>): React.ReactNode => {
     const cur = d
     const st = story(storyOf(cur.id))
@@ -550,6 +362,14 @@ export function LibPanel(p: Props) {
           textOnly={cur.text}
           selected={p.storySel.includes(st.id)}
           onToggleSelected={() => p.onToggleStory(st.id)}
+          onToScript={
+            p.canScript
+              ? () => {
+                  setStack([])
+                  p.onToScript(st.id)
+                }
+              : undefined
+          }
           onClose={closeTop}
         />
         {(() => {
@@ -609,14 +429,6 @@ export function LibPanel(p: Props) {
         )}
         <LinkButton onClick={p.onManageTags}>Керувати тегами</LinkButton>
       </>
-    )
-  } else if (nav.v === "systag") {
-    title = nav.name
-    body = (
-      <StoryRows
-        ids={allIds.filter((id) => story(id).tags.includes(nav.name))}
-        empty="З цим тегом немає історій."
-      />
     )
   } else if (nav.v === "tag") {
     const t = data.tags.find((x) => x.id === nav.id)
@@ -811,33 +623,20 @@ export function LibPanel(p: Props) {
         return (
           <div className="drawer-layer">
             <button className="drawer-backdrop" aria-label="Закрити" onClick={closeAll} />
-            <section className="drawer" role="dialog" aria-label={d.v === "story" ? "Історія" : "Матеріал"}>
+            <section className="drawer" role="dialog" aria-label="Матеріал">
               <header className="drawer-head">
                 {i > 0 && (
                   <IconButton aria-label="Назад" onClick={closeTop}>
                     <Icon n="back" s={20} />
                   </IconButton>
                 )}
-                <h3>{d.v === "play" ? story(storyOf(d.id)).title : d.v === "story" ? story(d.id).title : "Історія"}</h3>
-                {d.v === "story" && (() => {
-                  const fav = data.favs.includes(d.id)
-                  return (
-                    <IconButton
-                      className="fav"
-                      active={fav}
-                      aria-label={fav ? "Видалити з вибраного" : "Додати до вибраного"}
-                      onClick={() => act.toggleFav(d.id)}
-                    >
-                      <Icon n="star" s={20} fill={fav} />
-                    </IconButton>
-                  )
-                })()}
+                <h3>{d.v === "play" ? story(storyOf(d.id)).title : "Історія"}</h3>
                 <IconButton aria-label="Закрити" onClick={closeAll}>
                   <Icon n="close" s={20} />
                 </IconButton>
               </header>
-              <div key={`${i}:${d.v === "story" ? d.id : d.v === "play" ? `${d.id}:${d.text}` : ""}`} className="drawer-body">
-                {d.v === "story" ? renderStory(d) : d.v === "play" ? renderPlay(d) : null}
+              <div key={`${i}:${d.v === "play" ? `${d.id}:${d.text}` : ""}`} className="drawer-body">
+                {d.v === "play" ? renderPlay(d) : null}
               </div>
             </section>
           </div>

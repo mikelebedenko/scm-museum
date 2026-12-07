@@ -31,6 +31,7 @@ export default function Media({
   textOnly = false,
   selected,
   onToggleSelected,
+  onToScript,
 }: {
   id: string
   t0?: number
@@ -40,6 +41,8 @@ export default function Media({
   textOnly?: boolean
   selected?: boolean
   onToggleSelected?: () => void
+  /** Відкрити сторінку «Сценарії» з цією історією як джерелом. */
+  onToScript?: () => void
 }) {
   const { state } = useStore()
   const { data } = useMe()
@@ -411,6 +414,12 @@ export default function Media({
                   >
                     <Icon n={selected ? "check" : "plus"} s={14} />
                     {selected ? "У сценарії" : "Додати до сценарію"}
+                  </Button>
+                )}
+                {onToScript && (
+                  <Button variant="primary" onClick={onToScript}>
+                    <Icon n="spark" s={14} />
+                    До сценарію
                   </Button>
                 )}
               </div>

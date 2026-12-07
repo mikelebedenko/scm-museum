@@ -190,26 +190,6 @@ export default function Search() {
         key={h.fid}
         className={`lib-story hit is-${mm.kind}`}
       >
-        {mm.kind !== "text" && (
-          <div className="lib-thumb">
-            <button onClick={open} aria-label={`Відкрити ${mm.title} з ${fmt(s)}`}>
-              {mm.kind === "video" ? (
-                <img
-                  src={thumbUrl(mm.id, 480, 270)}
-                  alt=""
-                  loading="lazy"
-                  onError={(ev) => {
-                    ev.currentTarget.style.visibility = "hidden"
-                  }}
-                />
-              ) : (
-                <span className="lib-thumb-audio">
-                  <Icon n="audio" s={36} />
-                </span>
-              )}
-            </button>
-          </div>
-        )}
         <div className="lib-story-body hit-body">
           <button className="lib-story-title" onClick={open}>
             {mm.story}
