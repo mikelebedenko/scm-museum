@@ -107,3 +107,6 @@
 .text-lang button { height: var(--control-md); margin-bottom: calc(var(--border-width) * -1); border-bottom: var(--border-width-thick) solid transparent; color: var(--color-text-subtle); font-size: var(--fs-md); font-weight: var(--fw-medium); }
 .text-lang button:hover { color: var(--color-text); }
 .text-lang button[aria-pressed="true"] { border-bottom-color: var(--color-text); color: var(--color-text); }
+
+/* одна ліва лінія: назва в шапці, плеєр, дані, опис і текст */
+.drawer .mpanel.inline .mtitle, .drawer .mpanel.inline .mright.is-text { padding-inline: 0; }
