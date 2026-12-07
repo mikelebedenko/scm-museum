@@ -35,7 +35,7 @@
 .mpanel.inline .mtitle p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 
 /* текстовий режим: розділювач між шапкою та текстом */
-.mpanel.inline .mtitle.is-text { padding-bottom: var(--space-4); border-bottom: var(--border-width) solid var(--color-border); }
+.mpanel.inline .mtitle.is-text { padding-bottom: var(--space-3); }
 .mpanel.inline .mright.is-text { margin-top: var(--space-1); }
 
 .mpanel.inline .mtitle { margin-top: 0; }
@@ -103,7 +103,7 @@
 @media (prefers-reduced-motion: reduce) { .mpanel.inline .player.audio.playing .avis i { animation: none; transform: scaleY(.8); } }
 
 /* мова текстової історії: тихий перемикач прямо над текстом */
-.text-lang { display: flex; gap: var(--space-5); }
-.text-lang button { height: var(--control-md); border-bottom: var(--border-width-thick) solid transparent; color: var(--color-text-subtle); font-size: var(--fs-md); font-weight: var(--fw-medium); }
+.text-lang { display: flex; gap: var(--space-5); margin-bottom: var(--space-4); border-bottom: var(--border-width) solid var(--color-border); }
+.text-lang button { height: var(--control-md); margin-bottom: calc(var(--border-width) * -1); border-bottom: var(--border-width-thick) solid transparent; color: var(--color-text-subtle); font-size: var(--fs-md); font-weight: var(--fw-medium); }
 .text-lang button:hover { color: var(--color-text); }
 .text-lang button[aria-pressed="true"] { border-bottom-color: var(--color-text); color: var(--color-text); }
