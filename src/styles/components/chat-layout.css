@@ -442,8 +442,3 @@
 /* джерела — останнє поле форми: список і кнопка під ним */
 .sc-page .sc-field .sc-add-source.btn { justify-self: start; height: var(--control-sm); min-height: var(--control-sm); margin-top: var(--space-1); padding-inline: var(--space-3); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-pill); }
 .sc-page .sc-field .sc-add-source.btn:hover { border-color: var(--color-text-subtle); }
-/* згорнута панель: «Сценарії» лишаються внизу, там само, де й у розгорнутій */
-.shell .side.is-rail { padding-bottom: var(--space-4); }
-.shell .side.is-rail .side-nav { flex: 1; display: flex; flex-direction: column; align-items: center; }
-.shell .side.is-rail .side-nav .side-sep { flex: none; margin-top: auto; }
-.shell .side.is-rail .side-group-label { display: none; }
