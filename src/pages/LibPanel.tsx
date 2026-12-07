@@ -4,7 +4,7 @@ import { Segmented } from "../components/Segmented"
 import { FilterButton } from "../components/FilterButton"
 import { IconButton } from "../components/IconButton"
 import { LinkButton } from "../components/LinkButton"
-import { Icon, Tip, type IconName } from "../ui"
+import { Icon, Tip, toast, type IconName } from "../ui"
 import Media from "./Media"
 import { Chip } from "../components/Chip"
 import { useActions, useMe, useStore } from "../store"
@@ -612,6 +612,7 @@ export function LibPanel(p: Props) {
         const d = stack[i]
         const sid = d.v === "play" ? storyOf(d.id) : ""
         const picked = p.storySel.includes(sid)
+        const fav = data.favs.includes(sid)
         return (
           <div className="drawer-layer">
             <button className="drawer-backdrop" aria-label="Закрити" onClick={closeAll} />
@@ -622,7 +623,23 @@ export function LibPanel(p: Props) {
                     <Icon n="back" s={20} />
                   </IconButton>
                 )}
-                <h3>{d.v === "play" ? story(sid).title : "Історія"}</h3>
+                <div className="drawer-title">
+                  <h3>{d.v === "play" ? story(sid).title : "Історія"}</h3>
+                  {d.v === "play" && (
+                    <IconButton
+                      className="fav"
+                      active={fav}
+                      aria-label={fav ? "Видалити з вибраного" : "Додати до вибраного"}
+                      title={fav ? "Видалити з вибраного" : "Додати до вибраного"}
+                      onClick={() => {
+                        act.toggleFav(sid)
+                        toast(fav ? "Історію видалено з вибраного" : "Історію додано до вибраного")
+                      }}
+                    >
+                      <Icon n="star" s={20} fill={fav} />
+                    </IconButton>
+                  )}
+                </div>
                 {d.v === "play" && (
                   <div className="drawer-actions">
                     {p.canScript && (

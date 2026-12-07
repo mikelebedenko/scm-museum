@@ -148,7 +148,6 @@ export default function Media({
         </div>
       </div>
     )
-  const fav = data.favs.includes(m.storyId)
   const textual = textOnly || m.kind === "text"
   const eyebrow =
     textual && m.kind !== "text"
@@ -423,21 +422,6 @@ export default function Media({
             <div className={`mtitle ${textual ? "is-text" : ""}`}>
               <div>
                 {inline && eyebrow && <div className="meyebrow">{eyebrow}</div>}
-                <div className="mtitle-row">
-                  <h1>{inline ? m.story : m.title}</h1>
-                  <IconButton
-                    className="fav"
-                    active={fav}
-                    aria-label={fav ? "Видалити з вибраного" : "Додати до вибраного"}
-                    title={fav ? "Видалити з вибраного" : "Додати до вибраного"}
-                    onClick={() => {
-                      a.toggleFav(m.storyId)
-                      toast(fav ? "Історію видалено з вибраного" : "Історію додано до вибраного")
-                    }}
-                  >
-                    <Icon n="star" s={20} fill={fav} />
-                  </IconButton>
-                </div>
                 <p>
                   {m.kind === "text" && genreOf(story(m.storyId).tags) ? (
                     <span className="lib-genre">{genreOf(story(m.storyId).tags)}</span>

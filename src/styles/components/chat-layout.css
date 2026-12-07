@@ -405,6 +405,10 @@
 .drawer-head { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: var(--control-lg); padding: var(--space-3) var(--space-4); }
 .drawer-head h3 { margin: 0; font: var(--type-h3); }
 .drawer-body { flex: 1; min-height: 0; overflow: auto; }
+/* назва історії живе лише в шапці, із зіркою поруч */
+.drawer-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); }
+.drawer-title > button { flex: none; }
+.drawer .drawer-head .drawer-title h3 { flex: 0 1 auto; margin: 0; font: var(--type-h2); }
 /* дії з історією в шапці, відділені рискою від «закрити» */
 .drawer-actions { flex: none; display: flex; gap: var(--space-2); margin: 0 0 0 var(--space-3); padding-right: var(--space-3); border-right: var(--border-width) solid var(--color-border); }
 .drawer-actions .btn { gap: var(--space-2); }
