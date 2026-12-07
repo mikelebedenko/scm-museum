@@ -194,6 +194,15 @@ export function LibPanel(p: Props) {
           : types.has("audio")
             ? "audio"
             : "text"
+    // підпис словами: тип, тривалість або час читання, наявність транскрипції
+    const facts =
+      kind === "text"
+        ? [genreOf(st.tags) || TYPE_LABEL.text, read > 0 && `${read} хв читання`]
+        : [
+            [...types].filter((t) => t !== "text").map((t) => TYPE_LABEL[t]).join(", "),
+            dur > 0 && fmt(dur),
+            st.hasText && "є транскрипція",
+          ]
     const removeBtn = (
       <IconButton
         className="lib-card-remove"
@@ -210,33 +219,17 @@ export function LibPanel(p: Props) {
     }
     return (
       <article
-        className={`lib-story is-${kind} ${sel && !picked ? "selected" : ""} ${picked ? "is-picked" : ""}`}
+        className={`lib-story is-mat is-story is-${kind} ${sel && !picked ? "selected" : ""} ${picked ? "is-picked" : ""}`}
       >
+        <span className="lib-kind-ico lib-kind-ico-lg">
+          <Icon n={TYPE_ICON[kind]} s={20} />
+        </span>
         <div className="lib-story-body">
           <button className="lib-story-title" onClick={openCard}>
             {st.title}
           </button>
           <p>{st.summary}</p>
-          <span className="found-meta">
-            {kind === "text" && genreOf(st.tags) && (
-              <span className="lib-genre">{genreOf(st.tags)}</span>
-            )}
-            {[...types].map((t) => (
-              <Tip key={t} text={TYPE_LABEL[t]}>
-                <Icon n={TYPE_ICON[t]} s={14} />
-              </Tip>
-            ))}
-            {dur > 0 && (
-              <Tip text="Загальна тривалість">
-                <span>{fmt(dur)}</span>
-              </Tip>
-            )}
-            {dur === 0 && read > 0 && (
-              <Tip text="Час читання">
-                <span>{read} хв</span>
-              </Tip>
-            )}
-          </span>
+          <span className="found-meta">{facts.filter(Boolean).join(" · ")}</span>
         </div>
         {picked && removeBtn}
       </article>

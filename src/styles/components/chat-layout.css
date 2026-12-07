@@ -410,10 +410,11 @@
 .drawer .drawer-head .drawer-title h3 { flex: 0 1 auto; margin: 0; font: var(--type-h2); }
 /* дії з історією в шапці, відділені рискою від «закрити» */
 .drawer-actions { flex: none; display: flex; gap: var(--space-2); margin: 0 0 0 var(--space-3); padding-right: var(--space-3); border-right: var(--border-width) solid var(--color-border); }
-.drawer-actions .btn { gap: var(--space-2); }
-.drawer-actions .btn.mfav { border-color: var(--color-border-strong); background: transparent; color: var(--color-text-muted); }
+.drawer-actions .btn { gap: var(--space-2); font-weight: var(--fw-medium); }
+.drawer-actions .btn.mfav { border-color: transparent; background: transparent; color: var(--color-text-muted); }
 .drawer-actions .btn.mfav:hover { background: var(--color-surface-3); color: var(--color-text); }
-.drawer-actions .btn.mfav[aria-pressed="true"] { color: var(--color-accent); }
+.drawer-actions .btn.mfav[aria-pressed="true"] { color: var(--color-text); }
+.drawer-actions .btn.mfav[aria-pressed="true"] svg { color: var(--color-accent); }
 .drawer-head:has(.drawer-actions) { padding-block: var(--space-4); }
 @media (max-width: 40rem) { .drawer-actions .btn span { display: none; } }
 @keyframes drawer-in { from { opacity: 0; transform: translateX(var(--space-6)); } to { opacity: 1; transform: none; } }
@@ -434,3 +435,9 @@
 .drawer { border-radius: var(--radius-xl) 0 0 var(--radius-xl); }
 .drawer-head { width: 100%; max-width: 56rem; margin-inline: auto; }
 .drawer-head h3:first-child { margin-left: 0; }
+
+/* картка історії: тип видно плиткою зліва, назва помітніша за опис */
+.lib .lib-story.is-story .lib-story-title { font-size: var(--fs-lg); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.lib .lib-story.is-story .found-meta { margin-top: var(--space-1); }
+.lib .lib-story.is-story:hover .lib-kind-ico-lg { background: var(--color-surface-2); }
+.lib .lib-story.is-story .lib-kind-ico-lg { display: grid; place-items: center; color: var(--color-text-muted); }
