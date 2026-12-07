@@ -128,6 +128,7 @@ export function ScriptsPage(p: Props) {
   const setP = <K extends keyof ScriptParams>(k: K, v: ScriptParams[K]) => setParams((x) => ({ ...x, [k]: v }))
   /* сценарій, на основі якого заповнено форму; сам він не змінюється */
   const [baseId, setBaseId] = useState<string | null>(null)
+  const [confirmDel, setConfirmDel] = useState(false)
   const base = data.scripts.find((s) => s.id === baseId) ?? null
   const startFrom = (sc: Script) => {
     const picked = pickedOf(sc)
@@ -176,12 +177,6 @@ export function ScriptsPage(p: Props) {
             </IconButton>
             <h1 className="sc-h1">{open.title}</h1>
             <div className="sc-actions">
-              {p.canScript && (
-                <Button onClick={() => startFrom(open)}>
-                  <Icon n="spark" s={14} />
-                  Створити на основі
-                </Button>
-              )}
               <Tip text="Копіювати текст">
                 <IconButton
                   aria-label="Копіювати текст"
@@ -194,21 +189,49 @@ export function ScriptsPage(p: Props) {
                 </IconButton>
               </Tip>
               <Tip text="Видалити">
-                <IconButton
-                  aria-label="Видалити"
-                  onClick={() => {
-                    a.deleteScript(open.id)
-                    setOpenId(null)
-                    toast("Сценарій видалено")
-                  }}
-                >
+                <IconButton aria-label="Видалити" onClick={() => setConfirmDel(true)}>
                   <Icon n="trash" s={18} />
                 </IconButton>
               </Tip>
             </div>
           </div>
+          <div className="sc-under">
+            <p className="sc-meta">
+              {dt(open.created)} · {open.sources.length} {plural(open.sources.length, "джерело", "джерела", "джерел")}
+            </p>
+            {p.canScript && (
+              <Button size="sm" onClick={() => startFrom(open)}>
+                <Icon n="spark" s={14} />
+                Створити на основі
+              </Button>
+            )}
+          </div>
           <ScriptView script={open} onOpenSource={p.onOpenSource} />
         </div>
+        {confirmDel && (
+          <Modal
+            title="Видалити сценарій?"
+            onClose={() => setConfirmDel(false)}
+            foot={
+              <>
+                <Button onClick={() => setConfirmDel(false)}>Скасувати</Button>
+                <Button
+                  variant="danger"
+                  onClick={() => {
+                    a.deleteScript(open.id)
+                    setConfirmDel(false)
+                    setOpenId(null)
+                    toast("Сценарій видалено")
+                  }}
+                >
+                  Видалити
+                </Button>
+              </>
+            }
+          >
+            <p>«{open.title}» буде видалено без можливості відновлення.</p>
+          </Modal>
+        )}
       </div>
     )
   }
@@ -495,19 +518,13 @@ function ScriptView({
   script,
   onOpenSource,
 }: {
-  script: { body: string; created: string; sources: string[] }
+  script: { body: string }
   onOpenSource?: (mid: string, t: number, e: number) => void
 }) {
   const ps = parseScript(script.body)
-  const meta = (
-    <p className="sc-meta">
-      {dt(script.created)} · {script.sources.length} {plural(script.sources.length, "джерело", "джерела", "джерел")}
-    </p>
-  )
   if (!ps) return <pre className="scriptout">{script.body}</pre>
   return (
     <div className="sc-doc">
-      {meta}
       {ps.prompt && <p className="sc-direction">{ps.prompt}</p>}
       {ps.params.length > 0 && (
         <div className="sc-chips">
