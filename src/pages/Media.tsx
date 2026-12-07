@@ -26,6 +26,11 @@ const SPEEDS = [0.5, 1, 1.5, 2]
 /** Скільки системних тегів видно до «+N». */
 const TAGS_SHOWN = 5
 
+/* декоративна форма хвилі: у демо немає справжніх аудіофайлів */
+const WAVE = Array.from({ length: 96 }, (_, i) =>
+  Math.round(18 + 82 * Math.abs(Math.sin(i * 0.37) * 0.6 + Math.sin(i * 1.7) * 0.4)),
+)
+
 export default function Media({
   id,
   t0 = 0,
@@ -194,36 +199,31 @@ export default function Media({
               className={`stage ${m.kind} ${play ? "playing" : ""}`}
               onClick={() => setPlay(!play)}
             >
-              <img
-                className="poster"
-                src={thumbUrl(m.id, 960, 540)}
-                alt=""
-                onError={(e) => {
-                  e.currentTarget.style.visibility = "hidden"
-                }}
-              />
               {m.kind === "audio" ? (
-                <div className="eq">
-                  {Array.from({ length: 46 }).map((_, i) => (
-                    <i
-                      key={i}
-                      style={{
-                        height: `${14 + ((i * 37) % 70)}%`,
-                        animationDelay: `${(i % 9) * 0.07}s`,
-                      }}
-                    />
-                  ))}
+                <div className="aname">
+                  <b>{m.speaker}</b>
+                  <span>аудіосвідчення</span>
                 </div>
               ) : (
-                <div className="vid">
-                  <Icon n="video" s={54} />
-                </div>
+                <>
+                  <img
+                    className="poster"
+                    src={thumbUrl(m.id, 960, 540)}
+                    alt=""
+                    onError={(e) => {
+                      e.currentTarget.style.visibility = "hidden"
+                    }}
+                  />
+                  <div className="vid">
+                    <Icon n="video" s={54} />
+                  </div>
+                </>
               )}
               <div className="tcbig">
                 {fmt(t)}
                 <small> / {fmt(dur)}</small>
               </div>
-              {!play && (
+              {!play && m.kind !== "audio" && (
                 <button className="bigplay" aria-label="Відтворити">
                   <Icon n="play" s={26} fill />
                 </button>
@@ -256,33 +256,45 @@ export default function Media({
                   if (e.key === "ArrowLeft") setT(Math.max(0, t - 5))
                 }}
               >
-                <div className="rail">
-                  {frs.map((f) => (
+                {m.kind === "audio" ? (
+                  <div className="wave" aria-hidden="true">
+                    {WAVE.map((h, n) => {
+                      const at = ((n + 0.5) / WAVE.length) * dur
+                      const cls = at <= t ? "done" : e0 > t0 && at >= t0 && at <= e0 ? "hit" : ""
+                      return <i key={n} className={cls} style={{ height: `${h}%` }} />
+                    })}
+                  </div>
+                ) : (
+                  <>
+                  <div className="rail">
+                    {frs.map((f) => (
+                      <i
+                        key={f.id}
+                        className="mk"
+                        title={f.desc}
+                        style={{
+                          left: `${(fragStart(f) / dur) * 100}%`,
+                          width: `${((fragEnd(f) - fragStart(f)) / dur) * 100}%`,
+                        }}
+                      />
+                    ))}
+                    {e0 > t0 && (
+                      <i
+                        className="hit"
+                        style={{
+                          left: `${(t0 / dur) * 100}%`,
+                          width: `${((e0 - t0) / dur) * 100}%`,
+                        }}
+                      />
+                    )}
                     <i
-                      key={f.id}
-                      className="mk"
-                      title={f.desc}
-                      style={{
-                        left: `${(fragStart(f) / dur) * 100}%`,
-                        width: `${((fragEnd(f) - fragStart(f)) / dur) * 100}%`,
-                      }}
+                      className="fill"
+                      style={{ width: `${(t / dur) * 100}%` }}
                     />
-                  ))}
-                  {e0 > t0 && (
-                    <i
-                      className="hit"
-                      style={{
-                        left: `${(t0 / dur) * 100}%`,
-                        width: `${((e0 - t0) / dur) * 100}%`,
-                      }}
-                    />
-                  )}
-                  <i
-                    className="fill"
-                    style={{ width: `${(t / dur) * 100}%` }}
-                  />
-                </div>
-                <i className="knob" style={{ left: `${(t / dur) * 100}%` }} />
+                  </div>
+                  <i className="knob" style={{ left: `${(t / dur) * 100}%` }} />
+                  </>
+                )}
               </div>
               <div className="prow">
                 <div className="pl-grp">
