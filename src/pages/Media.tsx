@@ -413,6 +413,20 @@ export default function Media({
                   {` · ${LANG[m.lang]}`}
                 </p>
                 <p className="msum">{story(m.storyId).summary}</p>
+                <div className="mactions">
+                  {onToScript && (
+                    <Button variant="primary" onClick={onToScript}>
+                      <Icon n="spark" s={14} />
+                      До сценарію
+                    </Button>
+                  )}
+                  {onToggleSelected && (
+                    <Button className="mpick" aria-pressed={selected} onClick={onToggleSelected}>
+                      <Icon n={selected ? "check" : "plus"} s={14} />
+                      {selected ? "У добірці" : "Додати в добірку"}
+                    </Button>
+                  )}
+                </div>
                 <div className="chips mtags">
                   {(allTags ? sysTags : sysTags.slice(0, TAGS_SHOWN)).map((x) => (
                     <Chip key={x}>{x}</Chip>
@@ -427,20 +441,6 @@ export default function Media({
                   <UserTagChips storyId={m.storyId} removable />
                   <TagPicker storyId={m.storyId} />
                 </div>
-              </div>
-              <div className="mactions">
-                {onToScript && (
-                  <Button variant="primary" onClick={onToScript}>
-                    <Icon n="spark" s={14} />
-                    До сценарію
-                  </Button>
-                )}
-                {onToggleSelected && (
-                  <Button className="mpick" aria-pressed={selected} onClick={onToggleSelected}>
-                    <Icon n={selected ? "check" : "plus"} s={14} />
-                    {selected ? "У добірці" : "Додати в добірку"}
-                  </Button>
-                )}
               </div>
             </div>
           </section>
