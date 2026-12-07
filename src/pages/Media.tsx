@@ -155,6 +155,7 @@ export default function Media({
   /* жанр уже показано міткою над тегами */
   const genre = m.kind === "text" ? genreOf(story(m.storyId).tags)?.toLowerCase() : undefined
   const sysTags = m.tags.filter((x) => x.toLowerCase() !== genre)
+  const hasMine = (data.assign[m.storyId] ?? []).length > 0
 
   const langSwitch = (
     <Segmented
@@ -441,9 +442,8 @@ export default function Media({
                     {m.speaker} · {m.recorded}
                     {!textual && m.duration > 0 && ` · ${fmt(m.duration)}`}
                     {m.kind === "text" && m.readMin ? ` · ${m.readMin} хв читання` : ""}
-                    {` · ${LANG[m.lang]}`}
+                    {(!textual || m.lang === "ru") && ` · ${LANG[m.lang]}`}
                   </p>
-                  {textual && langSwitch}
                 </div>
                 <p className="msum">{story(m.storyId).summary}</p>
                 <div className="chips mtags">
@@ -455,11 +455,14 @@ export default function Media({
                       +{sysTags.length - TAGS_SHOWN}
                     </button>
                   )}
+                  {!hasMine && <TagPicker storyId={m.storyId} />}
                 </div>
-                <div className="chips mtags is-mine">
-                  <UserTagChips storyId={m.storyId} removable />
-                  <TagPicker storyId={m.storyId} />
-                </div>
+                {hasMine && (
+                  <div className="chips mtags is-mine">
+                    <UserTagChips storyId={m.storyId} removable />
+                    <TagPicker storyId={m.storyId} />
+                  </div>
+                )}
               </div>
             </div>
           </section>
@@ -473,6 +476,20 @@ export default function Media({
                   </button>
                 </h4>
                 {!trHidden && langSwitch}
+              </div>
+            )}
+            {textual && (
+              <div className="text-lang" role="group" aria-label="Мова тексту">
+                {(
+                  [
+                    ["uk", m.lang === "uk" ? "Оригінал українською" : "Переклад українською"],
+                    ["en", m.lang === "en" ? "Original in English" : "English"],
+                  ] as const
+                ).map(([k, label]) => (
+                  <button key={k} type="button" aria-pressed={trLang === k} onClick={() => setTrLang(k)}>
+                    {label}
+                  </button>
+                ))}
               </div>
             )}
               <div className="trans" lang={trLang} hidden={!textual && trHidden}>
