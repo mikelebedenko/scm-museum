@@ -201,7 +201,7 @@ export function ScriptsPage(p: Props) {
                         }}
                       >
                         <Icon n="spark" s={16} />
-                        Створити на основі
+                        Створити новий на основі
                       </button>
                     )}
                     <button
