@@ -1,4 +1,3 @@
-import { Tabs } from "../components/Tabs"
 import { Segmented } from "../components/Segmented"
 import { LinkButton } from "../components/LinkButton"
 import { Button } from "../components/Button"
@@ -6,7 +5,7 @@ import { Chip } from "../components/Chip"
 import { IconButton } from "../components/IconButton"
 import { useEffect, useRef, useState } from "react"
 import { useMe, useStore, useActions } from "../store"
-import { Icon, Hint, Empty, Popover, toast } from "../ui"
+import { Icon, Empty, Popover, toast } from "../ui"
 import {
   materials,
   LANG,
@@ -56,7 +55,6 @@ export default function Media({
   const [speed, setSpeed] = useState(1)
   const [sub, setSub] = useState<"off" | "uk" | "en">("uk")
   const [subMenu, setSubMenu] = useState(false)
-  const [tab, setTab] = useState<"tr" | "info">("tr")
   const [trLang, setTrLang] = useState<"uk" | "en">("uk")
   const cur = useRef<HTMLButtonElement>(null)
   const dur = m?.duration ?? 1
@@ -392,7 +390,18 @@ export default function Media({
                   {m.speaker} · {m.recorded}
                   {!textual && m.duration > 0 && ` · ${fmt(m.duration)}`}
                   {m.kind === "text" && m.readMin ? ` · ${m.readMin} хв читання` : ""}
+                  {` · ${LANG[m.lang]}`}
                 </p>
+                <div className="chips mtags">
+                  {m.tags
+                    /* жанр уже показано міткою над тегами */
+                    .filter((x) => m.kind !== "text" || x.toLowerCase() !== genreOf(story(m.storyId).tags)?.toLowerCase())
+                    .map((x) => (
+                      <Chip key={x}>{x}</Chip>
+                    ))}
+                  <UserTagChips storyId={m.storyId} removable />
+                  <TagPicker storyId={m.storyId} />
+                </div>
               </div>
               <div className="mactions">
                 <Button
@@ -428,18 +437,8 @@ export default function Media({
             </div>
           </section>
           <section className={`mright ${textual ? "is-text" : ""}`}>
-            {!textual && (
-              <Tabs
-                value={tab}
-                onChange={setTab}
-                options={[
-                  { value: "tr", label: "Транскрипція" },
-                  { value: "info", label: "Метадані й теги" },
-                ]}
-              />
-            )}
-            {tab === "tr" || textual ? (
-              <>
+            <div className="tr-head">
+              {!textual && <h4>Транскрипція</h4>}
               <Segmented
                 className="lib-seg tr-lang"
                 aria-label="Мова тексту"
@@ -450,6 +449,7 @@ export default function Media({
                   { value: "en", label: "Eng" },
                 ]}
               />
+            </div>
               <div className="trans" lang={trLang}>
                 {m.segments.map((s, i) => (
                   <button
@@ -468,40 +468,6 @@ export default function Media({
                   </button>
                 ))}
               </div>
-              </>
-            ) : (
-              <div className="info">
-                <dl>
-                  {[
-                    ["Мовлення", LANG[m.lang]],
-                    ["Спікер", m.speaker],
-                    ["Дата запису", m.recorded],
-                    ["Тривалість", fmt(m.duration)],
-                    ["Історія", m.story],
-                    ["Субтитри", "Українська, English"],
-                  ].map(([k, v]) => (
-                    <div key={k}>
-                      <dt>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <h4>
-                  Системні теги{" "}
-                  <Hint text="Системні теги керуються на публічному порталі" />
-                </h4>
-                <div className="chips">
-                  {m.tags.map((x) => (
-                    <Chip key={x}>{x}</Chip>
-                  ))}
-                </div>
-                <h4>Мої теги</h4>
-                <div className="chips">
-                  <UserTagChips storyId={m.storyId} removable />
-                  <TagPicker storyId={m.storyId} />
-                </div>
-              </div>
-            )}
           </section>
         </div>
       </div>
