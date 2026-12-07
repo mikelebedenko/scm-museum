@@ -92,6 +92,9 @@ export interface Script {
   body: string
   created: string
   sources: string[]
+  /** Параметри та вибрані джерела, з яких згенеровано, — щоб зробити новий на його основі. */
+  params?: ScriptParams
+  picked?: { stories: string[]; frags: string[] }
 }
 export interface UserTag {
   id: string

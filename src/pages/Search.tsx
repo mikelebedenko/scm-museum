@@ -381,6 +381,10 @@ export default function Search() {
             onToggleStory={toggleStory}
             onToggleFrag={toggleSel}
             onClearSources={clearSel}
+            onSetSources={(stories, frags) => {
+              setStorySel(stories)
+              setSel(frags)
+            }}
             openId={scriptOpenId}
             onOpenId={setScriptOpenId}
             onOpenSource={(id, t, e) => {

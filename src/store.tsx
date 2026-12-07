@@ -474,15 +474,6 @@ export function useActions() {
         d.scripts = d.scripts.filter((x) => x.id !== id)
         addLog(s, "Видалення сценарію", "ok", actor)
       }),
-    updateScript: (id: string, title: string, body: string) =>
-      update((s) => {
-        const sc = D(s).scripts.find((x) => x.id === id)
-        if (sc) {
-          sc.title = title
-          sc.body = body
-          addLog(s, "Редагування сценарію", "ok", actor)
-        }
-      }),
     renameScript: (id: string, title: string) =>
       update((s) => {
         const sc = D(s).scripts.find((x) => x.id === id)
@@ -554,7 +545,7 @@ export function useActions() {
         onDone?.(am.id, cid)
       }, 750)
     },
-    genScript: (prompt: string, ids: string[], params?: ScriptParams) => {
+    genScript: (prompt: string, ids: string[], params?: ScriptParams, picked?: Script["picked"]) => {
       const sc: Script = {
         id: uid(),
         title: prompt.slice(0, 54) || "Без назви",
@@ -562,6 +553,8 @@ export function useActions() {
         body: makeScript(prompt, ids, params),
         created: now(),
         sources: Array.from(new Set(ids.map((i) => frag(i).mid))),
+        params,
+        picked,
       }
       update((s) => {
         D(s).scripts.unshift(sc)

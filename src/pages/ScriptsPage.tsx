@@ -5,6 +5,7 @@ import { Select } from "../components/Select"
 import { Segmented } from "../components/Segmented"
 import { Checkbox } from "../components/Checkbox"
 import { IconButton } from "../components/IconButton"
+import { LinkButton } from "../components/LinkButton"
 import { Icon, Modal, toast } from "../ui"
 import { useActions, useMe, useStore } from "../store"
 import {
@@ -16,9 +17,10 @@ import {
   materials,
   fragStart,
   fragEnd,
+  fragments,
 } from "../data"
-import { fmt, dt, plural, search, parseScript, editScript, type ParsedScene } from "../lib"
-import type { ScriptParams } from "../types"
+import { fmt, dt, plural, search, parseScript, type ParsedScene } from "../lib"
+import type { Script, ScriptParams } from "../types"
 
 const EMPTY_PARAMS: ScriptParams = {
   place: "",
@@ -48,6 +50,36 @@ const moveItem = <T,>(arr: T[], from: number, to: number) => {
 const promptOf = (x: ScriptParams) =>
   x.show.trim() || [x.place, x.period].map((v) => v.trim()).filter(Boolean).join(", ") || DEFAULT_PROMPT
 
+/** Параметри наявного сценарію; для старих, де їх не збережено, відновлюються з тексту. */
+const paramsOf = (sc: Script): ScriptParams => {
+  if (sc.params) return { ...sc.params, steps: sc.params.steps.length ? sc.params.steps : [""] }
+  const ps = parseScript(sc.body)
+  const v = Object.fromEntries(ps?.params ?? [])
+  const [ageFrom = "", ageTo = ""] = (v["Вік спікерів"] ?? "").replace(/[^\d–]/g, "").split("–")
+  const prompt = sc.prompt === DEFAULT_PROMPT || v["Місце"] || v["Дата / період"] ? "" : sc.prompt
+  return {
+    place: v["Місце"] ?? "",
+    period: v["Дата / період"] ?? "",
+    show: v["Що показати"] ?? prompt,
+    steps: ps?.plan.length ? ps.plan : [""],
+    housing: v["Житлові умови"] ?? "",
+    area: v["Місцевість"] ?? "",
+    ageFrom,
+    ageTo,
+    gender: v["Стать спікерів"] === "жінки" ? "f" : v["Стать спікерів"] === "чоловіки" ? "m" : "any",
+  }
+}
+
+/** Джерела наявного сценарію; для старих — фрагменти, з яких складені його сцени. */
+const pickedOf = (sc: Script) => {
+  if (sc.picked) return sc.picked
+  const titles = new Set(parseScript(sc.body)?.scenes.map((x) => x.title))
+  return {
+    stories: [],
+    frags: fragments.filter((f) => sc.sources.includes(f.mid) && titles.has(f.desc)).map((f) => f.id),
+  }
+}
+
 const TYPE_ICON = { video: "video", audio: "audio", text: "file" } as const
 
 type Props = {
@@ -60,6 +92,8 @@ type Props = {
   onToggleStory: (id: string) => void
   onToggleFrag: (id: string) => void
   onClearSources: () => void
+  /** Замінити вибрані джерела (під час створення нового на основі наявного). */
+  onSetSources: (stories: string[], frags: string[]) => void
   /** Відкритий сценарій (керується ззовні, щоб його можна було відкрити з лівої панелі). */
   openId: string | null
   /** Відкрити фрагмент у плеєрі правої панелі. */
@@ -92,7 +126,24 @@ export function ScriptsPage(p: Props) {
     setFocusStep(at)
   }
   const setP = <K extends keyof ScriptParams>(k: K, v: ScriptParams[K]) => setParams((x) => ({ ...x, [k]: v }))
-  const [editId, setEditId] = useState<string | null>(null)
+  /* сценарій, на основі якого заповнено форму; сам він не змінюється */
+  const [baseId, setBaseId] = useState<string | null>(null)
+  const base = data.scripts.find((s) => s.id === baseId) ?? null
+  const startFrom = (sc: Script) => {
+    const picked = pickedOf(sc)
+    const next = paramsOf(sc)
+    p.onSetSources(picked.stories, picked.frags)
+    setParams(next)
+    setFiltersOpen(Boolean(next.housing || next.area || next.ageFrom || next.ageTo || next.gender !== "any"))
+    setBaseId(sc.id)
+    setOpenId(null)
+  }
+  const cancelBase = () => {
+    setBaseId(null)
+    setParams(EMPTY_PARAMS)
+    p.onClearSources()
+    setOpenId(baseId)
+  }
 
   const sourcesCount = p.storySel.length + p.fragSel.length
   const hasSources = p.scriptIds.length > 0
@@ -104,8 +155,9 @@ export function ScriptsPage(p: Props) {
     const ids = hasSources ? p.scriptIds : search(query, status).slice(0, 6).map((h) => h.fid)
     setBusy(true)
     setTimeout(() => {
-      const sc = a.genScript(promptOf(params), ids, params)
+      const sc = a.genScript(promptOf(params), ids, params, { stories: p.storySel, frags: p.fragSel })
       setBusy(false)
+      setBaseId(null)
       setParams(EMPTY_PARAMS)
       setOpenId(sc.id)
     }, 900)
@@ -118,52 +170,39 @@ export function ScriptsPage(p: Props) {
     return (
       <div className="chat-scroll">
         <div className="sc-page">
-          {editId === open.id ? (
-            <ScriptEditor
-              key={open.id}
-              script={open}
-              onCancel={() => setEditId(null)}
-              onSave={(title, body) => {
-                a.updateScript(open.id, title, body)
-                setEditId(null)
-                toast("Сценарій збережено")
-              }}
-            />
-          ) : (
-            <>
-              <div className="sc-detail-head">
-                <IconButton aria-label="До нового сценарію" onClick={() => setOpenId(null)}>
-                  <Icon n="back" s={20} />
+          <div className="sc-detail-head">
+            <IconButton aria-label="До нового сценарію" onClick={() => setOpenId(null)}>
+              <Icon n="back" s={20} />
+            </IconButton>
+            <h1 className="sc-h1">{open.title}</h1>
+            <div className="sc-actions">
+              {p.canScript && (
+                <IconButton aria-label="Редагувати як новий сценарій" title="Редагувати як новий сценарій" onClick={() => startFrom(open)}>
+                  <Icon n="edit" s={18} />
                 </IconButton>
-                <h1 className="sc-h1">{open.title}</h1>
-                <div className="sc-actions">
-                  <IconButton aria-label="Редагувати" onClick={() => setEditId(open.id)}>
-                    <Icon n="edit" s={18} />
-                  </IconButton>
-                  <IconButton
-                    aria-label="Копіювати"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(open.body)
-                      toast("Скопійовано")
-                    }}
-                  >
-                    <Icon n="copy" s={18} />
-                  </IconButton>
-                  <IconButton
-                    aria-label="Видалити"
-                    onClick={() => {
-                      a.deleteScript(open.id)
-                      setOpenId(null)
-                      toast("Сценарій видалено")
-                    }}
-                  >
-                    <Icon n="trash" s={18} />
-                  </IconButton>
-                </div>
-              </div>
-              <ScriptView script={open} onOpenSource={p.onOpenSource} />
-            </>
-          )}
+              )}
+              <IconButton
+                aria-label="Копіювати"
+                onClick={() => {
+                  navigator.clipboard?.writeText(open.body)
+                  toast("Скопійовано")
+                }}
+              >
+                <Icon n="copy" s={18} />
+              </IconButton>
+              <IconButton
+                aria-label="Видалити"
+                onClick={() => {
+                  a.deleteScript(open.id)
+                  setOpenId(null)
+                  toast("Сценарій видалено")
+                }}
+              >
+                <Icon n="trash" s={18} />
+              </IconButton>
+            </div>
+          </div>
+          <ScriptView script={open} onOpenSource={p.onOpenSource} />
         </div>
       </div>
     )
@@ -179,7 +218,13 @@ export function ScriptsPage(p: Props) {
   return (
     <div className="chat-scroll">
       <div className="sc-page">
-        <h1 className="sc-h1">Сценарії</h1>
+        <h1 className="sc-h1">{base ? "Новий сценарій" : "Сценарії"}</h1>
+        {base && (
+          <div className="sc-base">
+            <span>На основі «{base.title}». Оригінал не зміниться.</span>
+            <LinkButton onClick={cancelBase}>Скасувати</LinkButton>
+          </div>
+        )}
 
         <Composer
           context={
@@ -437,89 +482,6 @@ function SceneSource({ sc, onOpen }: { sc: ParsedScene; onOpen?: (mid: string, t
         from && to && <span className="sc-source-time">{from}–{to}</span>
       )}
     </div>
-  )
-}
-
-/** Правка сценарію: назва, вступ, заголовки сцен, фінал; цитати свідків не змінюються. */
-function ScriptEditor({
-  script,
-  onSave,
-  onCancel,
-}: {
-  script: { title: string; body: string }
-  onSave: (title: string, body: string) => void
-  onCancel: () => void
-}) {
-  const [ps] = useState(() => parseScript(script.body))
-  const [title, setTitle] = useState(script.title)
-  const [raw, setRaw] = useState(script.body)
-  const [intro, setIntro] = useState(ps?.intro ?? "")
-  const [outro, setOutro] = useState(ps?.outro ?? "")
-  const [scenes, setScenes] = useState(() => (ps?.scenes ?? []).map((x) => ({ ...x, removed: false })))
-  const setScene = (i: number, patch: { title?: string; removed?: boolean }) =>
-    setScenes((x) => x.map((sc, j) => (j === i ? { ...sc, ...patch } : sc)))
-  const save = () =>
-    onSave(title.trim() || script.title, ps ? editScript(script.body, { intro, outro, scenes }) : raw)
-  return (
-    <form
-      className="sc-edit"
-      onSubmit={(e) => {
-        e.preventDefault()
-        save()
-      }}
-      onKeyDown={(e) => e.key === "Escape" && onCancel()}
-    >
-      <label className="sc-field">
-        <span>Назва</span>
-        <input className="sc-search" value={title} autoFocus onChange={(e) => setTitle(e.target.value)} />
-      </label>
-      {!ps && (
-        <label className="sc-field">
-          <span>Текст сценарію</span>
-          <textarea className="sc-search sc-grow" rows={16} value={raw} onChange={(e) => setRaw(e.target.value)} />
-        </label>
-      )}
-      {ps && (
-        <>
-          {ps.intro && (
-            <label className="sc-field">
-              <span>Вступ</span>
-              <textarea className="sc-search sc-grow" rows={3} value={intro} onChange={(e) => setIntro(e.target.value)} />
-            </label>
-          )}
-          {scenes.map((sc, i) =>
-            sc.removed ? null : (
-              <div key={i} className="sc-edit-scene">
-                <div className="sc-edit-row">
-                  <input className="sc-search" aria-label={`Заголовок сцени ${i + 1}`} value={sc.title} onChange={(e) => setScene(i, { title: e.target.value })} />
-                  <IconButton aria-label={`Прибрати сцену ${i + 1}`} disabled={scenes.filter((x) => !x.removed).length === 1} onClick={() => setScene(i, { removed: true })}>
-                    <Icon n="trash" s={16} />
-                  </IconButton>
-                </div>
-                {sc.quote && (
-                  <blockquote className="sc-quote">
-                    <b>{sc.speaker}</b>
-                    «{sc.quote}»
-                  </blockquote>
-                )}
-              </div>
-            ),
-          )}
-          {ps.outro && (
-            <label className="sc-field">
-              <span>Фінал</span>
-              <textarea className="sc-search sc-grow" rows={3} value={outro} onChange={(e) => setOutro(e.target.value)} />
-            </label>
-          )}
-        </>
-      )}
-      <div className="sc-edit-bar">
-        <Button onClick={onCancel}>Скасувати</Button>
-        <Button variant="primary" onClick={save}>
-          Зберегти
-        </Button>
-      </div>
-    </form>
   )
 }
 
