@@ -220,7 +220,6 @@ export default function Search() {
         </header>
         <ul className="hitcard-list">
           {rows.map((r) => {
-            const key = `${m.id}:${r.f.id}`
             return (
               <li key={r.f.id}>
                 <div className="hitcard-row">
@@ -229,26 +228,6 @@ export default function Search() {
                     {fmt(fragStart(r.f))} – {fmt(fragEnd(r.f))}
                   </button>
                   {!oneMaterial && <span className="hit-mat">{r.mm.title}</span>}
-                  <span className="grow" />
-                  <IconButton
-                    size="sm"
-                    active={data.ratings[key] === "rel"}
-                    aria-pressed={data.ratings[key] === "rel"}
-                    aria-label="Релевантно"
-                    onClick={() => a.rate(key, "rel")}
-                  >
-                    <Icon n="up" s={14} />
-                  </IconButton>
-                  <IconButton
-                    size="sm"
-                    className="dn bad"
-                    active={data.ratings[key] === "irrel"}
-                    aria-pressed={data.ratings[key] === "irrel"}
-                    aria-label="Нерелевантно"
-                    onClick={() => a.rate(key, "irrel")}
-                  >
-                    <Icon n="up" s={14} />
-                  </IconButton>
                 </div>
                 <p className="hit-quote" onClick={() => open(r)}>
                   «{fragQuote(r.f)}»
