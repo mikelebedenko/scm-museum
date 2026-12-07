@@ -611,7 +611,6 @@ export function LibPanel(p: Props) {
         const i = stack.length - 1
         const d = stack[i]
         const sid = d.v === "play" ? storyOf(d.id) : ""
-        const picked = p.storySel.includes(sid)
         const fav = data.favs.includes(sid)
         return (
           <div className="drawer-layer">
@@ -640,31 +639,19 @@ export function LibPanel(p: Props) {
                     </IconButton>
                   )}
                 </div>
-                {d.v === "play" && (
+                {d.v === "play" && p.canScript && (
                   <div className="drawer-actions">
-                    {p.canScript && (
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        aria-label="До сценарію"
-                        onClick={() => {
-                          setStack([])
-                          p.onToScript(sid)
-                        }}
-                      >
-                        <Icon n="spark" s={14} />
-                        <span>До сценарію</span>
-                      </Button>
-                    )}
                     <Button
-                      className="mpick"
+                      variant="primary"
                       size="sm"
-                      aria-pressed={picked}
-                      aria-label={picked ? "У добірці" : "Додати в добірку"}
-                      onClick={() => p.onToggleStory(sid)}
+                      aria-label="До сценарію"
+                      onClick={() => {
+                        setStack([])
+                        p.onToScript(sid)
+                      }}
                     >
-                      <Icon n={picked ? "check" : "plus"} s={14} />
-                      <span>{picked ? "У добірці" : "В добірку"}</span>
+                      <Icon n="spark" s={14} />
+                      <span>До сценарію</span>
                     </Button>
                   </div>
                 )}
