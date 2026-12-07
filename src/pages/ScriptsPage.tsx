@@ -170,32 +170,32 @@ export function ScriptsPage(p: Props) {
   if (open) {
     return (
       <div className="chat-scroll">
-        <div className="sc-page">
-          <div className="sc-detail-head">
-            <IconButton aria-label="До нового сценарію" onClick={() => setOpenId(null)}>
-              <Icon n="back" s={20} />
-            </IconButton>
-            <div className="sc-actions">
-              <Tip text="Копіювати текст">
-                <IconButton
-                  aria-label="Копіювати текст"
-                  onClick={() => {
-                    navigator.clipboard?.writeText(open.body)
-                    toast("Текст сценарію скопійовано")
-                  }}
-                >
-                  <Icon n="copy" s={18} />
-                </IconButton>
-              </Tip>
-              <Tip text="Видалити">
-                <IconButton aria-label="Видалити" onClick={() => setConfirmDel(true)}>
-                  <Icon n="trash" s={18} />
-                </IconButton>
-              </Tip>
-            </div>
-          </div>
+        <div className="sc-page is-detail">
           <header className="sc-head">
-            <h1 className="sc-h1">{open.title}</h1>
+            <div className="sc-title-row">
+              <IconButton className="sc-back" aria-label="До нового сценарію" onClick={() => setOpenId(null)}>
+                <Icon n="back" s={20} />
+              </IconButton>
+              <h1 className="sc-h1">{open.title}</h1>
+              <div className="sc-actions">
+                <Tip text="Копіювати текст">
+                  <IconButton
+                    aria-label="Копіювати текст"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(open.body)
+                      toast("Текст сценарію скопійовано")
+                    }}
+                  >
+                    <Icon n="copy" s={18} />
+                  </IconButton>
+                </Tip>
+                <Tip text="Видалити">
+                  <IconButton aria-label="Видалити" onClick={() => setConfirmDel(true)}>
+                    <Icon n="trash" s={18} />
+                  </IconButton>
+                </Tip>
+              </div>
+            </div>
             <p className="sc-meta">
               {dt(open.created)} · {open.sources.length} {plural(open.sources.length, "джерело", "джерела", "джерел")}
             </p>
