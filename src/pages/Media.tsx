@@ -3,6 +3,7 @@ import { LinkButton } from "../components/LinkButton"
 import { Button } from "../components/Button"
 import { Chip } from "../components/Chip"
 import { IconButton } from "../components/IconButton"
+import { SkipIcon } from "../components/SkipIcon"
 import { useEffect, useRef, useState } from "react"
 import { useMe, useStore, useActions } from "../store"
 import { Icon, Empty, Popover, toast } from "../ui"
@@ -247,8 +248,7 @@ export default function Media({
                     aria-label="Назад на 10 секунд"
                     title="Назад на 10 секунд"
                   >
-                    <Icon n="back" s={14} />
-                    10
+                    <SkipIcon />
                   </button>
                   <button
                     className="pp"
@@ -264,8 +264,7 @@ export default function Media({
                     aria-label="Вперед на 10 секунд"
                     title="Вперед на 10 секунд"
                   >
-                    10
-                    <Icon n="back" s={14} />
+                    <SkipIcon forward />
                   </button>
                   <span className="ptime">
                     <b>{fmt(t)}</b> / {fmt(dur)}
