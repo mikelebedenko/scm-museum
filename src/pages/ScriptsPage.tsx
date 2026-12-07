@@ -177,34 +177,37 @@ export function ScriptsPage(p: Props) {
                 <Icon n="back" s={20} />
               </IconButton>
               <h1 className="sc-h1">{open.title}</h1>
+            </div>
+            <div className="sc-info-row">
+              <p className="sc-meta">
+                {dt(open.created)} · {open.sources.length} {plural(open.sources.length, "джерело", "джерела", "джерел")}
+              </p>
               <div className="sc-actions">
+                {p.canScript && (
+                  <Button size="sm" className="sc-quiet" onClick={() => startFrom(open)}>
+                    <Icon n="spark" s={14} />
+                    Створити на основі
+                  </Button>
+                )}
                 <Tip text="Копіювати текст">
                   <IconButton
+                    size="sm"
                     aria-label="Копіювати текст"
                     onClick={() => {
                       navigator.clipboard?.writeText(open.body)
                       toast("Текст сценарію скопійовано")
                     }}
                   >
-                    <Icon n="copy" s={18} />
+                    <Icon n="copy" s={16} />
                   </IconButton>
                 </Tip>
                 <Tip text="Видалити">
-                  <IconButton aria-label="Видалити" onClick={() => setConfirmDel(true)}>
-                    <Icon n="trash" s={18} />
+                  <IconButton size="sm" aria-label="Видалити" onClick={() => setConfirmDel(true)}>
+                    <Icon n="trash" s={16} />
                   </IconButton>
                 </Tip>
               </div>
             </div>
-            <p className="sc-meta">
-              {dt(open.created)} · {open.sources.length} {plural(open.sources.length, "джерело", "джерела", "джерел")}
-            </p>
-            {p.canScript && (
-              <Button size="sm" onClick={() => startFrom(open)}>
-                <Icon n="spark" s={14} />
-                Створити на основі
-              </Button>
-            )}
           </header>
           <ScriptView script={open} onOpenSource={p.onOpenSource} />
         </div>

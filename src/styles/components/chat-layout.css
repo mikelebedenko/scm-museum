@@ -345,11 +345,14 @@
 .sc-row-date { flex: none; color: var(--color-text-subtle); font-size: var(--fs-md); }
 .sc-actions { display: flex; align-items: center; gap: var(--space-half); flex: none; }
 /* назва, дата й дія — на одному лівому краю з текстом; стрілка «назад» виступає ліворуч від назви */
-.sc-head { display: grid; justify-items: start; gap: var(--space-2); margin: 0 var(--space-4) 0 var(--control-md); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--color-border); }
+.sc-head { display: grid; justify-items: start; gap: var(--space-1); margin: 0 var(--space-4) 0 var(--control-md); padding-bottom: var(--space-3); border-bottom: var(--border-width) solid var(--color-border); }
 .sc-title-row { display: flex; align-items: center; width: calc(100% + var(--control-md)); margin-left: calc(var(--control-md) * -1); }
 .sc-title-row .sc-back { flex: none; }
 .sc-head .sc-h1 { flex: 1; min-width: 0; font: var(--type-h2); text-wrap: balance; }
-.sc-head > .btn { margin-top: var(--space-2); }
+/* в іскри є порожнє поле всередині значка — компенсуємо, щоб відступи кнопки виглядали рівними */
+.sc-info-row .btn svg { margin-left: calc(var(--space-half) * -1); }
+/* дата ліворуч, усі дії — однією групою праворуч */
+.sc-info-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); width: 100%; }
 .sc-page.is-detail > :is(.sc-doc, .scriptout) { margin: 0 var(--space-4) 0 var(--control-md); }
 .sc-page.is-detail > .sc-doc { padding-inline: 0; }
 .sc-meta { color: var(--color-text-subtle); font-size: var(--fs-md); }
