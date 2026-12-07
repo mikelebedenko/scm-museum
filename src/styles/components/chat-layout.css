@@ -351,7 +351,7 @@
 /* дії зі сценарієм — у меню «⋯» */
 .sc-more { position: relative; flex: none; }
 .sc-menu { top: calc(100% + var(--space-1)); right: 0; left: auto; width: max-content; padding: var(--space-2); }
-.sc-menu button { white-space: nowrap; }
+.sc-menu button { gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3); white-space: nowrap; }
 .sc-menu button.is-danger { color: var(--color-danger); }
 .sc-head .sc-h1 { flex: 1; min-width: 0; font: var(--type-h2); text-wrap: balance; }
 .sc-page.is-detail > :is(.sc-doc, .scriptout) { margin: 0 var(--space-4) 0 var(--control-md); }
