@@ -624,34 +624,35 @@ export function LibPanel(p: Props) {
                 )}
                 <div className="drawer-title">
                   <h3>{d.v === "play" ? story(sid).title : "Історія"}</h3>
-                  {d.v === "play" && (
-                    <IconButton
-                      className="fav"
-                      active={fav}
+                </div>
+                {d.v === "play" && (
+                  <div className="drawer-actions">
+                    {p.canScript && (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        aria-label="До сценарію"
+                        onClick={() => {
+                          setStack([])
+                          p.onToScript(sid)
+                        }}
+                      >
+                        <Icon n="spark" s={14} />
+                        <span>До сценарію</span>
+                      </Button>
+                    )}
+                    <Button
+                      className="mfav"
+                      size="sm"
+                      aria-pressed={fav}
                       aria-label={fav ? "Видалити з вибраного" : "Додати до вибраного"}
-                      title={fav ? "Видалити з вибраного" : "Додати до вибраного"}
                       onClick={() => {
                         act.toggleFav(sid)
                         toast(fav ? "Історію видалено з вибраного" : "Історію додано до вибраного")
                       }}
                     >
-                      <Icon n="star" s={20} fill={fav} />
-                    </IconButton>
-                  )}
-                </div>
-                {d.v === "play" && p.canScript && (
-                  <div className="drawer-actions">
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      aria-label="До сценарію"
-                      onClick={() => {
-                        setStack([])
-                        p.onToScript(sid)
-                      }}
-                    >
-                      <Icon n="spark" s={14} />
-                      <span>До сценарію</span>
+                      <Icon n="star" s={14} fill={fav} />
+                      <span>{fav ? "У вибраному" : "У вибране"}</span>
                     </Button>
                   </div>
                 )}
