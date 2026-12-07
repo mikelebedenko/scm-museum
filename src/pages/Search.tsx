@@ -174,77 +174,89 @@ export default function Search() {
     </Composer>
   )
 
-  const renderHit = (m: Msg, h: { fid: string; score: number }) => {
-    const f = frag(h.fid)
-    const mm = mat(f.mid)
-    const s = fragStart(f)
-    const e = fragEnd(f)
-    const key = `${m.id}:${f.id}`
-    const fav = data.favs.includes(mm.storyId)
-    const open = () => {
+  /* фрагменти однієї історії — в одній картці */
+  const renderStoryHits = (m: Msg, storyId: string, hits: { fid: string; score: number }[]) => {
+    // у картці фрагменти йдуть за часом, а картки — за релевантністю
+    const rows = hits
+      .map((h) => ({ f: frag(h.fid), mm: mat(frag(h.fid).mid) }))
+      .sort((x, y) => x.mm.id.localeCompare(y.mm.id) || fragStart(x.f) - fragStart(y.f))
+    const first = rows[0].mm
+    const fav = data.favs.includes(storyId)
+    const open = ({ f, mm }: (typeof rows)[number]) => {
       setLibOpen(true)
-      setPlayReq({ id: mm.id, t: s, e, n: Date.now() })
+      setPlayReq({ id: mm.id, t: fragStart(f), e: fragEnd(f), n: Date.now() })
     }
+    const oneMaterial = rows.every((r) => r.mm.id === first.id)
     return (
-      <article
-        key={h.fid}
-        className={`lib-story hit is-${mm.kind}`}
-      >
-        <div className="lib-story-body hit-body">
-          <button className="lib-story-title" onClick={open}>
-            {mm.story}
-          </button>
-          <span className="hit-mat">{mm.title}</span>
-          <span className="found-meta">
-            <Tip text={mm.kind === "video" ? "Відео" : mm.kind === "audio" ? "Аудіо" : "Текст"}>
-              <Icon n={mm.kind === "text" ? "file" : mm.kind} s={14} />
-            </Tip>
-            <Tip text="Позначений фрагмент">
-              <span>
-                {fmt(s)} – {fmt(e)}
-              </span>
-            </Tip>
+      <article key={storyId} className="hitcard">
+        <header className="hitcard-head">
+          <span className="hitcard-ico">
+            <Icon n={first.kind === "text" ? "file" : first.kind} s={20} />
           </span>
-          <p className="hit-quote">«{fragQuote(f)}»</p>
-          <div className="hit-actions">
-            <Button size="sm" onClick={open}>
-              <Icon n="play" s={12} fill />
-              Відкрити з {fmt(s)}
-            </Button>
-            <span className="grow" />
-            <IconButton
-              size="sm"
-              className="fav"
-              active={fav}
-              aria-label={fav ? "Видалити історію з вибраного" : "Додати історію до вибраного"}
-              onClick={() => {
-                a.toggleFav(mm.storyId)
-                toast(fav ? "Історію видалено з вибраного" : "Історію додано до вибраного")
-              }}
-            >
-              <Icon n="star" s={16} fill={fav} />
-            </IconButton>
-            <IconButton
-              size="sm"
-              active={data.ratings[key] === "rel"}
-              aria-pressed={data.ratings[key] === "rel"}
-              aria-label="Релевантно"
-              onClick={() => a.rate(key, "rel")}
-            >
-              <Icon n="up" s={14} />
-            </IconButton>
-            <IconButton
-              size="sm"
-              className="dn bad"
-              active={data.ratings[key] === "irrel"}
-              aria-pressed={data.ratings[key] === "irrel"}
-              aria-label="Нерелевантно"
-              onClick={() => a.rate(key, "irrel")}
-            >
-              <Icon n="up" s={14} />
-            </IconButton>
+          <div className="hitcard-title">
+            <button type="button" onClick={() => open(rows[0])}>
+              {first.story}
+            </button>
+            <span>
+              {[
+                first.kind === "video" ? "Відео" : first.kind === "audio" ? "Аудіо" : "Текст",
+                first.speaker,
+                `${rows.length} ${plural(rows.length, "фрагмент", "фрагменти", "фрагментів")}`,
+              ].join(" · ")}
+            </span>
           </div>
-        </div>
+          <IconButton
+            size="sm"
+            className="fav"
+            active={fav}
+            aria-label={fav ? "Видалити історію з вибраного" : "Додати історію до вибраного"}
+            onClick={() => {
+              a.toggleFav(storyId)
+              toast(fav ? "Історію видалено з вибраного" : "Історію додано до вибраного")
+            }}
+          >
+            <Icon n="star" s={16} fill={fav} />
+          </IconButton>
+        </header>
+        <ul className="hitcard-list">
+          {rows.map((r) => {
+            const key = `${m.id}:${r.f.id}`
+            return (
+              <li key={r.f.id}>
+                <div className="hitcard-row">
+                  <button type="button" className="hitcard-time" onClick={() => open(r)}>
+                    <Icon n="play" s={10} fill />
+                    {fmt(fragStart(r.f))} – {fmt(fragEnd(r.f))}
+                  </button>
+                  {!oneMaterial && <span className="hit-mat">{r.mm.title}</span>}
+                  <span className="grow" />
+                  <IconButton
+                    size="sm"
+                    active={data.ratings[key] === "rel"}
+                    aria-pressed={data.ratings[key] === "rel"}
+                    aria-label="Релевантно"
+                    onClick={() => a.rate(key, "rel")}
+                  >
+                    <Icon n="up" s={14} />
+                  </IconButton>
+                  <IconButton
+                    size="sm"
+                    className="dn bad"
+                    active={data.ratings[key] === "irrel"}
+                    aria-pressed={data.ratings[key] === "irrel"}
+                    aria-label="Нерелевантно"
+                    onClick={() => a.rate(key, "irrel")}
+                  >
+                    <Icon n="up" s={14} />
+                  </IconButton>
+                </div>
+                <p className="hit-quote" onClick={() => open(r)}>
+                  «{fragQuote(r.f)}»
+                </p>
+              </li>
+            )
+          })}
+        </ul>
       </article>
     )
   }
@@ -314,7 +326,9 @@ export default function Search() {
                   </p>
                 )}
                 <div className="hits">
-                  {vis.map((h) => renderHit(m, h))}
+                  {Array.from(new Set(vis.map((h) => mat(frag(h.fid).mid).storyId))).map((sid) =>
+                    renderStoryHits(m, sid, vis.filter((h) => mat(frag(h.fid).mid).storyId === sid)),
+                  )}
                   {vis.length === 0 && (
                     <p className="muted">Нічого не відповідає фільтрам.</p>
                   )}
