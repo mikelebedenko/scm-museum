@@ -420,7 +420,7 @@ export function LibPanel(p: Props) {
   }
 
   const panelName = p.scripts ? "Сценарії" : "Бібліотека"
-  const showLabel = p.scripts ? "Показати сценарії" : "Показати бібліотеку"
+  const showLabel = "Показати бібліотеку"
 
   if (!p.open) {
     const railGo = (to: Nav) => {
@@ -436,12 +436,17 @@ export function LibPanel(p: Props) {
         ]
     return (
       <aside className="lib-rail" aria-label={panelName}>
-        <Tip text={showLabel}>
-          <IconButton aria-label={showLabel} onClick={p.onToggle}>
-            <Icon n="panelR" s={20} />
-          </IconButton>
-        </Tip>
-        <hr className="lib-rail-sep" />
+        {/* у сценаріях іконка файлу сама розгортає панель — окрема кнопка дублювала б її */}
+        {!p.scripts && (
+          <>
+            <Tip text={showLabel}>
+              <IconButton aria-label={showLabel} onClick={p.onToggle}>
+                <Icon n="panelR" s={20} />
+              </IconButton>
+            </Tip>
+            <hr className="lib-rail-sep" />
+          </>
+        )}
         {items.map((it, i) => (
           <span key={it.label} className="lib-rail-item">
             {it.icon === "star" && <hr className="lib-rail-sep" />}
