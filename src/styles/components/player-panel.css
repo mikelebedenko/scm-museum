@@ -57,3 +57,6 @@
 .mtags.is-mine { margin-top: var(--space-2); }
 .mtags-more { cursor: pointer; }
 .mtags-more:hover { color: var(--color-text); }
+
+/* короткий опис історії під рядком з автором і датою */
+.mpanel .mtitle p.msum { display: block; max-width: 70ch; margin-top: var(--space-3); color: var(--color-text); font-size: var(--fs-base); line-height: var(--lh-snug); }

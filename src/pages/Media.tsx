@@ -412,6 +412,7 @@ export default function Media({
                   {m.kind === "text" && m.readMin ? ` · ${m.readMin} хв читання` : ""}
                   {` · ${LANG[m.lang]}`}
                 </p>
+                <p className="msum">{story(m.storyId).summary}</p>
                 <div className="chips mtags">
                   {(allTags ? sysTags : sysTags.slice(0, TAGS_SHOWN)).map((x) => (
                     <Chip key={x}>{x}</Chip>
