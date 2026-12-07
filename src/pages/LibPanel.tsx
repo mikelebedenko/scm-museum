@@ -134,7 +134,7 @@ export function LibPanel(p: Props) {
             value={type}
             onChange={setType}
             options={[
-              { value: "all", label: "Усі" },
+              { value: "all", label: "Всі" },
               { value: "video", label: "Відео" },
               { value: "audio", label: "Аудіо" },
               { value: "text", label: "Текст" },
@@ -316,7 +316,7 @@ export function LibPanel(p: Props) {
   let title = "Бібліотека"
   let body: React.ReactNode = null
   if (nav.v === "all") {
-    title = "Усі історії"
+    title = "Всі історії"
     body = <StoryRows ids={allIds} empty="Історій немає." />
   } else if (nav.v === "favs") {
     title = "Вибрані історії"
@@ -358,7 +358,7 @@ export function LibPanel(p: Props) {
     const items: { icon: IconName; label: string; run: () => void }[] = p.scripts
       ? [{ icon: "file", label: "Згенеровані сценарії", run: p.onToggle }]
       : [
-          { icon: "grid", label: "Усі історії", run: () => railGo({ v: "all" }) },
+          { icon: "grid", label: "Всі історії", run: () => railGo({ v: "all" }) },
           { icon: "star", label: "Вибрані історії", run: () => railGo({ v: "favs" }) },
           { icon: "tag", label: "Список тегів", run: () => railGo({ v: "tags" }) },
         ]
@@ -433,7 +433,7 @@ export function LibPanel(p: Props) {
                   {collapseBtn}
                 </div>
                 <nav className="side-nav lib-menu lib-menu-main">
-                    <NavItem icon="grid" label="Усі історії" count={allIds.length} to={{ v: "all" }} />
+                    <NavItem icon="grid" label="Всі історії" count={allIds.length} to={{ v: "all" }} />
                     <hr className="lib-sep" />
                       <NavItem icon="star" label="Вибрані історії" count={favIds.length} to={{ v: "favs" }} />
                     <NavItem icon="tag" label="Список тегів" to={{ v: "tags" }} />
