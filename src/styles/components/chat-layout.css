@@ -343,11 +343,12 @@
 .sc-row:hover { background: var(--color-surface-3); }
 .sc-row-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text); font-size: var(--fs-base); }
 .sc-row-date { flex: none; color: var(--color-text-subtle); font-size: var(--fs-md); }
-.sc-detail-head { display: flex; align-items: center; gap: var(--space-2); }
-.sc-detail-head .sc-h1 { flex: 1; min-width: 0; font: var(--type-h2); }
+.sc-detail-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .sc-actions { display: flex; align-items: center; gap: var(--space-half); flex: none; }
-/* дата й дія під назвою, по її лівому краю */
-.sc-under { display: grid; justify-items: start; gap: var(--space-3); padding-left: calc(var(--space-2) + var(--control-md) + var(--space-2)); }
+/* назва, дата й дія — на одному лівому краю з текстом сценарію, відділені лінією */
+.sc-head { display: grid; justify-items: start; gap: var(--space-2); margin-inline: var(--space-4); padding-bottom: var(--space-5); border-bottom: var(--border-width) solid var(--color-border); }
+.sc-head .sc-h1 { font: var(--type-h2); text-wrap: balance; }
+.sc-head .btn { margin-top: var(--space-2); }
 .sc-meta { color: var(--color-text-subtle); font-size: var(--fs-md); }
 .sc-search { width: 100%; box-sizing: border-box; margin-bottom: var(--space-3); padding: var(--field-padding-y) var(--field-padding-x); background: var(--field-bg); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); color: var(--color-text); }
 .sc-search:focus { border-color: var(--field-border-focus); outline: 0; }

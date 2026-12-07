@@ -175,7 +175,6 @@ export function ScriptsPage(p: Props) {
             <IconButton aria-label="До нового сценарію" onClick={() => setOpenId(null)}>
               <Icon n="back" s={20} />
             </IconButton>
-            <h1 className="sc-h1">{open.title}</h1>
             <div className="sc-actions">
               <Tip text="Копіювати текст">
                 <IconButton
@@ -195,7 +194,8 @@ export function ScriptsPage(p: Props) {
               </Tip>
             </div>
           </div>
-          <div className="sc-under">
+          <header className="sc-head">
+            <h1 className="sc-h1">{open.title}</h1>
             <p className="sc-meta">
               {dt(open.created)} · {open.sources.length} {plural(open.sources.length, "джерело", "джерела", "джерел")}
             </p>
@@ -205,7 +205,7 @@ export function ScriptsPage(p: Props) {
                 Створити на основі
               </Button>
             )}
-          </div>
+          </header>
           <ScriptView script={open} onOpenSource={p.onOpenSource} />
         </div>
         {confirmDel && (
