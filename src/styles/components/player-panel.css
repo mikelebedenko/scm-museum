@@ -71,3 +71,11 @@
 @media (max-width: 40rem) {
   .mpanel.inline .player .volwrap, .mpanel.inline .player .skip { display: none; }
 }
+
+/* ієрархія відступами: назва з даними — одна група, далі опис, теги, а транскрипція окремо */
+.mtitle-row > button { margin-block: calc(var(--space-2) * -1); }
+.mpanel.inline .mtitle:not(.is-text) { margin-top: var(--space-5); }
+.mpanel.inline .mtitle p:not(.msum) { margin-top: var(--space-2); }
+.mpanel.inline .mtitle p.msum { margin-top: var(--space-4); }
+.mpanel.inline .mtitle .mtags:not(.is-mine) { margin-top: var(--space-4); }
+.mpanel.inline .mright:not(.is-text) { margin-top: var(--space-4); }
