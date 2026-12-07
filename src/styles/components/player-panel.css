@@ -76,12 +76,4 @@
 .mpanel.inline .mtitle p.msum { margin-top: var(--space-4); }
 .mpanel.inline .mtitle .mtags:not(.is-mine) { margin-top: var(--space-4); }
 .mpanel.inline .mright:not(.is-text) { margin-top: var(--space-4); }
-
-/* згорнута транскрипція: без внутрішньої прокрутки, з плавним згасанням */
-.mpanel.inline .mright:not(.is-text) .trans { overflow: hidden; }
-.mpanel.inline .mright:not(.is-text) .trans.is-open { max-height: none; }
-.mpanel.inline .trans.is-clipped { mask-image: linear-gradient(var(--p-black) calc(100% - var(--control-lg) * 2), transparent); }
-.tr-more { display: flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--control-lg); flex: none; border-top: var(--border-width) solid var(--color-border); color: var(--color-text-muted); font-size: var(--fs-md); font-weight: var(--fw-medium); }
-.tr-more:hover { background: var(--color-surface-2); color: var(--color-text); }
-.tr-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 .mpanel.inline .mtitle p:not(.msum):first-child { margin-top: 0; }

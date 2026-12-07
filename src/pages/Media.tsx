@@ -74,22 +74,6 @@ export default function Media({
     else void player.current?.requestFullscreen()
   }
   const dur = m?.duration ?? 1
-  /* довга транскрипція згорнута без власної прокрутки; знайдений фрагмент відкриває її одразу */
-  const trans = useRef<HTMLDivElement>(null)
-  const [trOpen, setTrOpen] = useState(e0 > t0)
-  const [trLong, setTrLong] = useState(false)
-  useEffect(() => {
-    const el = trans.current
-    if (!el) return
-    const measure = () => {
-      if (!el.classList.contains("is-open")) setTrLong(el.scrollHeight > el.clientHeight + 1)
-      else setTrLong(true)
-    }
-    measure()
-    const ro = new ResizeObserver(measure)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [id, trLang, trOpen])
 
   useEffect(() => {
     setT(t0)
@@ -468,11 +452,7 @@ export default function Media({
                 ]}
               />
             </div>
-              <div
-                ref={trans}
-                className={`trans ${trOpen ? "is-open" : trLong ? "is-clipped" : ""}`}
-                lang={trLang}
-              >
+              <div className="trans" lang={trLang}>
                 {m.segments.map((s, i) => (
                   <button
                     key={i}
@@ -490,21 +470,6 @@ export default function Media({
                   </button>
                 ))}
               </div>
-              {!textual && trLong && (
-                <button
-                  type="button"
-                  className="tr-more"
-                  aria-expanded={trOpen}
-                  onClick={(e) => {
-                    const box = e.currentTarget.parentElement
-                    setTrOpen(!trOpen)
-                    if (trOpen) requestAnimationFrame(() => box?.scrollIntoView({ block: "nearest" }))
-                  }}
-                >
-                  {trOpen ? "Згорнути" : "Показати повністю"}
-                  <Icon n="down" s={14} />
-                </button>
-              )}
           </section>
         </div>
       </div>
