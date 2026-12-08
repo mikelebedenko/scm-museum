@@ -17,4 +17,10 @@
   --color-accent: var(--p-gold-400);
   --color-accent-hover: var(--p-gold-300);
   --color-text-on-accent: var(--p-gold-950);
+
+  /* плеєр: відсвіт сцени (відео/аудіо), тло на весь екран, тінь тексту поверх медіа */
+  --color-stage-glow: var(--p-warm-800);
+  --color-stage-glow-cool: var(--p-cool-800);
+  --color-stage-fullscreen: var(--p-black);
+  --color-media-shadow: var(--p-black);
 }
