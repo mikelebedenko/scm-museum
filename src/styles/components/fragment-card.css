@@ -1,18 +1,2 @@
 /* ---------- картка фрагмента: групи за рівнями важливості ---------- */
-.frag { grid-template-columns: 176px minmax(0, 1fr); background: var(--color-surface-2); }
-.fr-media .thumb { width: 100%; height: 120px; margin: 0; }
-.thumb .pos { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--color-border-stronger); }
-.thumb .pos i { position: absolute; top: 0; bottom: 0; background: var(--color-accent); border-radius: 0; }
-.thumb .kb { bottom: var(--space-2); }
-.cb.on-thumb { position: absolute; top: var(--space-6); left: var(--space-6); z-index: var(--z-raised); }
-.cb.on-thumb span { background: var(--color-overlay); border-color: var(--color-text-muted); }
-.cb.on-thumb input:checked + span { background: var(--color-accent); border-color: var(--color-accent); }
 .story-label { display: block; margin-bottom: var(--space-1); color: var(--color-accent); font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: var(--ls-wider); }
-.source-line .hlink { color: var(--color-text-muted); font-weight: var(--fw-medium); }
-.fr-meta .score { color: var(--color-accent); font-weight: var(--fw-semibold); }
-.fr-body .desc { font-size: var(--fs-base); font-weight: var(--fw-medium); line-height: 1.5; }
-.fr-body .quote { font-size: var(--fs-md); }
-.fr-rate .rt { border-color: transparent; color: var(--color-text-muted); } .fr-rate .rt:hover { background: var(--color-surface-3); color: var(--color-text); }
-.fr-rate .rt.on { background: var(--color-accent-subtle); color: var(--color-accent); border-color: var(--color-accent-border); }
-.fr-rate .rt.on.bad { background: var(--color-danger-bg); color: var(--color-danger); border-color: var(--color-danger-border); }
-.fr-meta .score { margin-left: 0; }

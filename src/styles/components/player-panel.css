@@ -2,8 +2,6 @@
 .mpanel { position: absolute; inset: 0; z-index: var(--z-panel); background: var(--color-bg); overflow: auto; }
 .mpanel .media { max-width: none; margin: 0; } .mpanel .mright { position: static; max-height: none; }
 .hlink { text-align: left; color: inherit; font: inherit; } .hlink:hover { color: var(--color-accent); }
-.scr { padding: var(--space-3) 0; border-bottom: var(--border-width) solid var(--color-border); } .scr-h { display: flex; align-items: center; gap: var(--space-3); } .scr-h .hlink { flex: 1; } .scr-h small { color: var(--color-text-subtle); font-size: var(--fs-sm); }
-.colhead .btn { white-space: nowrap; }
 .mpanel .trans { max-height: 340px; position: relative; }
 
 /* вбудований режим (права панель бібліотеки) */
@@ -15,7 +13,6 @@
 
 /* компактний плеєр у правій панелі */
 .mpanel.inline .tcbig { display: none; }
-.mpanel.inline .eq { inset: 36% 12% 30%; opacity: .7; }
 .mpanel.inline .cue { left: var(--space-3); right: var(--space-3); bottom: var(--space-2); padding: var(--space-1) var(--space-3); font-size: var(--fs-sm); line-height: var(--lh-snug); border-radius: var(--radius-md); }
 .mpanel.inline .pbar { padding: var(--space-3); gap: var(--space-2); }
 .mpanel.inline .prow { flex-wrap: nowrap; gap: var(--space-2); }
