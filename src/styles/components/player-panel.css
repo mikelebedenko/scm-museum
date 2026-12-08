@@ -2,7 +2,7 @@
 .mpanel { position: absolute; inset: 0; z-index: var(--z-panel); background: var(--color-bg); overflow: auto; }
 .mpanel .media { max-width: none; margin: 0; } .mpanel .mright { position: static; max-height: none; }
 .hlink { text-align: left; color: inherit; font: inherit; } .hlink:hover { color: var(--color-accent); }
-.mpanel .trans { max-height: 340px; position: relative; }
+.mpanel .trans { max-height: var(--transcript-max-height); position: relative; }
 
 /* вбудований режим (права панель бібліотеки) */
 .mpanel.inline { position: static; inset: auto; z-index: auto; overflow: visible; background: none; border-radius: 0; }
@@ -20,7 +20,7 @@
 .mpanel.inline .pp { width: var(--control-md); height: var(--control-md); }
 .mpanel.inline .ptime { margin-left: var(--space-1); font-size: var(--fs-sm); white-space: nowrap; }
 .mpanel.inline .volwrap { position: relative; display: inline-flex; }
-.mpanel.inline .volwrap .vol { display: none; position: absolute; bottom: calc(100% + var(--space-4)); right: var(--space-3); width: 112px; box-shadow: 0 0 0 var(--space-3) var(--color-surface-3); }
+.mpanel.inline .volwrap .vol { display: none; position: absolute; bottom: calc(100% + var(--space-4)); right: var(--space-3); width: var(--vol-width-inline); box-shadow: 0 0 0 var(--space-3) var(--color-surface-3); }
 .mpanel.inline .volwrap:hover .vol, .mpanel.inline .volwrap:focus-within .vol { display: block; }
 
 /* текстовий режим: суцільний текст без внутрішньої прокрутки та рамки */
@@ -47,7 +47,7 @@
 .mtags-more:hover { color: var(--color-text); }
 
 /* короткий опис історії під рядком з автором і датою */
-.mpanel .mtitle p.msum { display: block; max-width: 80ch; margin-top: var(--space-3); color: var(--color-text); font-size: var(--fs-base); line-height: var(--lh-snug); }
+.mpanel .mtitle p.msum { display: block; max-width: var(--measure-wide); margin-top: var(--space-3); color: var(--color-text); font-size: var(--fs-base); line-height: var(--lh-snug); }
 
 /* ---------- керування поверх кадру, як у відеосервісах ---------- */
 .mpanel.inline .player { position: relative; }
@@ -87,14 +87,14 @@
 .mpanel.inline .mtitle .mmeta-row { margin-top: var(--space-2); }
 .mpanel.inline .mtitle .mmeta-row:first-child { margin-top: 0; }
 .mpanel.inline .mtitle .mmeta-row p:not(.msum) { margin-top: 0; }
-.mpanel.inline .mright.is-text .tl span { max-width: 70ch; color: var(--color-text); font-size: var(--fs-lg); line-height: var(--lh-relaxed); }
+.mpanel.inline .mright.is-text .tl span { max-width: var(--measure-read); color: var(--color-text); font-size: var(--fs-lg); line-height: var(--lh-relaxed); }
 
 /* ---------- аудіо: лише жива доріжка по центру, без фото й субтитрів ---------- */
 /* розмір той самий, що у відео; тепле світіння зверху */
 .mpanel.inline .player.audio .stage { background: radial-gradient(ellipse at 50% 0%, var(--color-stage-glow), var(--color-surface-sunken) 75%); }
-.mpanel.inline .player.audio .avis { position: absolute; top: 32%; bottom: 36%; left: 50%; width: min(60%, 28rem); transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: var(--space-half); }
+.mpanel.inline .player.audio .avis { position: absolute; top: 32%; bottom: 36%; left: 50%; width: min(60%, var(--wave-width)); transform: translateX(-50%); display: flex; align-items: center; justify-content: space-between; gap: var(--space-half); }
 .mpanel.inline .player.audio .avis i { flex: 1; max-width: var(--space-2); border-radius: var(--radius-pill); background: var(--color-text-subtle); transform: scaleY(.45); transition: transform var(--duration-base); }
-.mpanel.inline .player.audio.playing .avis i { background: var(--color-accent); animation: avis 1.1s ease-in-out infinite alternate; }
+.mpanel.inline .player.audio.playing .avis i { background: var(--color-accent); animation: avis var(--duration-wave) ease-in-out infinite alternate; }
 .mpanel.inline .player.audio .pbar { background: none; }
 @keyframes avis { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { .mpanel.inline .player.audio.playing .avis i { animation: none; transform: scaleY(.8); } }

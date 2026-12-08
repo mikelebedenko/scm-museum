@@ -146,7 +146,7 @@
 .lib-story { position: relative; cursor: pointer; }
 .lib-story-title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .lib-story-title:focus-visible { outline: 0; }
-.lib-story:has(.lib-story-title:focus-visible) { outline: var(--focus-outline); outline-offset: 2px; }
+.lib-story:has(.lib-story-title:focus-visible) { outline: var(--focus-outline); outline-offset: var(--focus-offset); }
 .lib-story:hover { background: var(--color-surface-3); }
 
 /* матеріали історії */
@@ -155,7 +155,7 @@
 .lib-kind-ico { flex: none; display: inline-grid; place-items: center; color: var(--color-text-subtle); }
 
 /* підказки значків типів над розтягнутим посиланням картки */
-.found-meta .tipw { position: relative; z-index: 2; align-items: center; }
+.found-meta .tipw { position: relative; z-index: var(--z-raised); align-items: center; }
 
 /* картки у шторці вибраного: хрестик замість чекбокса */
 
@@ -286,7 +286,7 @@
 .sc-meta { color: var(--color-text-subtle); font-size: var(--fs-md); }
 .sc-search { width: 100%; box-sizing: border-box; margin-bottom: var(--space-3); padding: var(--field-padding-y) var(--field-padding-x); background: var(--field-bg); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); color: var(--color-text); }
 .sc-search:focus { border-color: var(--field-border-focus); outline: 0; }
-.sc-pick { display: grid; gap: var(--space-half); margin: 0; padding: 0; list-style: none; max-height: 360px; overflow: auto; }
+.sc-pick { display: grid; gap: var(--space-half); margin: 0; padding: 0; list-style: none; max-height: var(--picker-max-height); overflow: auto; }
 .sc-pick li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); }
 .sc-pick li:hover { background: var(--color-surface-3); }
 .sc-pick .cb { flex: 1; min-width: 0; align-items: center; gap: var(--space-3); }
@@ -325,7 +325,7 @@
 /* drawer-и: історія → матеріал поверх; кожен наступний зверху, попередні виглядають зліва */
 .drawer-layer { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; justify-content: flex-end; }
 .drawer-backdrop { position: absolute; inset: 0; border: 0; padding: 0; background: color-mix(in srgb, var(--color-bg) 55%, transparent); cursor: default; animation: sheet-fade var(--duration-base) ease-out; }
-.drawer { position: relative; display: flex; flex-direction: column; width: min(58rem, calc(100% - var(--space-14))); height: 100%; margin-right: calc(var(--depth, 0) * var(--space-6)); background: var(--color-surface-1); border-left: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-md); animation: drawer-in var(--duration-base) ease-out; }
+.drawer { position: relative; display: flex; flex-direction: column; width: min(var(--drawer-width), calc(100% - var(--space-14))); height: 100%; margin-right: calc(var(--depth, 0) * var(--space-6)); background: var(--color-surface-1); border-left: var(--border-width) solid var(--color-border); box-shadow: var(--shadow-md); animation: drawer-in var(--duration-base) ease-out; }
 .drawer-head { flex: none; display: flex; align-items: center; justify-content: space-between; min-height: var(--control-lg); padding: var(--space-3) var(--space-4); }
 .drawer-head h3 { margin: 0; font: var(--type-h3); }
 .drawer-body { flex: 1; min-height: 0; overflow: auto; }
@@ -361,7 +361,7 @@
 /* широкий drawer: вміст по центру з комфортною шириною читання */
 .drawer .lib-detail { width: 100%; max-width: var(--drawer-content); margin-inline: auto; }
 .drawer .stage { width: 100%; max-height: 56vh; }
-.drawer { --drawer-content: 56rem; border-radius: var(--radius-xl) 0 0 var(--radius-xl); }
+.drawer { border-radius: var(--radius-xl) 0 0 var(--radius-xl); }
 .drawer-head { width: 100%; max-width: var(--drawer-content); margin-inline: auto; }
 .drawer-head h3:first-child { margin-left: 0; }
 

@@ -1,20 +1,20 @@
 /* ---------- каталог історій за рубриками ---------- */
 .story-card { position: relative; min-width: 0; overflow: hidden; border: var(--border-width) solid var(--card-border); border-radius: var(--card-radius); background: var(--card-bg); transition: border-color var(--duration-base), transform var(--duration-base), box-shadow var(--duration-base); }
-.story-card:hover { border-color: var(--card-border-hover); transform: translateY(-1px); }
+.story-card:hover { border-color: var(--card-border-hover); transform: translateY(calc(var(--border-width) * -1)); }
 .story-card.selected { border-color: var(--card-border-selected); box-shadow: var(--ring-accent); }
-.story-select { position: absolute; z-index: var(--z-raised); top: var(--space-3); left: var(--space-3); align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); border-radius: var(--radius-pill); background: var(--color-overlay); color: var(--color-text-on-media); backdrop-filter: blur(4px); }
+.story-select { position: absolute; z-index: var(--z-raised); top: var(--space-3); left: var(--space-3); align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2); border-radius: var(--radius-pill); background: var(--color-overlay); color: var(--color-text-on-media); backdrop-filter: var(--blur-badge); }
 .story-select span { background: var(--color-overlay); border-color: var(--color-text-muted); }
 .story-select input:checked + span { background: var(--color-accent); border-color: var(--color-accent); }
 .story-select em { font-size: var(--fs-xs); font-style: normal; font-weight: var(--fw-semibold); }
 .story-select:has(input:checked) { background: var(--color-accent); color: var(--color-text-on-accent); }
 .story-cover { position: relative; display: block; width: 100%; aspect-ratio: 16 / 7.2; overflow: hidden; background: var(--color-surface-3); text-align: left; }
-.story-cover img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: .82; transition: transform var(--duration-slow), opacity var(--duration-slow); }
-.story-card:hover .story-cover img { transform: scale(1.025); opacity: .92; }
+.story-cover img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: var(--opacity-soft); transition: transform var(--duration-slow), opacity var(--duration-slow); }
+.story-card:hover .story-cover img { transform: scale(1.025); opacity: var(--opacity-near); }
 .story-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--color-overlay-strong)); }
 .story-open { position: absolute; z-index: var(--z-raised); left: var(--space-3); bottom: var(--space-3); display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-pill); background: var(--color-overlay); color: var(--color-text-on-media); font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
 .story-open svg { color: var(--color-accent); }
 .story-card-body { display: grid; gap: var(--card-gap); padding: var(--card-padding); }
 .story-card-body header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
 .story-card-body h3 { font: var(--type-h4); }
-.story-card-body > p { min-height: var(--space-10); color: var(--color-text-muted); font-size: var(--fs-md); line-height: 1.55; }
+.story-card-body > p { min-height: var(--space-10); color: var(--color-text-muted); font-size: var(--fs-md); line-height: var(--lh-media); }
 .story-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-border); }

@@ -24,3 +24,44 @@
   --color-stage-fullscreen: var(--p-black);
   --color-media-shadow: var(--p-black);
 }
+
+/* Розміри, прозорості й рух компонентів музею */
+:root {
+  --admin-max-width: 1280px;
+  --picker-max-height: 360px;
+  --drawer-width: 58rem;
+  --drawer-content: 56rem;
+  --shadow-media-text: 0 1px 6px var(--color-media-shadow);
+  --bigplay-size: 68px;
+  --vol-width: 88px;
+  --vol-width-bar: 96px;
+  --vol-width-inline: 112px;
+  --transcript-offset: 110px;
+  --transcript-time-col: 52px;
+  --lh-media: 1.55;
+  --lh-hit: 1.6;
+  --opacity-quiet: .65;
+  --scripts-list-col: 320px;
+  --shadow-knob: 0 0 0 3px var(--color-accent);
+  --submenu-width: 192px;
+  --transcript-max-height: 340px;
+  --measure-wide: 80ch;
+  --measure-read: 70ch;
+  --wave-width: 28rem;
+  --duration-wave: 1.1s;
+  --poplist-max: 240px;
+  --poplist-max-lg: 320px;
+  --tagpop-width: 248px;
+  --tagpop-width-lg: 272px;
+  --shadow-underline: 0 -2px 0 var(--color-accent);
+  --ls-ellipsis: -0.2em;
+  --count-min-width: 1.5ch;
+  --blur-badge: blur(4px);
+  --opacity-soft: .82;
+  --opacity-near: .92;
+  --opacity-half: .5;
+  --thumb-width: 148px;
+  --thumb-height: 100px;
+  --thumb-width-sm: 120px;
+  --thumb-height-sm: 80px;
+}
