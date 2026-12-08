@@ -4,5 +4,5 @@
 .mpanel { border-radius: var(--radius-xl); background: var(--color-surface-1); }
 .modal, .pop { border-radius: var(--modal-radius); } .toast { border-radius: var(--toast-radius); }
 .q { font: var(--type-h4); padding: var(--space-3) var(--space-4); background: var(--color-surface-2); border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) var(--radius-xs); align-self: flex-start; max-width: 92%; }
-.filters select { height: var(--control-md); padding: 0 var(--space-4); border-radius: var(--radius-pill); border: var(--border-width) solid var(--color-border-strong); background: var(--color-surface-2); color: var(--color-text-muted); font-size: var(--fs-md); }
+
 .vid { border-radius: var(--radius-lg); overflow: hidden; }

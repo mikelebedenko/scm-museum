@@ -1,4 +1,5 @@
-import { FilterButton } from "../components/FilterButton"
+import { IconButton } from "../components/IconButton"
+import { LinkButton } from "../components/LinkButton"
 import { Button } from "../components/Button"
 import { Chip } from "../components/Chip"
 import { Input } from "../components/Field"
@@ -105,30 +106,51 @@ export function UserTagChips({
   )
 }
 
-export function TagFilter({
-  sel,
-  toggle,
+export type LibFilterValue = { tags: string[]; langs: string[] }
+export const NO_FILTER: LibFilterValue = { tags: [], langs: [] }
+
+/** FR-20, FR-26: фільтр бібліотеки за тегами (власними й системними) та мовою оригіналу. */
+export function LibFilter({
+  value,
+  onChange,
 }: {
-  sel: string[]
-  toggle: (t: string) => void
+  value: LibFilterValue
+  onChange: (v: LibFilterValue) => void
 }) {
   const { data } = useMe()
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState("")
+  const count = value.tags.length + value.langs.length
+  const flip = (list: string[], x: string) =>
+    list.includes(x) ? list.filter((y) => y !== x) : [...list, x]
+  const found = (name: string) => name.toLowerCase().includes(q.toLowerCase())
+  const mine = data.tags.filter((t) => found(t.name))
+  const system = SYSTEM_TAGS.filter(found)
+  const tag = (key: string, name: string) => (
+    <MenuItem
+      key={key}
+      kind="check"
+      checked={value.tags.includes(key)}
+      onClick={() => onChange({ ...value, tags: flip(value.tags, key) })}
+    >
+      {name}
+    </MenuItem>
+  )
   return (
     <span className="relative">
-      <FilterButton
-         active={sel.length > 0}
-        onClick={() => setOpen(!open)}>
-        <Icon n="tag" s="xs" />
-        Теги{sel.length ? ` · ${sel.length}` : ""}
-        <Icon n="down" s="xs" />
-      </FilterButton>
-      <Popover
-        open={open}
-        onClose={() => setOpen(false)}
-        className="tagpop wide"
+      <IconButton
+        className="lib-filter-btn"
+        active={count > 0}
+        aria-label={count ? `Фільтри · ${count}` : "Фільтри"}
+        title="Фільтри"
+        aria-expanded={open}
+        /* інакше клік по кнопці спершу закриє меню як «клік повз», а тоді відкриє знову */
+        onMouseDown={(e) => e.stopPropagation()}
+        onClick={() => setOpen(!open)}
       >
+        <Icon n="filter" s="md" />
+      </IconButton>
+      <Popover open={open} onClose={() => setOpen(false)} className="tagpop wide is-end">
         <Input
           className="pop-in"
           placeholder="Знайти тег…"
@@ -136,73 +158,23 @@ export function TagFilter({
           onChange={(e) => setQ(e.target.value)}
         />
         <MenuList tall>
-          {data.tags.filter((t) =>
-            t.name.toLowerCase().includes(q.toLowerCase()),
-          ).length > 0 && <MenuTitle>Мої</MenuTitle>}
-          {data.tags
-            .filter((t) => t.name.toLowerCase().includes(q.toLowerCase()))
-            .map((t) => (
-              <MenuItem
-                key={t.id}
-                kind="check"
-                checked={sel.includes(`my:${t.id}`)}
-                onClick={() => toggle(`my:${t.id}`)}
-              >
-                {t.name}
-              </MenuItem>
-            ))}
-          <MenuTitle>Системні</MenuTitle>
-          {SYSTEM_TAGS.filter((t) =>
-            t.toLowerCase().includes(q.toLowerCase()),
-          ).map((t) => (
-            <MenuItem
-              key={t}
-              kind="check"
-              checked={sel.includes(t)}
-              onClick={() => toggle(t)}
-            >
-              {t}
-            </MenuItem>
-          ))}
-        </MenuList>
-      </Popover>
-    </span>
-  )
-}
-
-/** FR-20: фільтр за мовою оригінального мовлення (множинний вибір, як у тегів). */
-export function LangFilter({
-  sel,
-  toggle,
-}: {
-  sel: string[]
-  toggle: (l: string) => void
-}) {
-  const [open, setOpen] = useState(false)
-  return (
-    <span className="relative">
-      <FilterButton
-         active={sel.length > 0}
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}>
-        <Icon n="globe" s="xs" />
-        Мова{sel.length ? ` · ${sel.length}` : ""}
-        <Icon n="down" s="xs" />
-      </FilterButton>
-      <Popover open={open} onClose={() => setOpen(false)} className="tagpop">
-        <MenuTitle>Мова оригінального мовлення</MenuTitle>
-        <MenuList>
+          {mine.length > 0 && <MenuTitle>Мої теги</MenuTitle>}
+          {mine.map((t) => tag(`my:${t.id}`, t.name))}
+          <MenuTitle>Мова оригіналу</MenuTitle>
           {Object.entries(LANG).map(([k, v]) => (
             <MenuItem
               key={k}
               kind="check"
-              checked={sel.includes(k)}
-              onClick={() => toggle(k)}
+              checked={value.langs.includes(k)}
+              onClick={() => onChange({ ...value, langs: flip(value.langs, k) })}
             >
               {v}
             </MenuItem>
           ))}
+          {system.length > 0 && <MenuTitle>Системні теги</MenuTitle>}
+          {system.map((t) => tag(t, t))}
         </MenuList>
+        {count > 0 && <LinkButton onClick={() => onChange(NO_FILTER)}>Скинути фільтри</LinkButton>}
       </Popover>
     </span>
   )

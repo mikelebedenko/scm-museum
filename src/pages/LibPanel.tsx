@@ -6,6 +6,7 @@ import { IconButton } from "../components/IconButton"
 import { LinkButton } from "../components/LinkButton"
 import { Icon, Tip, toast, type IconName } from "../ui"
 import Media from "./Media"
+import { LibFilter, NO_FILTER } from "./shared"
 import { Chip } from "../components/Chip"
 import { useActions, useMe, useStore } from "../store"
 import {
@@ -63,6 +64,7 @@ export function LibPanel(p: Props) {
   /* відкритий матеріал у drawer: відео, аудіо або текст */
   const [stack, setStack] = useState<Nav[]>([])
   const [type, setType] = useState<TypeFilter>("all")
+  const [filter, setFilter] = useState(NO_FILTER)
 
   useEffect(() => {
     if (p.playReq)
@@ -88,11 +90,13 @@ export function LibPanel(p: Props) {
     if (nav.v === "tag") setNav({ v: "tags" })
     else setNav({ v: "menu" })
     setType("all")
+    setFilter(NO_FILTER)
   }
 
   const go = (n: Nav) => {
     setNav(n)
     setType("all")
+    setFilter(NO_FILTER)
   }
   const closeTop = () => setStack((s) => s.slice(0, -1))
   const closeAll = () => setStack([])
@@ -114,17 +118,15 @@ export function LibPanel(p: Props) {
     return t
   }
 
-  const StoryRows = ({
-    ids,
-    empty,
-  }: {
-    ids: string[]
-    empty: string
-  }) => {
-    const shown = ids.filter(
-      (id) =>
-        type === "all" || storyMedia(id).some((m) => m.kind === type),
-    )
+  const matches = (id: string) =>
+    (type === "all" || storyMedia(id).some((m) => m.kind === type)) &&
+    filter.tags.every((t) =>
+      t.startsWith("my:") ? (data.assign[id] ?? []).includes(t.slice(3)) : story(id).tags.includes(t),
+    ) &&
+    (filter.langs.length === 0 || storyMedia(id).some((m) => filter.langs.includes(m.lang)))
+
+  const storyRows = (ids: string[], empty: string) => {
+    const shown = ids.filter(matches)
     return (
       <>
         <div className="lib-filters">
@@ -140,12 +142,12 @@ export function LibPanel(p: Props) {
               { value: "text", label: "Текст" },
             ]}
           />
-          <IconButton className="lib-filter-btn" aria-label="Фільтри">
-            <Icon n="filter" s="md" />
-          </IconButton>
+          <LibFilter value={filter} onChange={setFilter} />
         </div>
         {shown.length === 0 ? (
-          <p className="lib-hint">{empty}</p>
+          <p className="lib-hint">
+            {ids.length > 0 && filter.tags.length + filter.langs.length > 0 ? "Немає історій з такими фільтрами." : empty}
+          </p>
         ) : (
           <div className="lib-cards">
             {shown.map((id) => (
@@ -317,10 +319,10 @@ export function LibPanel(p: Props) {
   let body: React.ReactNode = null
   if (nav.v === "all") {
     title = "Всі історії"
-    body = <StoryRows ids={allIds} empty="Історій немає." />
+    body = storyRows(allIds, "Історій немає.")
   } else if (nav.v === "favs") {
     title = "Вибрані історії"
-    body = <StoryRows ids={favIds} empty="Позначайте історії зірочкою — вони з’являться тут." />
+    body = storyRows(favIds, "Позначайте історії зірочкою — вони з’являться тут.")
   } else if (nav.v === "tags") {
     title = "Список тегів"
     body = (
@@ -344,7 +346,7 @@ export function LibPanel(p: Props) {
   } else if (nav.v === "tag") {
     const t = data.tags.find((x) => x.id === nav.id)
     title = t?.name ?? "Тег"
-    body = <StoryRows ids={tagStories(nav.id)} empty="З цим тегом ще немає історій." />
+    body = storyRows(tagStories(nav.id), "З цим тегом ще немає історій.")
   }
 
   const panelName = p.scripts ? "Сценарії" : "Бібліотека"

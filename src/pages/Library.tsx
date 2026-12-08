@@ -1,14 +1,9 @@
-import { LinkButton } from "../components/LinkButton"
 import { Button } from "../components/Button"
-import { Chip } from "../components/Chip"
 import { Input } from "../components/Field"
 import { IconButton } from "../components/IconButton"
-import { useMemo, useState } from "react"
-import { useMe, useStore, useActions } from "../store"
+import { useState } from "react"
+import { useMe, useActions } from "../store"
 import { Icon, Modal, Empty, toast } from "../ui"
-import { stories, storyCover, LANG, thumbUrl } from "../data"
-import { fmt } from "../lib"
-import { TagPicker, UserTagChips, TagFilter } from "./shared"
 
 /** FR-30–32: створення, редагування та видалення власних тегів. */
 export function TagsModal({ onClose }: { onClose: () => void }) {
@@ -132,136 +127,6 @@ export function TagsModal({ onClose }: { onClose: () => void }) {
             )}
           </div>
         ))}
-      </div>
-    </Modal>
-  )
-}
-
-/** FR-26–29: власний перелік «Вибране» з фільтром за тегами. */
-export function FavoritesModal({
-  onClose,
-  onOpen,
-}: {
-  onClose: () => void
-  onOpen: (mid: string) => void
-}) {
-  const { state } = useStore()
-  const { data } = useMe()
-  const a = useActions()
-  const [tagF, setTagF] = useState<string[]>([])
-  const toggle = (t: string) =>
-    setTagF((x) => (x.includes(t) ? x.filter((y) => y !== t) : [...x, t]))
-  const open = data.favs
-    .map((id) => stories.find((s) => s.id === id))
-    .filter(
-      (s): s is typeof stories[number] =>
-        !!s && state.settings.storyStatus[s.id] === "Відкрита",
-    )
-  const hiddenN = data.favs.length - open.length
-  const list = useMemo(
-    () =>
-      open.filter((s) =>
-        tagF.every((t) =>
-          t.startsWith("my:")
-            ? (data.assign[s.id] ?? []).includes(t.slice(3))
-            : s.tags.includes(t),
-        ),
-      ),
-    [open, tagF, data.assign],
-  )
-  return (
-    <Modal wide title="Вибрані історії" onClose={onClose}>
-      <div className="filters flat">
-        <TagFilter sel={tagF} toggle={toggle} />
-        {tagF.map((t) => (
-          <Chip tone="selected" key={t}>
-            {t.startsWith("my:")
-              ? data.tags.find((x) => x.id === t.slice(3))?.name
-              : t}
-            <button onClick={() => toggle(t)}>
-              <Icon n="close" s="xs" />
-            </button>
-          </Chip>
-        ))}
-        {tagF.length > 0 && (
-          <LinkButton onClick={() => setTagF([])}>
-            Скинути
-          </LinkButton>
-        )}
-      </div>
-      {hiddenN > 0 && (
-        <div className="banner">
-          <Icon n="lock" s="sm" />
-          {hiddenN} істор. приховано: їх більше не позначено як «Відкриті».
-        </div>
-      )}
-      {open.length === 0 && (
-        <Empty icon="star" title="Вибраних історій ще немає">
-          Додавайте цілі історії зірочкою у результатах пошуку або на сайті
-          музею.
-        </Empty>
-      )}
-      {open.length > 0 && list.length === 0 && (
-        <Empty icon="filter" title="Немає історій з такими тегами">
-          Змініть або скиньте фільтр.
-        </Empty>
-      )}
-      <div className="favlist">
-        {list.map((s) => {
-          const m = storyCover(s.id)
-          return (
-            <div key={s.id} className="favrow">
-              <button
-                className="thumb sm"
-                onClick={() => onOpen(m.id)}
-                aria-label={`Відкрити ${s.title}`}
-              >
-                <img
-                  src={thumbUrl(m.id, 240, 160)}
-                  alt=""
-                  onError={(e) => {
-                    e.currentTarget.style.visibility = "hidden"
-                  }}
-                />
-                <span className="pl">
-                  <Icon n="play" s="sm" fill />
-                </span>
-              </button>
-              <div className="fb">
-                <span className="story-label">ІСТОРІЯ</span>
-                <h3>
-                  <button className="hlink" onClick={() => onOpen(m.id)}>
-                    {s.title}
-                  </button>
-                </h3>
-                <p className="muted sm">{s.summary}</p>
-                <p className="muted sm">
-                  {m.kind === "video" ? "Відео" : m.kind === "audio" ? "Аудіо" : "Текст"} · текстовий опис ·{" "}
-                  {LANG[m.lang]} · {fmt(m.duration)}
-                </p>
-                <div className="chips">
-                  {s.tags.slice(0, 4).map((t) => (
-                    <Chip key={t}>{t}</Chip>
-                  ))}
-                  <UserTagChips storyId={s.id} removable />
-                  <TagPicker storyId={s.id} />
-                </div>
-              </div>
-              <IconButton
-                active
-                className="fav"
-                aria-label="Видалити з вибраного"
-                title="Видалити з вибраного"
-                onClick={() => {
-                  a.toggleFav(s.id)
-                  toast("Історію видалено з вибраного")
-                }}
-              >
-                <Icon n="star" s="sm" fill />
-              </IconButton>
-            </div>
-          )
-        })}
       </div>
     </Modal>
   )

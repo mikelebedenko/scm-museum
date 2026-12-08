@@ -1,19 +1,11 @@
 /* ---------- превʼю, квадратні чекбокси, обране, теги ---------- */
 .cb span { border-radius: var(--radius-xs); border-width: var(--border-width-thick); }
 .cb span { width: var(--space-4); height: var(--space-4); }
-.thumb { position: relative; margin: var(--space-3) 0; width: var(--thumb-width); height: var(--thumb-height); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface-3); align-self: start; flex: none; }
-.thumb img, .stage .poster { width: 100%; height: 100%; object-fit: cover; display: block; }
-.thumb img { transition: transform var(--duration-slow); } .thumb:hover img { transform: scale(1.05); }
-.thumb .pl { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-text-on-accent); }
-.thumb .pl::before { content: ''; position: absolute; width: var(--control-md); height: var(--control-md); border-radius: var(--radius-full); background: var(--color-accent); opacity: var(--opacity-near); }
-.thumb .pl svg { position: relative; margin-left: var(--space-half); }
-.thumb.sm { width: var(--thumb-width-sm); height: var(--thumb-height-sm); margin: 0; }
-.thumb.sm .pl::before { width: var(--control-sm); height: var(--control-sm); }
+
+.stage .poster { width: 100%; height: 100%; object-fit: cover; display: block; }
+
 .stage .poster { position: absolute; inset: 0; opacity: var(--opacity-half); }
 .stage > *:not(.poster) { z-index: var(--z-raised); } .stage .vid { position: relative; }
-.favlist { display: grid; gap: var(--space-3); }
-.favrow { display: grid; grid-template-columns: var(--thumb-width-sm) 1fr auto; gap: var(--space-4); align-items: start; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface-1); }
-.favrow h3 { font: var(--fw-semibold) var(--fs-base)/var(--lh-snug) var(--font-sans); margin-bottom: var(--space-1); } .favrow .chips { margin-top: var(--space-2); }
-.filters.flat { padding: 0 0 var(--space-3); border: 0; }
+
 .confirm { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-md); color: var(--color-text-muted); } .confirm span { flex: 1; }
 .tlist .trow { background: var(--color-surface-1); border-color: transparent; border-radius: var(--radius-lg); }

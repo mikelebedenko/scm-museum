@@ -31,8 +31,8 @@ import {
   fragments,
 } from "../data"
 import { fmt, range, dShort, dt, plural } from "../lib"
-import { TagPicker, UserTagChips, TagFilter, LangFilter } from "./shared"
-import { TagsModal, FavoritesModal } from "./Library"
+import { TagPicker, UserTagChips } from "./shared"
+import { TagsModal } from "./Library"
 import type { Msg } from "../types"
 
 export default function Search() {
