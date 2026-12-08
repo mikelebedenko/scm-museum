@@ -2,7 +2,7 @@ import { Logo } from "./components/Logo"
 import { StoreProvider } from "./store"
 import { Toasts } from "./ui"
 import Search from "./pages/Search"
-import Tokens from "./pages/Tokens"
+import { Showcase } from "@scm/platform/components/Showcase"
 
 function Shell() {
   return (
@@ -17,7 +17,7 @@ function Shell() {
         </div>
       </header>
       <main className="page">
-        {location.hash === "#/tokens" ? <Tokens /> : <Search />}
+        {location.hash === "#/tokens" ? <Showcase product="SCM.Museum" /> : <Search />}
       </main>
     </div>
   )
