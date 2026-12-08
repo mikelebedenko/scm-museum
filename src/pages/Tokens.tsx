@@ -11,6 +11,7 @@ import { useState } from "react"
 import { Composer, ComposerCount, UserBubble } from "@scm/platform/components/Composer"
 import { Dots, Skeleton, Spinner } from "@scm/platform/components/Feedback"
 import { Input, Select, Textarea } from "@scm/platform/components/Field"
+import { MenuItem, MenuList, MenuTitle } from "../components/Menu"
 import { FileTag, MidName } from "@scm/platform/components/FileTag"
 import { ErrorNote, Switch, Empty, toast, toastError } from "../ui"
 // Живий довідник токенів: відкривається за адресою #/tokens
@@ -324,6 +325,25 @@ export default function Tokens() {
             <Composer invalid end={<ComposerCount over>Забагато символів: 4 100 / 4 000</ComposerCount>} send={{ label: "Надіслати", disabled: true, onClick: () => {} }}>
               <textarea rows={2} defaultValue="Помилка або перевищення ліміту" />
             </Composer>
+          </div>
+        </div>
+        <div style={{ ...box, display: "flex", gap: "var(--space-3)", alignItems: "flex-start", flexWrap: "wrap" }}>
+          <code style={{ font: "var(--type-caption)", width: 120 }}>Menu</code>
+          <div style={{ width: 220 }}>
+            <MenuTitle>Дії</MenuTitle>
+            <MenuList role="menu">
+              <MenuItem><Icon n="copy" s={16} />Копіювати</MenuItem>
+              <MenuItem danger><Icon n="trash" s={16} />Видалити</MenuItem>
+            </MenuList>
+          </div>
+          <div style={{ width: 220 }}>
+            <MenuTitle>Вибір</MenuTitle>
+            <MenuList>
+              <MenuItem kind="check" checked>Увімкнено</MenuItem>
+              <MenuItem kind="check">Вимкнено</MenuItem>
+              <MenuItem kind="radio" checked>Обрано</MenuItem>
+              <MenuItem kind="radio">Не обрано</MenuItem>
+            </MenuList>
           </div>
         </div>
         <div style={{ ...box, display: "flex", gap: "var(--space-3)", alignItems: "center", flexWrap: "wrap" }}>
