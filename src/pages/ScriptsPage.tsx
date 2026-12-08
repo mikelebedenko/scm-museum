@@ -4,6 +4,7 @@ import { Button } from "../components/Button"
 import { Select } from "../components/Select"
 import { Segmented } from "../components/Segmented"
 import { Checkbox } from "../components/Checkbox"
+import { Input, Textarea } from "../components/Field"
 import { IconButton } from "../components/IconButton"
 import { LinkButton } from "../components/LinkButton"
 import { Icon, Modal, Popover, toast } from "../ui"
@@ -301,15 +302,15 @@ export function ScriptsPage(p: Props) {
       <div className="sc-params-grid">
         <label className="sc-field is-wide">
           <span>Що показати</span>
-          <textarea className="sc-search sc-grow" rows={2} value={params.show} placeholder="Теми, акценти, настрій" onChange={(e) => setP("show", e.target.value)} />
+          <Textarea className="sc-grow" rows={2} value={params.show} placeholder="Теми, акценти, настрій" onChange={(e) => setP("show", e.target.value)} />
         </label>
         <label className="sc-field">
           <span>Місце</span>
-          <input className="sc-search" value={params.place} placeholder="Напр., Лисичанськ" onChange={(e) => setP("place", e.target.value)} />
+          <Input value={params.place} placeholder="Напр., Лисичанськ" onChange={(e) => setP("place", e.target.value)} />
         </label>
         <label className="sc-field">
           <span>Дата або період</span>
-          <input className="sc-search" value={params.period} placeholder="Напр., зима 2022–2023" onChange={(e) => setP("period", e.target.value)} />
+          <Input value={params.period} placeholder="Напр., зима 2022–2023" onChange={(e) => setP("period", e.target.value)} />
         </label>
         <div className="sc-field is-wide">
           <span>Послідовність дій</span>
@@ -344,8 +345,7 @@ export function ScriptsPage(p: Props) {
                   ⋮⋮
                 </span>
                 <span className="sc-step-n">{i + 1}</span>
-                <input
-                  className="sc-search"
+                <Input
                   value={st}
                   autoFocus={focusStep === i}
                   placeholder={i === 0 ? "Напр., початок обстрілів" : "Наступний крок"}
@@ -396,8 +396,8 @@ export function ScriptsPage(p: Props) {
           <div className="sc-field">
             <span>Вік спікерів</span>
             <div className="sc-age">
-              <input className="sc-search" inputMode="numeric" aria-label="Вік від" placeholder="від" value={params.ageFrom} onChange={(e) => setP("ageFrom", e.target.value.replace(/\D/g, "").slice(0, 3))} />
-              <input className="sc-search" inputMode="numeric" aria-label="Вік до" placeholder="до" value={params.ageTo} onChange={(e) => setP("ageTo", e.target.value.replace(/\D/g, "").slice(0, 3))} />
+              <Input inputMode="numeric" aria-label="Вік від" placeholder="від" value={params.ageFrom} onChange={(e) => setP("ageFrom", e.target.value.replace(/\D/g, "").slice(0, 3))} />
+              <Input inputMode="numeric" aria-label="Вік до" placeholder="до" value={params.ageTo} onChange={(e) => setP("ageTo", e.target.value.replace(/\D/g, "").slice(0, 3))} />
             </div>
           </div>
           <div className="sc-field">
@@ -479,8 +479,8 @@ export function ScriptsPage(p: Props) {
             </>
           }
         >
-          <input
-            className="sc-search"
+          <Input
+            className="sc-pick-search"
             placeholder="Знайти історію…"
             value={q}
             autoFocus

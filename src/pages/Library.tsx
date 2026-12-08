@@ -1,6 +1,7 @@
 import { LinkButton } from "../components/LinkButton"
 import { Button } from "../components/Button"
 import { Chip } from "../components/Chip"
+import { Input } from "../components/Field"
 import { IconButton } from "../components/IconButton"
 import { useMemo, useState } from "react"
 import { useMe, useStore, useActions } from "../store"
@@ -47,7 +48,7 @@ export function TagsModal({ onClose }: { onClose: () => void }) {
   return (
     <Modal title="Мої теги" onClose={onClose}>
       <div className="newtag">
-        <input
+        <Input
           placeholder="Назва нового тегу…"
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -68,7 +69,7 @@ export function TagsModal({ onClose }: { onClose: () => void }) {
           <div key={t.id} className="trow">
             {edit === t.id ? (
               <div className="tr1">
-                <input
+                <Input
                   autoFocus
                   value={val}
                   onChange={(e) => setVal(e.target.value)}

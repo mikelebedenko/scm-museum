@@ -284,8 +284,7 @@
 .sc-page.is-detail > :is(.sc-doc, .scriptout) { margin: 0 var(--space-4) 0 var(--control-md); }
 .sc-page.is-detail > .sc-doc { padding-inline: 0; }
 .sc-meta { color: var(--color-text-subtle); font-size: var(--fs-md); }
-.sc-search { width: 100%; box-sizing: border-box; margin-bottom: var(--space-3); padding: var(--field-padding-y) var(--field-padding-x); background: var(--field-bg); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); color: var(--color-text); }
-.sc-search:focus { border-color: var(--field-border-focus); outline: 0; }
+.sc-pick-search { margin-bottom: var(--space-3); }
 .sc-pick { display: grid; gap: var(--space-half); margin: 0; padding: 0; list-style: none; max-height: var(--picker-max-height); overflow: auto; }
 .sc-pick li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); }
 .sc-pick li:hover { background: var(--color-surface-3); }

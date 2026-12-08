@@ -1,6 +1,7 @@
 import { FilterButton } from "../components/FilterButton"
 import { Button } from "../components/Button"
 import { Chip } from "../components/Chip"
+import { Input } from "../components/Field"
 import { useState } from "react"
 import { useActions, useMe } from "../store"
 import { Icon, Popover } from "../ui"
@@ -58,7 +59,7 @@ export function TagPicker({
           ))}
         </div>
         <div className="pop-new">
-          <input
+          <Input
             placeholder="Новий тег…"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -129,7 +130,7 @@ export function TagFilter({
         onClose={() => setOpen(false)}
         className="tagpop wide"
       >
-        <input
+        <Input
           className="pop-in"
           placeholder="Знайти тег…"
           value={q}

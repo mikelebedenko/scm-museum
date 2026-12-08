@@ -14,7 +14,7 @@
 .pop-t { padding: var(--space-2) var(--space-2) var(--space-1); font-size: var(--fs-xs); letter-spacing: var(--ls-wider); color: var(--color-text-subtle); font-weight: var(--fw-semibold); text-transform: uppercase; }
 .pop-list button { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2); font-size: var(--fs-md); text-align: left; color: var(--color-text-muted); border-radius: var(--radius-sm); } .pop-list button:hover { background: var(--color-surface-3); color: var(--color-text); } .pop-list button.on { color: var(--color-text); }
 .box { width: var(--space-4); height: var(--space-4); border: var(--border-width-thick) solid var(--color-border-strong); border-radius: var(--radius-sm); display: grid; place-items: center; flex: none; color: var(--color-text-on-accent); } .on > .box { background: var(--color-accent); border-color: var(--color-accent); }
-.pop-new { display: flex; gap: var(--space-2); margin-top: var(--space-2); padding-top: var(--space-2); border-top: var(--border-width) solid var(--color-border); } .pop-new input, .pop-in { flex: 1; min-width: 0; padding: var(--space-2) var(--space-2); background: var(--color-bg); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); font-size: var(--fs-md); } .pop-in { width: 100%; box-sizing: border-box; margin-bottom: var(--space-2); }
+.pop-new { display: flex; gap: var(--space-2); margin-top: var(--space-2); padding-top: var(--space-2); border-top: var(--border-width) solid var(--color-border); } .tagpop { --field-bg: var(--color-bg); --field-padding-x: var(--space-2); } .tagpop .ctl { min-width: 0; font-size: var(--fs-md); } .pop-new .ctl { flex: 1; } .pop-in { margin-bottom: var(--space-2); }
 .scriptout { margin: 0; white-space: pre-wrap; font: var(--fw-regular) var(--fs-md)/var(--lh-relaxed) var(--font-mono); color: var(--color-text); background: var(--color-surface-1); border: var(--border-width) solid var(--color-border); padding: var(--space-4); max-height: 50vh; overflow: auto; border-radius: var(--radius-md); }
 .sc-params-toggle { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; padding: var(--space-1) var(--space-2); margin-left: calc(var(--space-2) * -1); border-radius: var(--radius-md); font: var(--type-h4); color: var(--color-text-muted); }
 .sc-params-toggle:hover { color: var(--color-text); background: var(--color-surface-2); }
@@ -22,9 +22,6 @@
 .sc-field { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
 .sc-field.is-wide { grid-column: 1 / -1; }
 .sc-field > span { font: var(--type-body-sm); color: var(--color-text-muted); }
-.sc-field .sc-search { margin-bottom: 0; }
-.sc-field textarea.sc-search { resize: vertical; font: inherit; border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); padding: var(--field-padding-y) var(--field-padding-x); background: var(--field-bg); }
-.sc-field textarea.sc-search:focus { border-color: var(--field-border-focus); }
 .sc-age { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 @media (max-width: 40rem) { .sc-params-grid { grid-template-columns: minmax(0, 1fr); } }
 .sc-params-toggle svg { transition: transform var(--duration-base); transform: rotate(-90deg); }
@@ -32,13 +29,12 @@
 
 /* сторінка «Сценарії»: місце під смугу прокрутки зарезервоване, щоб розкриття параметрів не зсувало вміст */
 .chat-scroll:has(> .sc-page) { scrollbar-gutter: stable; }
-.sc-field input.sc-search, .sc-field .seg2 { height: var(--control-lg); box-sizing: border-box; align-items: stretch; }
+.sc-field input.ctl, .sc-field .seg2 { height: var(--control-lg); box-sizing: border-box; align-items: stretch; }
 .sc-field .seg2 button { height: auto; }
 
 /* ритм і вигляд полів форми */
 .sc-params-grid { gap: var(--space-4); }
 .sc-field > span { font-size: var(--fs-sm); }
-.sc-field .sc-search, .sc-field textarea { margin: 0; }
 .sc-field .seg2.lib-seg { padding: var(--space-1); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--field-bg); }
 .sc-steps { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .sc-steps li { display: grid; grid-template-columns: var(--space-4) var(--space-5) minmax(0, 1fr) var(--control-sm); align-items: center; gap: var(--space-2); border-radius: var(--radius-md); }
@@ -52,7 +48,10 @@
 /* підсумкові правки форми: тихіший блок фільтрів, поля без темного фону, кнопки завжди на видноті */
 .sc-filters { margin-top: var(--space-1); padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-border); }
 .sc-filters > .sc-params-toggle { font: var(--type-body-sm); font-weight: var(--fw-medium); }
-.sc-field .sc-search, .sc-field textarea.sc-search { background: transparent; }
+.sc-field .ctl { background: transparent; }
+/* форма лежить у композері: повертаємо полю рамку, яку той знімає зі своєї textarea */
+.sc-field textarea.ctl { padding: var(--field-padding-y) var(--field-padding-x); border: var(--border-width) solid var(--field-border); }
+.sc-field textarea.ctl:focus { border-color: var(--field-border-focus); }
 .sc-field textarea.sc-grow { field-sizing: content; min-height: calc(var(--control-lg) * 1.5); }
 .sc-page .composer .c-bar { position: sticky; bottom: 0; z-index: var(--z-raised); margin: 0 calc(var(--space-2) * -1); padding: var(--space-2); background: var(--composer-bg); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
 

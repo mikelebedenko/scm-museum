@@ -13,7 +13,7 @@ React 19 + Vite + Tailwind CSS v4 (Ukrainian-language oral-history research work
 - `src/main.tsx` — entrypoint; `src/App.tsx` — shell
 - `src/pages/` — Search, Library, Media, shared
 - `src/store.tsx`, `src/data.ts`, `src/types.ts`, `src/lib.ts`
-- `src/ui.tsx` and `src/components/{Button,Checkbox,Chip,FilterButton,IconButton,LinkButton,Segmented,Tabs}.tsx` — thin re-exports from `@scm/platform`; `src/components/Logo.tsx` is museum-specific
+- `src/ui.tsx` and `src/components/{Button,Checkbox,Chip,Field,FilterButton,IconButton,LinkButton,Segmented,Tabs}.tsx` — thin re-exports from `@scm/platform`; `src/components/Logo.tsx` is museum-specific
 - `src/index.css` — Tailwind v4 import, `@scm/platform/styles/platform.css` (tokens, base, shell, ui, tooltips) and museum's own domain CSS in `src/styles/components/`
 
 ## Shared core `@scm/platform`
