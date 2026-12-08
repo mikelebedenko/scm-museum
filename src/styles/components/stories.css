@@ -20,6 +20,6 @@
 .story-card-body { display: grid; gap: var(--card-gap); padding: var(--card-padding); }
 .story-card-body header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
 .story-card-body h3 { font: var(--type-h4); }
-.story-card-body > p { min-height: 40px; color: var(--color-text-muted); font-size: var(--fs-md); line-height: 1.55; }
+.story-card-body > p { min-height: var(--space-10); color: var(--color-text-muted); font-size: var(--fs-md); line-height: 1.55; }
 .story-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-border); }
 @media (max-width: 1250px) { .story-grid { grid-template-columns: 1fr; } }
