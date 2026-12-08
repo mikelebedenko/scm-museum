@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import "@scm/platform/styles/platform.css";
+@import "../theme/museum.css";
 @import "./styles/components/search.css";
 @import "./styles/components/media.css";
 @import "./styles/components/personal.css";

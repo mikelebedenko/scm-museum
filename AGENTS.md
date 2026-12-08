@@ -22,4 +22,6 @@ Private repo `mikelebedenko/scm-platform`, pinned by tag in package.json (source
 
 ## Styling
 
+Museum look (gold accent, warm stage colours) lives in `theme/museum.css`, imported right after the platform; the platform itself is neutral. Change token values there, not component rules. Raw colours are allowed only in `theme/`.
+
 Tailwind v4 via `@tailwindcss/vite`. Put global element styles inside `@layer base { ... }` so utilities still override them.
