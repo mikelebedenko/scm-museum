@@ -141,7 +141,7 @@ export function LibPanel(p: Props) {
             ]}
           />
           <IconButton className="lib-filter-btn" aria-label="Фільтри">
-            <Icon n="filter" s={20} />
+            <Icon n="filter" s="md" />
           </IconButton>
         </div>
         {shown.length === 0 ? (
@@ -188,7 +188,7 @@ export function LibPanel(p: Props) {
         className={`lib-story is-mat is-story is-${kind} ${sel ? "selected" : ""}`}
       >
         <span className="lib-kind-ico lib-kind-ico-lg">
-          <Icon n={TYPE_ICON[kind]} s={20} />
+          <Icon n={TYPE_ICON[kind]} s="md" />
         </span>
         <div className="lib-story-body">
           <button className="lib-story-title" onClick={openCard}>
@@ -220,7 +220,7 @@ export function LibPanel(p: Props) {
     return (
       <article className={`lib-story is-${kind} is-mat ${current ? "selected" : ""}`}>
         <span className="lib-kind-ico lib-kind-ico-lg">
-          <Icon n={TYPE_ICON[kind]} s={22} />
+          <Icon n={TYPE_ICON[kind]} s="md" />
         </span>
         <div className="lib-story-body">
           <button className="lib-story-title" onClick={onOpen}>
@@ -231,7 +231,7 @@ export function LibPanel(p: Props) {
             <span className="found-meta">
               {kind !== "text" && (
                 <Tip text={TYPE_LABEL[kind]}>
-                  <Icon n={TYPE_ICON[kind]} s={14} />
+                  <Icon n={TYPE_ICON[kind]} s="sm" />
                 </Tip>
               )}
               {kind !== "text" && m.duration > 0 && (
@@ -263,7 +263,7 @@ export function LibPanel(p: Props) {
     to: Nav
   }) => (
     <button onClick={() => go(to)}>
-      <Icon n={icon} s={24} />
+      <Icon n={icon} s="lg" />
       <span className="lbl">{label}</span>
       {count !== undefined && count > 0 && <small>{count}</small>}
     </button>
@@ -331,7 +331,7 @@ export function LibPanel(p: Props) {
           <nav className="side-nav lib-menu">
             {data.tags.map((t) => (
               <button key={t.id} onClick={() => go({ v: "tag", id: t.id })}>
-                <Icon n="tag" s={24} />
+                <Icon n="tag" s="lg" />
                 <span className="lbl">{t.name}</span>
                 <small>{tagCount(t.id)}</small>
               </button>
@@ -369,7 +369,7 @@ export function LibPanel(p: Props) {
           <>
             <Tip text={showLabel}>
               <IconButton aria-label={showLabel} onClick={p.onToggle}>
-                <Icon n="panelR" s={20} />
+                <Icon n="panelR" s="md" />
               </IconButton>
             </Tip>
             <hr className="lib-rail-sep" />
@@ -380,7 +380,7 @@ export function LibPanel(p: Props) {
             {it.icon === "star" && <hr className="lib-rail-sep" />}
             <Tip text={it.label}>
               <IconButton aria-label={it.label} onClick={it.run}>
-                <Icon n={it.icon} s={22} />
+                <Icon n={it.icon} s="md" />
               </IconButton>
             </Tip>
           </span>
@@ -394,7 +394,7 @@ export function LibPanel(p: Props) {
       aria-label={p.scripts ? "Сховати сценарії" : "Сховати бібліотеку"}
       onClick={p.onToggle}
     >
-      <Icon n="panelR" s={20} />
+      <Icon n="panelR" s="md" />
     </IconButton>
   )
   return (
@@ -443,7 +443,7 @@ export function LibPanel(p: Props) {
               <>
                 <div className="lib-crumb">
                   <IconButton aria-label="Назад" onClick={back}>
-                    <Icon n="back" s={20} />
+                    <Icon n="back" s="md" />
                   </IconButton>
                   <span>{title}</span>
                   {collapseBtn}
@@ -464,12 +464,12 @@ export function LibPanel(p: Props) {
             <section className="drawer" role="dialog" aria-label="Матеріал">
               {/* підказка, що клік поза панеллю її закриває */}
               <button type="button" className="drawer-out-close" aria-label="Закрити панель" onClick={closeAll}>
-                <Icon n="close" s={20} />
+                <Icon n="close" s="md" />
               </button>
               <header className="drawer-head">
                 {i > 0 && (
                   <IconButton aria-label="Назад" onClick={closeTop}>
-                    <Icon n="back" s={20} />
+                    <Icon n="back" s="md" />
                   </IconButton>
                 )}
                 <div className="drawer-title">
@@ -487,7 +487,7 @@ export function LibPanel(p: Props) {
                           p.onToScript(sid)
                         }}
                       >
-                        <Icon n="spark" s={14} />
+                        <Icon n="spark" s="sm" />
                         <span>До сценарію</span>
                       </Button>
                     )}
@@ -501,13 +501,13 @@ export function LibPanel(p: Props) {
                         toast(fav ? "Історію видалено з вибраного" : "Історію додано до вибраного")
                       }}
                     >
-                      <Icon n="star" s={14} fill={fav} />
+                      <Icon n="star" s="sm" fill={fav} />
                       <span>{fav ? "У вибраному" : "У вибране"}</span>
                     </Button>
                   </div>
                 )}
                 <IconButton aria-label="Закрити" onClick={closeAll}>
-                  <Icon n="close" s={20} />
+                  <Icon n="close" s="md" />
                 </IconButton>
               </header>
               <div key={`${i}:${d.v === "play" ? `${d.id}:${d.text}` : ""}`} className="drawer-body">

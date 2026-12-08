@@ -177,7 +177,7 @@ export function ScriptsPage(p: Props) {
           <header className="sc-head">
             <div className="sc-title-row">
               <IconButton size="sm" className="sc-back" aria-label="До нового сценарію" onClick={() => setOpenId(null)}>
-                <Icon n="back" s={20} />
+                <Icon n="back" s="md" />
               </IconButton>
               <h1 className="sc-h1">{open.title}</h1>
               <div className="sc-more" onKeyDown={(e) => e.key === "Escape" && setMenu(false)}>
@@ -200,7 +200,7 @@ export function ScriptsPage(p: Props) {
                           startFrom(open)
                         }}
                       >
-                        <Icon n="spark" s={16} />
+                        <Icon n="spark" s="sm" />
                         Створити новий на основі
                       </MenuItem>
                     )}
@@ -211,7 +211,7 @@ export function ScriptsPage(p: Props) {
                         toast("Текст сценарію скопійовано")
                       }}
                     >
-                      <Icon n="copy" s={16} />
+                      <Icon n="copy" s="sm" />
                       Копіювати текст
                     </MenuItem>
                     <MenuItem
@@ -221,7 +221,7 @@ export function ScriptsPage(p: Props) {
                         setConfirmDel(true)
                       }}
                     >
-                      <Icon n="trash" s={16} />
+                      <Icon n="trash" s="sm" />
                       Видалити
                     </MenuItem>
                   </MenuList>
@@ -288,7 +288,7 @@ export function ScriptsPage(p: Props) {
                 disabled={!p.canScript || busy}
                 onClick={generate}
               >
-                <Icon n="spark" s={14} />
+                <Icon n="spark" s="sm" />
                 {busy ? "Генерація…" : "Згенерувати"}
               </Button>
             </>
@@ -358,13 +358,13 @@ export function ScriptsPage(p: Props) {
                   aria-label={`Видалити крок ${i + 1}`}
                   onClick={() => setP("steps", params.steps.filter((_, j) => j !== i))}
                 >
-                  <Icon n="close" s={14} />
+                  <Icon n="close" s="sm" />
                 </IconButton>
               </li>
             ))}
           </ol>
           <Button size="sm" className="sc-quiet sc-add-step" onClick={() => addStep(params.steps.length)}>
-            <Icon n="plus" s={14} />
+            <Icon n="plus" s="sm" />
             Додати крок
           </Button>
         </div>
@@ -375,7 +375,7 @@ export function ScriptsPage(p: Props) {
             aria-expanded={filtersOpen}
             onClick={() => setFiltersOpen((o) => !o)}
           >
-            <Icon n="down" s={14} />
+            <Icon n="down" s="sm" />
             Фільтри спікерів{filtersCount > 0 ? ` · ${filtersCount}` : ""}
           </button>
           {filtersOpen && (
@@ -420,7 +420,7 @@ export function ScriptsPage(p: Props) {
                 <span key={id} className="sc-src">
                   <span>{story(id).title}</span>
                   <button aria-label="Прибрати джерело" onClick={() => p.onToggleStory(id)}>
-                    <Icon n="close" s={12} />
+                    <Icon n="close" s="xs" />
                   </button>
                 </span>
               ))}
@@ -432,7 +432,7 @@ export function ScriptsPage(p: Props) {
                       {mat(f.mid).story} · {fmt(fragStart(f))}–{fmt(fragEnd(f))}
                     </span>
                     <button aria-label="Прибрати фрагмент" onClick={() => p.onToggleFrag(fid)}>
-                      <Icon n="close" s={12} />
+                      <Icon n="close" s="xs" />
                     </button>
                   </span>
                 )
@@ -443,7 +443,7 @@ export function ScriptsPage(p: Props) {
             </div>
           )}
           <Button size="sm" className="sc-quiet sc-add-source" onClick={() => setPicker(true)}>
-            <Icon n="plus" s={14} />
+            <Icon n="plus" s="sm" />
             Додати джерела
           </Button>
         </div>
@@ -452,7 +452,7 @@ export function ScriptsPage(p: Props) {
 
         {!p.canScript && (
           <p className="locknote">
-            <Icon n="lock" s={13} /> Генерація сценаріїв — з Розширеною роллю
+            <Icon n="lock" s="xs" /> Генерація сценаріїв — з Розширеною роллю
           </p>
         )}
 
@@ -496,7 +496,7 @@ export function ScriptsPage(p: Props) {
                   </Checkbox>
                   <span className="found-meta">
                     {kinds.map((k) => (
-                      <Icon key={k} n={TYPE_ICON[k]} s={14} />
+                      <Icon key={k} n={TYPE_ICON[k]} s="sm" />
                     ))}
                   </span>
                 </li>
@@ -522,12 +522,12 @@ function SceneSource({ sc, onOpen }: { sc: ParsedScene; onOpen?: (mid: string, t
   const mt = materials.find((x) => x.title === title)
   return (
     <div className="sc-source">
-      <Icon n={mt ? TYPE_ICON[mt.kind] : "video"} s={14} />
+      <Icon n={mt ? TYPE_ICON[mt.kind] : "video"} s="sm" />
       <span className="sc-source-kind">{kind}</span>
       <span className="sc-source-title">«{title}»</span>
       {from && to && mt && onOpen ? (
         <button type="button" className="sc-source-time is-link" title="Відкрити в плеєрі" onClick={() => onOpen(mt.id, toSec(from), toSec(to))}>
-          <Icon n="play" s={11} fill />
+          <Icon n="play" s="xs" fill />
           {from}–{to}
         </button>
       ) : (

@@ -1,7 +1,7 @@
 /** Кругова стрілка з «10»: перемотування на 10 секунд (лише в плеєрі музею). */
 export function SkipIcon({ forward = false }: { forward?: boolean }) {
   return (
-    <svg width={24} height={24} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg className="ic ic-lg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <g
         stroke="currentColor"
         strokeWidth={1.6}

@@ -49,7 +49,7 @@ export function Select({ value, anyLabel, options, onChange, ...rest }: Props) {
         }}
       >
         <span className={cur.v ? undefined : "is-any"}>{cur.label}</span>
-        <Icon n="down" s={16} />
+        <Icon n="down" s="sm" />
       </button>
       {open && (
         <ul className="sel-list" role="listbox" id={id}>
@@ -66,7 +66,7 @@ export function Select({ value, anyLabel, options, onChange, ...rest }: Props) {
                 }}
               >
                 {i.label}
-                {i.v === cur.v && <Icon n="check" s={14} />}
+                {i.v === cur.v && <Icon n="check" s="sm" />}
               </button>
             </li>
           ))}

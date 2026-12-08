@@ -191,7 +191,7 @@ export default function Search() {
       <article key={storyId} className="hitcard">
         <header className="hitcard-head">
           <span className="hitcard-ico">
-            <Icon n={first.kind === "text" ? "file" : first.kind} s={20} />
+            <Icon n={first.kind === "text" ? "file" : first.kind} s="md" />
           </span>
           <div className="hitcard-title">
             <button type="button" onClick={() => open(rows[0])}>
@@ -215,7 +215,7 @@ export default function Search() {
               toast(fav ? "Історію видалено з вибраного" : "Історію додано до вибраного")
             }}
           >
-            <Icon n="star" s={16} fill={fav} />
+            <Icon n="star" s="sm" fill={fav} />
           </IconButton>
         </header>
         <ul className="hitcard-list">
@@ -224,7 +224,7 @@ export default function Search() {
               <li key={r.f.id}>
                 <div className="hitcard-row">
                   <button type="button" className="hitcard-time" onClick={() => open(r)}>
-                    <Icon n="play" s={10} fill />
+                    <Icon n="play" s="xs" fill />
                     {fmt(fragStart(r.f))} – {fmt(fragEnd(r.f))}
                   </button>
                   {!oneMaterial && <span className="hit-mat">{r.mm.title}</span>}
@@ -275,19 +275,19 @@ export default function Search() {
             )}
             {m.answer && (
               <p className="aitext">
-                <Icon n="spark" s={14} /> {m.answer}
+                <Icon n="spark" s="sm" /> {m.answer}
               </p>
             )}
             {m.status === "ok" && (
               <>
                 {!m.answer && !aiCan && (
                   <p className="locknote">
-                    <Icon n="lock" s={13} /> Відповідь ШІ — з Розширеною роллю
+                    <Icon n="lock" s="xs" /> Відповідь ШІ — з Розширеною роллю
                   </p>
                 )}
                 {hid > 0 && (
                   <div className="banner">
-                    <Icon n="lock" s={14} />
+                    <Icon n="lock" s="sm" />
                     {hid} фрагм. приховано: історію більше не позначено як «Відкрита».
                   </div>
                 )}
@@ -392,12 +392,12 @@ export default function Search() {
                 {empty ? (
                   <div className="home">
                     <div className="home-logo">
-                      <Logo size={56} />
+                      <Logo size="var(--icon-2xl)" />
                     </div>
                     <h1>Що шукаєте в архіві?</h1>
                     {!aiCan && (
                       <p className="locknote">
-                        <Icon n="lock" s={13} /> Відповіді ШІ — з Розширеною роллю.
+                        <Icon n="lock" s="xs" /> Відповіді ШІ — з Розширеною роллю.
                       </p>
                     )}
                   </div>
@@ -475,7 +475,7 @@ function BrowseStory({
           }}
         />
         <span className="story-open">
-          <Icon n="play" s={15} fill />
+          <Icon n="play" s="sm" fill />
           Відкрити
         </span>
       </button>
@@ -511,7 +511,7 @@ function BrowseStory({
               )
             }}
           >
-            <Icon n="star" s={14} fill={fav} />
+            <Icon n="star" s="sm" fill={fav} />
             {fav ? "У вибраному" : "Додати у вибране"}
           </Button>
           <LinkButton onClick={() => onOpen(cover.id)}>

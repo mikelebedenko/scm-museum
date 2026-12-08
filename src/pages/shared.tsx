@@ -36,9 +36,9 @@ export function TagPicker({
   return (
     <span className="relative">
       <Chip tone="add" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <Icon n="tag" s={12} />
+        <Icon n="tag" s="xs" />
         {label && "Тег"}
-        <Icon n="plus" s={11} />
+        <Icon n="plus" s="xs" />
       </Chip>
       <Popover open={open} onClose={() => setOpen(false)} className="tagpop">
         <MenuTitle>Мої теги</MenuTitle>
@@ -95,7 +95,7 @@ export function UserTagChips({
                 onClick={() => a.toggleAssign(storyId, id)}
                 aria-label={`Зняти тег ${t.name}`}
               >
-                <Icon n="close" s={10} />
+                <Icon n="close" s="xs" />
               </button>
             )}
           </Chip>
@@ -120,9 +120,9 @@ export function TagFilter({
       <FilterButton
          active={sel.length > 0}
         onClick={() => setOpen(!open)}>
-        <Icon n="tag" s={13} />
+        <Icon n="tag" s="xs" />
         Теги{sel.length ? ` · ${sel.length}` : ""}
-        <Icon n="down" s={12} />
+        <Icon n="down" s="xs" />
       </FilterButton>
       <Popover
         open={open}
@@ -185,9 +185,9 @@ export function LangFilter({
          active={sel.length > 0}
         onClick={() => setOpen(!open)}
         aria-expanded={open}>
-        <Icon n="globe" s={13} />
+        <Icon n="globe" s="xs" />
         Мова{sel.length ? ` · ${sel.length}` : ""}
-        <Icon n="down" s={12} />
+        <Icon n="down" s="xs" />
       </FilterButton>
       <Popover open={open} onClose={() => setOpen(false)} className="tagpop">
         <MenuTitle>Мова оригінального мовлення</MenuTitle>

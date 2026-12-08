@@ -133,7 +133,7 @@ export default function Media({
     return (
       <div className="mpanel">
         <div className="denied">
-          <Icon n="lock" s={28} />
+          <Icon n="lock" s="xl" />
           <h2>Доступ до матеріалу закрито</h2>
           <p>
             Історію «{m.story}» на публічному порталі більше не позначено як
@@ -177,7 +177,7 @@ export default function Media({
         {!inline && (
           <div className="mcrumb">
             <button className="backbtn" onClick={onClose}>
-              <Icon n="back" s={16} />
+              <Icon n="back" s="sm" />
               <span>Назад</span>
             </button>
             <div className="mstory">
@@ -218,7 +218,7 @@ export default function Media({
                     }}
                   />
                   <div className="vid">
-                    <Icon n="video" s={54} />
+                    <Icon n="video" s="2xl" />
                   </div>
                 </>
               )}
@@ -228,7 +228,7 @@ export default function Media({
               </div>
               {!play && m.kind !== "audio" && (
                 <button className="bigplay" aria-label="Відтворити">
-                  <Icon n="play" s={26} fill />
+                  <Icon n="play" s="lg" fill />
                 </button>
               )}
               {m.kind !== "audio" && sub !== "off" && seg && (
@@ -295,7 +295,7 @@ export default function Media({
                     aria-label={play ? "Пауза" : "Відтворити"}
                     title={play ? "Пауза" : "Відтворити"}
                   >
-                    <Icon n={play ? "pause" : "play"} s={18} fill />
+                    <Icon n={play ? "pause" : "play"} s="md" fill />
                   </button>
                   <button
                     className="skip"
@@ -319,7 +319,7 @@ export default function Media({
                     aria-label={muted ? "Увімкнути звук" : "Вимкнути звук"}
                     title="Звук"
                   >
-                    <Icon n={muted || vol === 0 ? "mute" : "volume"} s={18} />
+                    <Icon n={muted || vol === 0 ? "mute" : "volume"} s="md" />
                   </IconButton>
                   <input
                     className="vol"
@@ -365,13 +365,13 @@ export default function Media({
                         aria-expanded={subMenu}
                         title="Субтитри"
                       >
-                        <Icon n="sub" s={15} />
+                        <Icon n="sub" s="sm" />
                         {sub === "off"
                           ? "Субтитри"
                           : sub === "uk"
                             ? "Укр"
                             : "Eng"}
-                        <Icon n="down" s={12} />
+                        <Icon n="down" s="xs" />
                       </button>
                       <Popover
                         open={subMenu}
@@ -434,7 +434,7 @@ export default function Media({
                       <span className="lib-genre">{genreOf(story(m.storyId).tags)}</span>
                     ) : (
                       <span className={`kind ${textual ? "text" : m.kind}`}>
-                        <Icon n={textual ? "file" : (m.kind as "video" | "audio")} s={12} />
+                        <Icon n={textual ? "file" : (m.kind as "video" | "audio")} s="xs" />
                         {textual ? "Текст" : m.kind === "video" ? "Відео" : "Аудіо"}
                       </span>
                     )}
@@ -470,7 +470,7 @@ export default function Media({
               <div className="tr-head">
                 <h4>
                   <button type="button" className="tr-toggle" aria-expanded={!trHidden} onClick={toggleTr}>
-                    <Icon n="down" s={16} />
+                    <Icon n="down" s="sm" />
                     Транскрипція
                   </button>
                 </h4>

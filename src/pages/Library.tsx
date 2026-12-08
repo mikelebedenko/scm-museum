@@ -55,7 +55,7 @@ export function TagsModal({ onClose }: { onClose: () => void }) {
           onKeyDown={(e) => e.key === "Enter" && add()}
         />
         <Button variant="primary" onClick={add} disabled={!name.trim()}>
-          <Icon n="plus" s={14} />
+          <Icon n="plus" s="sm" />
           Створити
         </Button>
       </div>
@@ -88,7 +88,7 @@ export function TagsModal({ onClose }: { onClose: () => void }) {
             ) : (
               <div className="tr1">
                 <b>
-                  <Icon n="tag" s={14} />
+                  <Icon n="tag" s="sm" />
                   {t.name}
                 </b>
                 <small>{uses(t.id)} історій</small>
@@ -100,14 +100,14 @@ export function TagsModal({ onClose }: { onClose: () => void }) {
                     setVal(t.name)
                   }}
                 >
-                  <Icon n="edit" s={14} />
+                  <Icon n="edit" s="sm" />
                 </IconButton>
                 <IconButton
                   size="sm"
                   aria-label="Видалити"
                   onClick={() => setDel(t.id)}
                 >
-                  <Icon n="trash" s={14} />
+                  <Icon n="trash" s="sm" />
                 </IconButton>
               </div>
             )}
@@ -179,7 +179,7 @@ export function FavoritesModal({
               ? data.tags.find((x) => x.id === t.slice(3))?.name
               : t}
             <button onClick={() => toggle(t)}>
-              <Icon n="close" s={10} />
+              <Icon n="close" s="xs" />
             </button>
           </Chip>
         ))}
@@ -191,7 +191,7 @@ export function FavoritesModal({
       </div>
       {hiddenN > 0 && (
         <div className="banner">
-          <Icon n="lock" s={14} />
+          <Icon n="lock" s="sm" />
           {hiddenN} істор. приховано: їх більше не позначено як «Відкриті».
         </div>
       )}
@@ -224,7 +224,7 @@ export function FavoritesModal({
                   }}
                 />
                 <span className="pl">
-                  <Icon n="play" s={14} fill />
+                  <Icon n="play" s="sm" fill />
                 </span>
               </button>
               <div className="fb">
@@ -257,7 +257,7 @@ export function FavoritesModal({
                   toast("Історію видалено з вибраного")
                 }}
               >
-                <Icon n="star" s={16} fill />
+                <Icon n="star" s="sm" fill />
               </IconButton>
             </div>
           )
