@@ -1,3 +1,4 @@
+import { MenuItem, MenuList, MenuTitle } from "../components/Menu"
 import { Segmented } from "../components/Segmented"
 import { LinkButton } from "../components/LinkButton"
 import { Button } from "../components/Button"
@@ -377,28 +378,26 @@ export default function Media({
                         onClose={() => setSubMenu(false)}
                         className="submenu"
                       >
-                        <div className="pop-t">Субтитри</div>
-                        <div className="pop-list" role="radiogroup" aria-label="Субтитри">
+                        <MenuTitle>Субтитри</MenuTitle>
+                        <MenuList role="radiogroup" aria-label="Субтитри">
                           {([
                             ["off", "Вимкнені"],
                             ["uk", "Українська"],
                             ["en", "English"],
                           ] as const).map(([k, v]) => (
-                            <button
+                            <MenuItem
                               key={k}
-                              role="radio"
-                              aria-checked={sub === k}
-                              className={sub === k ? "on" : ""}
+                              kind="radio"
+                              checked={sub === k}
                               onClick={() => {
                                 setSub(k)
                                 setSubMenu(false)
                               }}
                             >
-                              <span className="radio" />
                               {v}
-                            </button>
+                            </MenuItem>
                           ))}
-                        </div>
+                        </MenuList>
                       </Popover>
                     </span>
                   )}

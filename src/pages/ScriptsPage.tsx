@@ -5,6 +5,7 @@ import { Select } from "../components/Select"
 import { Segmented } from "../components/Segmented"
 import { Checkbox } from "../components/Checkbox"
 import { Input, Textarea } from "../components/Field"
+import { MenuItem, MenuList } from "../components/Menu"
 import { IconButton } from "../components/IconButton"
 import { LinkButton } from "../components/LinkButton"
 import { Icon, Modal, Popover, toast } from "../ui"
@@ -191,11 +192,9 @@ export function ScriptsPage(p: Props) {
                   <span aria-hidden>⋯</span>
                 </IconButton>
                 <Popover open={menu} onClose={() => setMenu(false)} className="sc-menu">
-                  <div className="pop-list" role="menu">
+                  <MenuList role="menu">
                     {p.canScript && (
-                      <button
-                        type="button"
-                        role="menuitem"
+                      <MenuItem
                         onClick={() => {
                           setMenu(false)
                           startFrom(open)
@@ -203,11 +202,9 @@ export function ScriptsPage(p: Props) {
                       >
                         <Icon n="spark" s={16} />
                         Створити новий на основі
-                      </button>
+                      </MenuItem>
                     )}
-                    <button
-                      type="button"
-                      role="menuitem"
+                    <MenuItem
                       onClick={() => {
                         setMenu(false)
                         navigator.clipboard?.writeText(open.body)
@@ -216,11 +213,9 @@ export function ScriptsPage(p: Props) {
                     >
                       <Icon n="copy" s={16} />
                       Копіювати текст
-                    </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className="is-danger"
+                    </MenuItem>
+                    <MenuItem
+                      danger
                       onClick={() => {
                         setMenu(false)
                         setConfirmDel(true)
@@ -228,8 +223,8 @@ export function ScriptsPage(p: Props) {
                     >
                       <Icon n="trash" s={16} />
                       Видалити
-                    </button>
-                  </div>
+                    </MenuItem>
+                  </MenuList>
                 </Popover>
               </div>
             </div>

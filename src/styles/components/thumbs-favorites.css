@@ -1,7 +1,6 @@
 /* ---------- превʼю, квадратні чекбокси, обране, теги ---------- */
-.cb span, .box { border-radius: var(--radius-xs); border-width: var(--border-width-thick); }
+.cb span { border-radius: var(--radius-xs); border-width: var(--border-width-thick); }
 .cb span { width: var(--space-4); height: var(--space-4); }
-.box { width: var(--space-4); height: var(--space-4); }
 .thumb { position: relative; margin: var(--space-3) 0; width: var(--thumb-width); height: var(--thumb-height); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface-3); align-self: start; flex: none; }
 .thumb img, .stage .poster { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumb img { transition: transform var(--duration-slow); } .thumb:hover img { transform: scale(1.05); }

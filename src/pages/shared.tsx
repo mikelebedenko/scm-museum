@@ -2,6 +2,7 @@ import { FilterButton } from "../components/FilterButton"
 import { Button } from "../components/Button"
 import { Chip } from "../components/Chip"
 import { Input } from "../components/Field"
+import { MenuItem, MenuList, MenuTitle } from "../components/Menu"
 import { useState } from "react"
 import { useActions, useMe } from "../store"
 import { Icon, Popover } from "../ui"
@@ -40,24 +41,22 @@ export function TagPicker({
         <Icon n="plus" s={11} />
       </Chip>
       <Popover open={open} onClose={() => setOpen(false)} className="tagpop">
-        <div className="pop-t">Мої теги</div>
-        <div className="pop-list">
+        <MenuTitle>Мої теги</MenuTitle>
+        <MenuList>
           {data.tags.length === 0 && (
             <p className="muted sm">Тегів ще немає — створіть перший нижче.</p>
           )}
           {data.tags.map((t) => (
-            <button
+            <MenuItem
               key={t.id}
-              className={assigned.includes(t.id) ? "on" : ""}
+              kind="check"
+              checked={assigned.includes(t.id)}
               onClick={() => a.toggleAssign(storyId, t.id)}
             >
-              <span className="box">
-                {assigned.includes(t.id) && <Icon n="check" s={11} />}
-              </span>
               {t.name}
-            </button>
+            </MenuItem>
           ))}
-        </div>
+        </MenuList>
         <div className="pop-new">
           <Input
             placeholder="Новий тег…"
@@ -136,40 +135,36 @@ export function TagFilter({
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <div className="pop-list tall">
+        <MenuList tall>
           {data.tags.filter((t) =>
             t.name.toLowerCase().includes(q.toLowerCase()),
-          ).length > 0 && <div className="pop-t">Мої</div>}
+          ).length > 0 && <MenuTitle>Мої</MenuTitle>}
           {data.tags
             .filter((t) => t.name.toLowerCase().includes(q.toLowerCase()))
             .map((t) => (
-              <button
+              <MenuItem
                 key={t.id}
-                className={sel.includes(`my:${t.id}`) ? "on" : ""}
+                kind="check"
+                checked={sel.includes(`my:${t.id}`)}
                 onClick={() => toggle(`my:${t.id}`)}
               >
-                <span className="box">
-                  {sel.includes(`my:${t.id}`) && <Icon n="check" s={11} />}
-                </span>
                 {t.name}
-              </button>
+              </MenuItem>
             ))}
-          <div className="pop-t">Системні</div>
+          <MenuTitle>Системні</MenuTitle>
           {SYSTEM_TAGS.filter((t) =>
             t.toLowerCase().includes(q.toLowerCase()),
           ).map((t) => (
-            <button
+            <MenuItem
               key={t}
-              className={sel.includes(t) ? "on" : ""}
+              kind="check"
+              checked={sel.includes(t)}
               onClick={() => toggle(t)}
             >
-              <span className="box">
-                {sel.includes(t) && <Icon n="check" s={11} />}
-              </span>
               {t}
-            </button>
+            </MenuItem>
           ))}
-        </div>
+        </MenuList>
       </Popover>
     </span>
   )
@@ -195,21 +190,19 @@ export function LangFilter({
         <Icon n="down" s={12} />
       </FilterButton>
       <Popover open={open} onClose={() => setOpen(false)} className="tagpop">
-        <div className="pop-t">Мова оригінального мовлення</div>
-        <div className="pop-list">
+        <MenuTitle>Мова оригінального мовлення</MenuTitle>
+        <MenuList>
           {Object.entries(LANG).map(([k, v]) => (
-            <button
+            <MenuItem
               key={k}
-              className={sel.includes(k) ? "on" : ""}
+              kind="check"
+              checked={sel.includes(k)}
               onClick={() => toggle(k)}
             >
-              <span className="box">
-                {sel.includes(k) && <Icon n="check" s={11} />}
-              </span>
               {v}
-            </button>
+            </MenuItem>
           ))}
-        </div>
+        </MenuList>
       </Popover>
     </span>
   )
