@@ -74,7 +74,6 @@
 
 .side-top { justify-content: space-between; align-items: center; }
 .side.is-rail .side-top { justify-content: center; }
-.side-title { font: var(--type-h4); }
 
 /* згорнута права панель — вузька «рейка» з іконкою поза карткою, як зліва */
 .shell.lib-off { grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--sidebar-rail-width); }
