@@ -1,10 +1,17 @@
+import { useSyncExternalStore } from "react"
 import { Logo } from "./components/Logo"
 import { StoreProvider } from "./store"
 import { Toasts } from "./ui"
 import Search from "./pages/Search"
 import { Showcase } from "@scm/platform/components/Showcase"
 
+const onHashChange = (notify: () => void) => {
+  addEventListener("hashchange", notify)
+  return () => removeEventListener("hashchange", notify)
+}
+
 function Shell() {
+  const hash = useSyncExternalStore(onHashChange, () => location.hash)
   return (
     <div className="app">
       <header className="top">
@@ -17,7 +24,7 @@ function Shell() {
         </div>
       </header>
       <main className="page">
-        {location.hash === "#/tokens" ? <Showcase product="SCM.Museum" /> : <Search />}
+        {hash === "#/tokens" ? <Showcase product="SCM.Museum" /> : <Search />}
       </main>
     </div>
   )
