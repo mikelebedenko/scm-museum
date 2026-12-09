@@ -100,10 +100,7 @@
 @media (prefers-reduced-motion: reduce) { .mpanel.inline .player.audio.playing .avis i { animation: none; transform: scaleY(.8); } }
 
 /* мова текстової історії: тихий перемикач прямо над текстом */
-.text-lang { display: flex; gap: var(--space-5); margin-bottom: var(--space-4); border-bottom: var(--border-width) solid var(--color-border); }
-.text-lang button { height: var(--control-md); margin-bottom: calc(var(--border-width) * -1); border-bottom: var(--border-width-thick) solid transparent; color: var(--color-text-subtle); font-size: var(--fs-md); font-weight: var(--fw-medium); }
-.text-lang button:hover { color: var(--color-text); }
-.text-lang button[aria-pressed="true"] { border-bottom-color: var(--color-text); color: var(--color-text); }
+.text-lang { width: fit-content; margin-bottom: var(--space-4); }
 
 /* одна ліва лінія: назва в шапці, плеєр, дані, опис і текст */
 .drawer .mpanel.inline .mtitle, .drawer .mpanel.inline .mright.is-text { padding-inline: 0; }

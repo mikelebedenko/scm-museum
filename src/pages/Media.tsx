@@ -479,18 +479,17 @@ export default function Media({
               </div>
             )}
             {textual && (
-              <div className="text-lang" role="group" aria-label="Мова тексту">
-                {(
-                  [
-                    ["uk", m.lang === "uk" ? "Оригінал українською" : "Переклад українською"],
-                    ["en", m.lang === "en" ? "Original in English" : "English"],
-                  ] as const
-                ).map(([k, label]) => (
-                  <button key={k} type="button" aria-pressed={trLang === k} onClick={() => setTrLang(k)}>
-                    {label}
-                  </button>
-                ))}
-              </div>
+              <Segmented
+                className="text-lang"
+                tone="neutral"
+                aria-label="Мова тексту"
+                value={trLang}
+                onChange={setTrLang}
+                options={[
+                  { value: "uk", label: m.lang === "uk" ? "Оригінал українською" : "Переклад українською" },
+                  { value: "en", label: m.lang === "en" ? "Original in English" : "English" },
+                ]}
+              />
             )}
               <div className="trans" lang={trLang} hidden={!textual && trHidden}>
                 {m.segments.map((s, i) => (
