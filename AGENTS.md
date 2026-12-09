@@ -18,7 +18,7 @@ React 19 + Vite + Tailwind CSS v4 (Ukrainian-language oral-history research work
 
 ## Shared core `@scm/platform`
 
-Private repo `mikelebedenko/scm-platform`, pinned by tag in package.json (sources, no build). Do not copy tokens/base/shell/ui/tooltips/UI-kit locally — change them in the core and bump the tag. Install needs a GitHub token via `git config url.insteadOf` (Vercel `installCommand` in `vercel.json`, CI step); Vercel env `PLATFORM_TOKEN`, GitHub Actions secret `SCM_PLATFORM`; never commit it.
+Private repo `mikelebedenko/scm-platform`, pinned by tag in package.json (sources, no build). Do not copy tokens/base/shell/ui/tooltips/UI-kit locally — change them in the core and bump the tag (`pnpm platform:bump` takes the latest tag, installs and runs `pnpm check`; `--check` only reports). Install needs a GitHub token via `git config url.insteadOf` (Vercel `installCommand` in `vercel.json`, CI step); Vercel env `PLATFORM_TOKEN`, GitHub Actions secret `SCM_PLATFORM`; never commit it.
 
 ## Styling
 

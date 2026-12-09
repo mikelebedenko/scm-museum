@@ -10,7 +10,8 @@
     "format": "oxfmt",
     "lint:tokens": "node node_modules/@scm/platform/scripts/check-tokens.mjs --app",
     "typecheck": "tsc --noEmit",
-    "check": "pnpm typecheck && pnpm lint:tokens && pnpm build"
+    "check": "pnpm typecheck && pnpm lint:tokens && pnpm build",
+    "platform:bump": "node scripts/platform-bump.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
