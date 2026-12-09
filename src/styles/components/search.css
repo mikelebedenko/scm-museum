@@ -31,7 +31,6 @@
 /* ритм і вигляд полів форми */
 .sc-params-grid { gap: var(--space-4); }
 .sc-field > span { font-size: var(--fs-sm); }
-.sc-field .seg2.lib-seg { padding: var(--space-1); border: var(--border-width) solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--field-bg); }
 .sc-steps { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .sc-steps li { display: grid; grid-template-columns: var(--space-4) var(--space-5) minmax(0, 1fr) var(--control-sm); align-items: center; gap: var(--space-2); border-radius: var(--radius-md); }
 .sc-steps li.is-over { box-shadow: var(--shadow-underline); }
@@ -39,7 +38,6 @@
 .sc-step-n { min-width: var(--count-min-width); color: var(--color-text-subtle); font: var(--type-body-sm); text-align: right; }
 
 .sc-filters { gap: var(--space-3); }
-.sc-field .seg2.lib-seg button { border-radius: calc(var(--radius-md) - var(--space-1)); }
 
 /* підсумкові правки форми: тихіший блок фільтрів, поля без темного фону, кнопки завжди на видноті */
 .sc-filters { margin-top: var(--space-1); padding-top: var(--space-3); border-top: var(--border-width) solid var(--color-border); }

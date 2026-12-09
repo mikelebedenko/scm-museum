@@ -106,15 +106,6 @@
 .lib-detail { display: grid; gap: var(--space-3); align-content: start; }
 .lib-detail h3 { font: var(--type-h3); }
 
-/* фільтри списку історій */
-.lib-seg { display: flex; width: 100%; }
-.lib-seg button { flex: 1; justify-content: center; }
-
-/* сегментований перемикач типу: суцільна доріжка, без роздільників */
-.lib-seg { gap: var(--space-1); padding: var(--space-1); border: 0; border-radius: var(--radius-pill); background: var(--color-surface-2); overflow: visible; }
-.lib-seg button { height: var(--control-sm); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); font-size: var(--fs-md); transition: var(--duration-base); }
-.lib-seg button:hover:not(.on) { background: var(--color-surface-3); color: var(--color-text); }
-
 /* меню бібліотеки: просторіші рядки, без стрілок */
 .lib-menu { gap: var(--space-1); }
 .lib-menu button { height: var(--control-xl); gap: var(--space-4); padding: 0 var(--space-4); font-size: var(--fs-lg); }
@@ -129,8 +120,7 @@
 
 /* тип + тема в одному ряду */
 .lib-filters { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
-.lib-filters .lib-seg { width: auto; flex: 1; min-width: 0; }
-.lib-filters .lib-seg button { padding: 0 var(--space-2); }
+.lib-filters .seg2 { --seg-button-padding-x: var(--space-2); width: auto; flex: 1; min-width: 0; }
 .lib-body .lnk { display: inline-flex; align-items: center; gap: var(--space-2); justify-self: start; padding: 0 var(--space-2); }
 
 /* різний вигляд карток за типом: відео — прев’ю, аудіо — іконка, текст — без зображення */

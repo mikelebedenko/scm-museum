@@ -160,7 +160,8 @@ export default function Media({
 
   const langSwitch = (
     <Segmented
-      className="lib-seg tr-lang"
+      tone="neutral"
+      className="tr-lang"
       aria-label="Мова тексту"
       value={trLang}
       onChange={setTrLang}

@@ -398,7 +398,8 @@ export function ScriptsPage(p: Props) {
           <div className="sc-field">
             <span>Стать спікерів</span>
             <Segmented
-              className="lib-seg"
+              wide
+              shape="field"
               aria-label="Стать спікерів"
               value={params.gender}
               onChange={(v) => setP("gender", v)}

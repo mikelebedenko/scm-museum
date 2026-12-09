@@ -131,7 +131,7 @@ export function LibPanel(p: Props) {
       <>
         <div className="lib-filters">
           <Segmented
-            className="lib-seg"
+            wide
             aria-label="Тип матеріалів"
             value={type}
             onChange={setType}

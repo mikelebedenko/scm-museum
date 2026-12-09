@@ -19,8 +19,6 @@
 .tr-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3) 0 var(--space-4); }
 .tr-head h4 { font: var(--type-label); }
 .mtags { margin-top: var(--space-3); }
-.lib-seg.tr-lang { flex: none; width: auto; margin-left: auto; }
-/* нейтральний вибір мови, щоб не сперечався з головною дією */
-.lib-seg.tr-lang button.on { background: var(--color-surface-3); color: var(--color-text); }
+.tr-lang { margin-left: auto; }
 
 .mpanel.inline .mright.is-text .tr-head { padding-inline: 0; }
