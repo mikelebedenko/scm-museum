@@ -21,7 +21,7 @@ import {
   thumbUrl,
 } from "../data"
 import { fmt } from "../lib"
-import { CiteButton, TagPicker, UserTagChips } from "./shared"
+import { CiteButton, QuoteAddButton, TagPicker, UserTagChips } from "./shared"
 
 const SPEEDS = [0.5, 1, 1.5, 2]
 /** Скільки системних тегів видно до «+N». */
@@ -507,7 +507,12 @@ export default function Media({
                       {!textual && <time>{fmt(s.s)}</time>}
                       <span>{s[trLang]}</span>
                     </button>
-                    {s.who !== "Інтерв’юер" && <CiteButton m={m} text={s[trLang]} a={s.s} b={s.e} />}
+                    {s.who !== "Інтерв’юер" && (
+                      <span className="tl-acts">
+                        <QuoteAddButton m={m} text={s[trLang]} a={s.s} b={s.e} />
+                        <CiteButton m={m} text={s[trLang]} a={s.s} b={s.e} />
+                      </span>
+                    )}
                   </div>
                 ))}
               </div>

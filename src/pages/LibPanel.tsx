@@ -6,7 +6,8 @@ import { IconButton } from "../components/IconButton"
 import { LinkButton } from "../components/LinkButton"
 import { Icon, Tip, toast, type IconName } from "../ui"
 import Media from "./Media"
-import { LibFilter, NO_FILTER } from "./shared"
+import { LibFilter, NO_FILTER, TagPicker, UserTagChips } from "./shared"
+import { download, quotesCsv, quotesDoc } from "../exportQuotes"
 import { Chip } from "../components/Chip"
 import { useActions, useMe, useStore } from "../store"
 import {
@@ -14,6 +15,7 @@ import {
   stories,
   story,
   storyMedia,
+  mat,
   storyCover,
   genreOf,
   type Material,
@@ -25,6 +27,7 @@ type Nav =
   | { v: "all" }
   | { v: "favs" }
   | { v: "tags" }
+  | { v: "quotes" }
   | { v: "tag"; id: string }
   | { v: "play"; id: string; text: boolean; t?: number; e?: number; prev: Nav }
 
@@ -343,6 +346,52 @@ export function LibPanel(p: Props) {
         <LinkButton onClick={p.onManageTags}>Керувати тегами</LinkButton>
       </>
     )
+  } else if (nav.v === "quotes") {
+    title = "Цитати"
+    const qs = data.quotes
+    const when = (q: (typeof qs)[number]) => (mat(q.mid).kind === "text" ? "" : q.b > q.a ? `${fmt(q.a)}–${fmt(q.b)}` : fmt(q.a))
+    body =
+      qs.length === 0 ? (
+        <p className="lib-hint">У збірці ще немає цитат. Додавайте їх кнопкою «+» біля цитати в результатах пошуку або в транскрипті.</p>
+      ) : (
+        <>
+          <div className="q-tools">
+            <Button size="sm" onClick={() => download("збірка-цитат.csv", "text/csv", quotesCsv(qs, data.tags, data.assign))}>
+              <Icon n="download" s="sm" />
+              CSV для Excel
+            </Button>
+            <Button size="sm" onClick={() => download("збірка-цитат.doc", "application/msword", quotesDoc(qs, data.tags, data.assign))}>
+              <Icon n="download" s="sm" />
+              Word
+            </Button>
+          </div>
+          <ul className="q-list">
+            {qs.map((q) => {
+              const m = mat(q.mid)
+              return (
+                <li key={q.id} className="q-card">
+                  <p
+                    className="q-text"
+                    onClick={() =>
+                      setStack((s) => [...s, { v: "play", id: q.mid, text: m.kind === "text", t: q.a, e: q.b, prev: nav }])
+                    }
+                  >
+                    «{q.text}»
+                  </p>
+                  <div className="q-meta">{[m.speaker, m.recorded, when(q)].filter(Boolean).join(" · ")}</div>
+                  <div className="q-foot">
+                    <UserTagChips storyId={q.id} removable />
+                    <TagPicker storyId={q.id} />
+                    <IconButton size="sm" className="q-del" aria-label="Прибрати зі збірки" onClick={() => act.removeQuote(q.id)}>
+                      <Icon n="trash" s="sm" />
+                    </IconButton>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </>
+      )
   } else if (nav.v === "tag") {
     const t = data.tags.find((x) => x.id === nav.id)
     title = t?.name ?? "Тег"
@@ -362,6 +411,7 @@ export function LibPanel(p: Props) {
       : [
           { icon: "grid", label: "Всі історії", run: () => railGo({ v: "all" }) },
           { icon: "star", label: "Вибрані історії", run: () => railGo({ v: "favs" }) },
+          { icon: "chat", label: "Цитати", run: () => railGo({ v: "quotes" }) },
           { icon: "tag", label: "Список тегів", run: () => railGo({ v: "tags" }) },
         ]
     return (
@@ -438,6 +488,7 @@ export function LibPanel(p: Props) {
                     <NavItem icon="grid" label="Всі історії" count={allIds.length} to={{ v: "all" }} />
                     <hr className="lib-sep" />
                       <NavItem icon="star" label="Вибрані історії" count={favIds.length} to={{ v: "favs" }} />
+                    <NavItem icon="chat" label="Цитати" count={data.quotes.length} to={{ v: "quotes" }} />
                     <NavItem icon="tag" label="Список тегів" to={{ v: "tags" }} />
                 </nav>
               </>

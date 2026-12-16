@@ -16,6 +16,7 @@ import type {
   Role,
   Script,
   ScriptParams,
+  Quote,
 } from "./types"
 import { permsOf } from "./types"
 import { uid, now, search, makeAnswer, makeScript } from "./lib"
@@ -53,6 +54,7 @@ const emptyData = (): UserData => ({
   ratings: {},
   answerRatings: {},
   scripts: [],
+  quotes: [],
 })
 const ago = (min: number) => new Date(Date.now() - min * 60000).toISOString()
 
@@ -257,6 +259,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         Object.values(saved.data).forEach((d) => {
           // На старті показуємо каталог; збережені чати лишаються доступними в історії.
           d.active = null
+          d.quotes ??= []
           d.favs = Array.from(
             new Set(
               d.favs
@@ -404,6 +407,24 @@ export function useActions() {
           actor,
           story(storyId).title,
         )
+      }),
+    toggleQuote: (q: Pick<Quote, "mid" | "a" | "b" | "text">) =>
+      update((s) => {
+        const d = D(s)
+        const i = d.quotes.findIndex((x) => x.mid === q.mid && x.a === q.a && x.b === q.b)
+        if (i >= 0) {
+          delete d.assign[d.quotes[i].id]
+          d.quotes.splice(i, 1)
+        } else d.quotes.push({ ...q, id: `q${uid()}`, created: now() })
+        addLog(s, i >= 0 ? "Видалення цитати зі збірки" : "Додавання цитати до збірки", "ok", actor, mat(q.mid).title)
+      }),
+    removeQuote: (id: string) =>
+      update((s) => {
+        const d = D(s)
+        const q = d.quotes.find((x) => x.id === id)
+        d.quotes = d.quotes.filter((x) => x.id !== id)
+        delete d.assign[id]
+        if (q) addLog(s, "Видалення цитати зі збірки", "ok", actor, mat(q.mid).title)
       }),
     createTag: (name: string, id = uid()) => {
       update((s) => {

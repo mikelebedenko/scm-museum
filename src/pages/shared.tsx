@@ -209,3 +209,28 @@ export function CiteButton({ m, text, a, b, className = "" }: { m: Material; tex
     </span>
   )
 }
+
+/** «До збірки»: додає цитату до збірки дослідника або прибирає її звідти. */
+export function QuoteAddButton({ m, text, a, b }: { m: Material; text: string; a: number; b: number }) {
+  const { data } = useMe()
+  const act = useActions()
+  const on = data.quotes.some((q) => q.mid === m.id && q.a === a && q.b === b)
+  const label = on ? "Прибрати зі збірки цитат" : "Додати до збірки цитат"
+  return (
+    <span className="tipw cite-tip" data-tip={label}>
+      <IconButton
+        size="sm"
+        className="cite"
+        active={on}
+        aria-label={label}
+        aria-pressed={on}
+        onClick={() => {
+          act.toggleQuote({ mid: m.id, a, b, text })
+          toast(on ? "Цитату прибрано зі збірки" : "Цитату додано до збірки")
+        }}
+      >
+        <Icon n={on ? "check" : "plus"} s="sm" />
+      </IconButton>
+    </span>
+  )
+}

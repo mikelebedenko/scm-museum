@@ -100,6 +100,15 @@ export interface UserTag {
   id: string
   name: string
 }
+/** Цитата у збірці дослідника: фрагмент матеріалу (початок і кінець у секундах) разом з текстом на момент додавання. Теги — у UserData.assign за id цитати. */
+export interface Quote {
+  id: string
+  mid: string
+  a: number
+  b: number
+  text: string
+  created: string
+}
 export interface UserData {
   chats: Chat[]
   active: string | null
@@ -109,6 +118,7 @@ export interface UserData {
   ratings: Record<string, "rel" | "irrel">
   answerRatings: Record<string, "useful" | "useless">
   scripts: Script[]
+  quotes: Quote[]
 }
 export interface Settings {
   timeoutMin: number
