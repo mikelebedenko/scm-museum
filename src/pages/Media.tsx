@@ -21,7 +21,7 @@ import {
   thumbUrl,
 } from "../data"
 import { fmt } from "../lib"
-import { TagPicker, UserTagChips } from "./shared"
+import { CiteButton, TagPicker, UserTagChips } from "./shared"
 
 const SPEEDS = [0.5, 1, 1.5, 2]
 /** Скільки системних тегів видно до «+N». */
@@ -493,20 +493,22 @@ export default function Media({
             )}
               <div className="trans" lang={trLang} hidden={!textual && trHidden}>
                 {m.segments.map((s, i) => (
-                  <button
-                    key={i}
-                    ref={i === idx ? cur : undefined}
-                    className={`tl ${textual ? "no-time" : ""} ${i === idx && !textual ? "cur" : ""} ${
-                      s.s >= t0 && e0 > t0 && s.e <= e0 ? "hit" : ""
-                    }`}
-                    onClick={() => {
-                      setT(s.s)
-                      setPlay(true)
-                    }}
-                  >
-                    {!textual && <time>{fmt(s.s)}</time>}
-                    <span>{s[trLang]}</span>
-                  </button>
+                  <div key={i} className="tl-row">
+                    <button
+                      ref={i === idx ? cur : undefined}
+                      className={`tl ${textual ? "no-time" : ""} ${i === idx && !textual ? "cur" : ""} ${
+                        s.s >= t0 && e0 > t0 && s.e <= e0 ? "hit" : ""
+                      }`}
+                      onClick={() => {
+                        setT(s.s)
+                        setPlay(true)
+                      }}
+                    >
+                      {!textual && <time>{fmt(s.s)}</time>}
+                      <span>{s[trLang]}</span>
+                    </button>
+                    {s.who !== "Інтерв’юер" && <CiteButton m={m} text={s[trLang]} a={s.s} b={s.e} />}
+                  </div>
                 ))}
               </div>
           </section>

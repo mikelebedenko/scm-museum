@@ -376,3 +376,4 @@
 /* джерела — останнє поле форми: список і кнопка під ним */
 .sc-page .sc-field .sc-add-source.btn { justify-self: start; height: var(--control-sm); min-height: var(--control-sm); margin-top: var(--space-1); padding-inline: var(--space-3); border: var(--border-width) dashed var(--color-border-strong); border-radius: var(--radius-pill); }
 .sc-page .sc-field .sc-add-source.btn:hover { border-color: var(--color-text-subtle); }
+.hitcard-cite { margin-left: auto; }

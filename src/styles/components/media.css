@@ -22,3 +22,10 @@
 .tr-lang { margin-left: auto; }
 
 .mpanel.inline .mright.is-text .tr-head { padding-inline: 0; }
+
+/* «Цитувати» біля рядка транскрипту: з’являється при наведенні або фокусі */
+.tl-row { position: relative; }
+.tl-row .tl { padding-right: calc(var(--control-sm) + var(--space-4)); }
+.tl-row .cite { position: absolute; top: var(--space-2); right: var(--space-2); opacity: 0; transition: opacity var(--duration-base); }
+.tl-row:hover .cite, .tl-row .cite:focus-visible { opacity: 1; }
+@media (hover: none) { .tl-row .cite { opacity: var(--opacity-quiet); } }

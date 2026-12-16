@@ -31,7 +31,7 @@ import {
   fragments,
 } from "../data"
 import { fmt, range, dShort, dt, plural } from "../lib"
-import { TagPicker, UserTagChips } from "./shared"
+import { CiteButton, TagPicker, UserTagChips } from "./shared"
 import { TagsModal } from "./Library"
 import type { Msg } from "../types"
 
@@ -228,6 +228,7 @@ export default function Search() {
                     {fmt(fragStart(r.f))} – {fmt(fragEnd(r.f))}
                   </button>
                   {!oneMaterial && <span className="hit-mat">{r.mm.title}</span>}
+                  <CiteButton className="hitcard-cite" m={r.mm} text={fragQuote(r.f)} a={fragStart(r.f)} b={fragEnd(r.f)} />
                 </div>
                 <p className="hit-quote" onClick={() => open(r)}>
                   «{fragQuote(r.f)}»

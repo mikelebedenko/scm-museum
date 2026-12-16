@@ -6,8 +6,9 @@ import { Input } from "../components/Field"
 import { MenuItem, MenuList, MenuTitle } from "../components/Menu"
 import { useState } from "react"
 import { useActions, useMe } from "../store"
-import { Icon, Popover } from "../ui"
-import { SYSTEM_TAGS, LANG } from "../data"
+import { Icon, Popover, toast } from "../ui"
+import { SYSTEM_TAGS, LANG, type Material } from "../data"
+import { citation } from "../lib"
 
 /** FR-30/33/34: створення, призначення та зняття власних тегів. */
 export function TagPicker({
@@ -177,5 +178,22 @@ export function LibFilter({
         {count > 0 && <LinkButton onClick={() => onChange(NO_FILTER)}>Скинути фільтри</LinkButton>}
       </Popover>
     </span>
+  )
+}
+
+/** «Цитувати»: копіює цитату разом із довідкою (ім’я, дата запису, таймкод, ID). */
+export function CiteButton({ m, text, a, b, className = "" }: { m: Material; text: string; a?: number; b?: number; className?: string }) {
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(citation(m, text, a, b))
+      toast("Цитату скопійовано разом із довідкою")
+    } catch {
+      toast("Не вдалося скопіювати цитату")
+    }
+  }
+  return (
+    <IconButton size="sm" className={`cite ${className}`.trim()} aria-label="Цитувати: копіювати із довідкою" onClick={copy}>
+      <Icon n="copy" s="sm" />
+    </IconButton>
   )
 }
