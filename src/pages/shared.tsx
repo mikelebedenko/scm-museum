@@ -192,8 +192,10 @@ export function CiteButton({ m, text, a, b, className = "" }: { m: Material; tex
     }
   }
   return (
-    <IconButton size="sm" className={`cite ${className}`.trim()} aria-label="Цитувати: копіювати із довідкою" onClick={copy}>
-      <Icon n="copy" s="sm" />
-    </IconButton>
+    <span className={`tipw cite-tip ${className}`.trim()} data-tip="Цитувати: копіювати з довідкою">
+      <IconButton size="sm" className="cite" aria-label="Цитувати: копіювати з довідкою" onClick={copy}>
+        <Icon n="copy" s="sm" />
+      </IconButton>
+    </span>
   )
 }

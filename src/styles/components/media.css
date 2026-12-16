@@ -23,9 +23,11 @@
 
 .mpanel.inline .mright.is-text .tr-head { padding-inline: 0; }
 
-/* «Цитувати» біля рядка транскрипту: з’являється при наведенні або фокусі */
+/* «Цитувати» біля рядка транскрипту: з’являється при наведенні або фокусі; підказка праворуч і під кнопкою, щоб не різалась прокруткою */
 .tl-row { position: relative; }
 .tl-row .tl { padding-right: calc(var(--control-sm) + var(--space-4)); }
-.tl-row .cite { position: absolute; top: var(--space-2); right: var(--space-2); opacity: 0; transition: opacity var(--duration-base); }
-.tl-row:hover .cite, .tl-row .cite:focus-visible { opacity: 1; }
-@media (hover: none) { .tl-row .cite { opacity: var(--opacity-quiet); } }
+.tl-row .cite-tip { position: absolute; top: var(--space-2); right: var(--space-2); opacity: 0; transition: opacity var(--duration-base); }
+.tl-row:hover .cite-tip, .tl-row .cite-tip:focus-within { opacity: 1; }
+@media (hover: none) { .tl-row .cite-tip { opacity: var(--opacity-quiet); } }
+.cite-tip:hover::after, .cite-tip:focus-within::after { left: auto; right: 0; transform: none; }
+.tl-row .cite-tip:hover::after, .tl-row .cite-tip:focus-within::after { bottom: auto; top: calc(100% + var(--space-2)); }
