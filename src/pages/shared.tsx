@@ -181,11 +181,21 @@ export function LibFilter({
   )
 }
 
-/** «Цитувати»: копіює цитату разом із довідкою (ім’я, дата запису, таймкод, ID). */
+/** «Цитувати»: копіює цитату разом із довідкою (ім’я, дата запису, таймкод, посилання на оригінал). */
 export function CiteButton({ m, text, a, b, className = "" }: { m: Material; text: string; a?: number; b?: number; className?: string }) {
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(citation(m, text, a, b))
+      const { plain, html } = citation(m, text, a, b)
+      if (typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
+        await navigator.clipboard.write([
+          new ClipboardItem({
+            "text/plain": new Blob([plain], { type: "text/plain" }),
+            "text/html": new Blob([html], { type: "text/html" }),
+          }),
+        ])
+      } else {
+        await navigator.clipboard.writeText(plain)
+      }
       toast("Цитату скопійовано разом із довідкою")
     } catch {
       toast("Не вдалося скопіювати цитату")

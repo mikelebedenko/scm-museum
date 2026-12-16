@@ -68,7 +68,7 @@ export function LibPanel(p: Props) {
 
   useEffect(() => {
     if (p.playReq)
-      setStack([{ v: "play", id: p.playReq.id, text: false, t: p.playReq.t, e: p.playReq.e, prev: { v: "menu" } }])
+      setStack([{ v: "play", id: p.playReq.id, text: materials.find((m) => m.id === p.playReq!.id)?.kind === "text", t: p.playReq.t, e: p.playReq.e, prev: { v: "menu" } }])
   }, [p.playReq])
   useEffect(() => {
     if (stack.length === 0) return

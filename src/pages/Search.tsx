@@ -29,6 +29,7 @@ import {
   story,
   RUBRICS,
   fragments,
+  materials,
 } from "../data"
 import { fmt, range, dShort, dt, plural } from "../lib"
 import { CiteButton, TagPicker, UserTagChips } from "./shared"
@@ -59,6 +60,24 @@ export default function Search() {
   const [playReq, setPlayReq] = useState<{ id: string; t: number; e: number; n: number } | null>(
     null,
   )
+  /* адреса #/m/<id>?t=<с>&e=<с> відкриває матеріал (на місці цитати) */
+  useEffect(() => {
+    const go = () => {
+      const m = /^#\/m\/([\w-]+)(?:\?(.*))?$/.exec(location.hash)
+      const mm = m && materials.find((x) => x.id === m[1])
+      if (!m || !mm) return
+      const q = new URLSearchParams(m[2] ?? "")
+      const t = Number(q.get("t") ?? 0) || 0
+      const e = Number(q.get("e") ?? 0) || 0
+      history.replaceState(null, "", location.pathname + location.search)
+      setView("chat")
+      setLibOpen(true)
+      setPlayReq({ id: mm.id, t, e: e > t ? e : t, n: Date.now() })
+    }
+    go()
+    addEventListener("hashchange", go)
+    return () => removeEventListener("hashchange", go)
+  }, [])
   const [favOnly, setFavOnly] = useState(false)
   const [tagsM, setTagsM] = useState(false)
   const status = state.settings.storyStatus

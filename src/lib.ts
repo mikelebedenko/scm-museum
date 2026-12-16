@@ -14,10 +14,25 @@ import type { Hit, ScriptParams } from "./types"
 export const uid = () => Math.random().toString(36).slice(2, 10)
 export const now = () => new Date().toISOString()
 export const pad = (n: number) => String(n).padStart(2, "0")
-/** Цитата зі довідкою для посилання: «текст» (ім’я, дата запису, таймкод, ID матеріалу). Для тексту таймкоду немає. */
+/** Адреса матеріалу: відкриває його вікно (для відео й аудіо — на потрібному місці, t і e в секундах). */
+export const materialUrl = (m: Material, a?: number, b?: number) => {
+  const base = `${location.origin}${location.pathname}#/m/${m.id}`
+  if (m.kind === "text" || a === undefined) return base
+  return `${base}?t=${Math.floor(a)}${b !== undefined && b > a ? `&e=${Math.ceil(b)}` : ""}`
+}
+const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!)
+
+/** Цитата з довідкою: «текст» (ім’я, дата запису, таймкод, оригінальне інтерв’ю). plain — звичайний текст із адресою; html — слова «оригінальне інтерв’ю» стають посиланням. */
 export const citation = (m: Material, text: string, a?: number, b?: number) => {
   const time = m.kind === "text" || a === undefined ? "" : b === undefined || b === a ? fmt(a) : `${fmt(a)}–${fmt(b)}`
-  return `«${text.trim()}» (${[m.speaker, `запис ${m.recorded}`, time, `ID ${m.id}`].filter(Boolean).join(", ")})`
+  const head = [m.speaker, `запис ${m.recorded}`, time].filter(Boolean)
+  const label = m.kind === "text" ? "оригінальний текст" : "оригінальне інтерв’ю"
+  const url = materialUrl(m, a, b)
+  const quote = text.trim()
+  return {
+    plain: `«${quote}» (${[...head, `${label}: ${url}`].join(", ")})`,
+    html: `«${escapeHtml(quote)}» (${[...head.map(escapeHtml), `<a href="${escapeHtml(url)}">${label}</a>`].join(", ")})`,
+  }
 }
 export const fmt = (s: number) => {
   s = Math.max(0, Math.floor(s))
