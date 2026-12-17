@@ -403,12 +403,15 @@ export function LibPanel(p: Props) {
                   >
                     «{q.text}»
                   </p>
-                  <div className="q-foot">
-                    <span className="q-meta">
-                      — <span className="q-who">{m.speaker}</span>
-                      {m.recorded && `, ${m.recorded}`}, {link}
-                    </span>
-                    {del}
+                  <div className="q-src">
+                    <div className="q-meta">
+                      — {m.speaker}
+                      {m.recorded && `, ${m.recorded}`}
+                    </div>
+                    <div className="q-foot">
+                      {link}
+                      {del}
+                    </div>
                   </div>
                 </li>
               )
