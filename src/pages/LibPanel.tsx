@@ -327,7 +327,7 @@ export function LibPanel(p: Props) {
     title = "Вибрані історії"
     body = storyRows(favIds, "Позначайте історії зірочкою — вони з’являться тут.")
   } else if (nav.v === "tags") {
-    title = "Список тегів"
+    title = "Мої теги"
     body = (
       <>
         {data.tags.length === 0 ? (
@@ -347,7 +347,7 @@ export function LibPanel(p: Props) {
       </>
     )
   } else if (nav.v === "quotes") {
-    title = "Цитати"
+    title = "Вибрані цитати"
     const qs = data.quotes
     const when = (q: (typeof qs)[number]) => (mat(q.mid).kind === "text" ? "" : q.b > q.a ? `${fmt(q.a)}–${fmt(q.b)}` : fmt(q.a))
     body =
@@ -410,8 +410,8 @@ export function LibPanel(p: Props) {
       : [
           { icon: "grid", label: "Всі історії", run: () => railGo({ v: "all" }) },
           { icon: "star", label: "Вибрані історії", run: () => railGo({ v: "favs" }) },
-          { icon: "chat", label: "Цитати", run: () => railGo({ v: "quotes" }) },
-          { icon: "tag", label: "Список тегів", run: () => railGo({ v: "tags" }) },
+          { icon: "chat", label: "Вибрані цитати", run: () => railGo({ v: "quotes" }) },
+          { icon: "tag", label: "Мої теги", run: () => railGo({ v: "tags" }) },
         ]
     return (
       <aside className="lib-rail" aria-label={panelName}>
@@ -487,8 +487,8 @@ export function LibPanel(p: Props) {
                     <NavItem icon="grid" label="Всі історії" count={allIds.length} to={{ v: "all" }} />
                     <hr className="lib-sep" />
                       <NavItem icon="star" label="Вибрані історії" count={favIds.length} to={{ v: "favs" }} />
-                    <NavItem icon="chat" label="Цитати" count={data.quotes.length} to={{ v: "quotes" }} />
-                    <NavItem icon="tag" label="Список тегів" to={{ v: "tags" }} />
+                    <NavItem icon="chat" label="Вибрані цитати" count={data.quotes.length} to={{ v: "quotes" }} />
+                    <NavItem icon="tag" label="Мої теги" to={{ v: "tags" }} />
                 </nav>
               </>
             ) : (
