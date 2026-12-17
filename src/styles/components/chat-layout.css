@@ -385,6 +385,8 @@
 .q-card { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--card-border); border-radius: var(--radius-lg); background: var(--card-bg); }
 .q-text { margin: 0; color: var(--color-text); cursor: pointer; font-size: var(--fs-base); line-height: var(--lh-relaxed); }
 .q-meta { color: var(--color-text-subtle); font-size: var(--fs-sm); }
+.q-who { color: var(--color-text-muted); }
+.q-count { color: var(--color-text-subtle); font-weight: var(--fw-regular); margin-left: var(--space-1); }
 .q-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .q-story { color: var(--color-text-muted); font-size: var(--fs-sm); }
 .q-del { margin-left: auto; }

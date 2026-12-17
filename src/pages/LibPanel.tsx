@@ -64,6 +64,7 @@ export function LibPanel(p: Props) {
   const act = useActions()
   const status = state.settings.storyStatus
   const [nav, setNav] = useState<Nav>({ v: "menu" })
+  const [delId, setDelId] = useState("")
   /* відкритий матеріал у drawer: відео, аудіо або текст */
   const [stack, setStack] = useState<Nav[]>([])
   const [type, setType] = useState<TypeFilter>("all")
@@ -378,12 +379,33 @@ export function LibPanel(p: Props) {
                   >
                     «{q.text}»
                   </p>
-                  <div className="q-meta">{[m.speaker, m.recorded, when(q)].filter(Boolean).join(" · ")}</div>
+                  <div className="q-meta">
+                    <span className="q-who">{m.speaker}</span>
+                    {[m.recorded, when(q)].filter(Boolean).map((x) => ` · ${x}`)}
+                  </div>
                   <div className="q-foot">
-                    <span className="q-story">Історія: {m.story}</span>
-                    <IconButton size="sm" className="q-del" aria-label="Прибрати зі збірки" onClick={() => act.removeQuote(q.id)}>
-                      <Icon n="trash" s="sm" />
-                    </IconButton>
+                    <span className="q-story">
+                      Історія: <LinkButton onClick={() => openKind(m.storyId, m.kind)}>{m.story}</LinkButton>
+                    </span>
+                    {delId === q.id ? (
+                      <Button
+                        size="sm"
+                        variant="danger"
+                        className="q-del"
+                        autoFocus
+                        onBlur={() => setDelId("")}
+                        onClick={() => {
+                          act.removeQuote(q.id)
+                          setDelId("")
+                        }}
+                      >
+                        Прибрати?
+                      </Button>
+                    ) : (
+                      <IconButton size="sm" className="q-del" aria-label="Прибрати зі збірки" onClick={() => setDelId(q.id)}>
+                        <Icon n="trash" s="sm" />
+                      </IconButton>
+                    )}
                   </div>
                 </li>
               )
@@ -498,6 +520,7 @@ export function LibPanel(p: Props) {
                     <Icon n="back" s="md" />
                   </IconButton>
                   <span>{title}</span>
+                  {nav.v === "quotes" && data.quotes.length > 0 && <span className="q-count">{data.quotes.length}</span>}
                   {crumbAction}
                   {collapseBtn}
                 </div>
