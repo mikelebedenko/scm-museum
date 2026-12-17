@@ -354,7 +354,7 @@ export function LibPanel(p: Props) {
     if (qs.length > 0)
       crumbAction = (
         <span className="tipw q-export" data-tip="Експорт у Word">
-          <Button size="sm" onClick={() => download("збірка-цитат.doc", "application/msword", quotesDoc(qs, data.tags, data.assign))}>
+          <Button onClick={() => download("збірка-цитат.doc", "application/msword", quotesDoc(qs, data.tags, data.assign))}>
             <Icon n="download" s="sm" />
             Експорт
           </Button>
