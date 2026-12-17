@@ -386,7 +386,6 @@ export function LibPanel(p: Props) {
                     </div>
                     <div className="q-foot">
                       <span className="q-story">
-                        <Icon n={TYPE_ICON[m.kind]} s="sm" />
                         <LinkButton onClick={() => openKind(m.storyId, m.kind)}>{m.story}</LinkButton>
                       </span>
                       {delId === q.id ? (
