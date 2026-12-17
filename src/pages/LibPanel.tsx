@@ -320,6 +320,7 @@ export function LibPanel(p: Props) {
 
   let title = "Бібліотека"
   let body: React.ReactNode = null
+  let crumbAction: React.ReactNode = null
   if (nav.v === "all") {
     title = "Всі історії"
     body = storyRows(allIds, "Історій немає.")
@@ -350,17 +351,20 @@ export function LibPanel(p: Props) {
     title = "Вибрані цитати"
     const qs = data.quotes
     const when = (q: (typeof qs)[number]) => (mat(q.mid).kind === "text" ? "" : q.b > q.a ? `${fmt(q.a)}–${fmt(q.b)}` : fmt(q.a))
+    if (qs.length > 0)
+      crumbAction = (
+        <span className="tipw q-export" data-tip="Експорт у Word">
+          <Button size="sm" onClick={() => download("збірка-цитат.doc", "application/msword", quotesDoc(qs, data.tags, data.assign))}>
+            <Icon n="download" s="sm" />
+            Експорт
+          </Button>
+        </span>
+      )
     body =
       qs.length === 0 ? (
         <p className="lib-hint">У збірці ще немає цитат. Додавайте їх кнопкою «+» біля цитати в результатах пошуку або в транскрипті.</p>
       ) : (
         <>
-          <div className="q-tools">
-            <Button size="sm" onClick={() => download("збірка-цитат.doc", "application/msword", quotesDoc(qs, data.tags, data.assign))}>
-              <Icon n="download" s="sm" />
-              Експорт у Word
-            </Button>
-          </div>
           <ul className="q-list">
             {qs.map((q) => {
               const m = mat(q.mid)
@@ -494,6 +498,7 @@ export function LibPanel(p: Props) {
                     <Icon n="back" s="md" />
                   </IconButton>
                   <span>{title}</span>
+                  {crumbAction}
                   {collapseBtn}
                 </div>
                 <div className="lib-body">{body}</div>

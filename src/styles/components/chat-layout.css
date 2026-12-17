@@ -379,7 +379,8 @@
 .hitcard-acts { display: flex; gap: var(--space-1); margin-left: auto; }
 
 /* збірка цитат */
-.q-tools { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); }
+.lib-crumb .q-export { margin-left: auto; }
+.lib-crumb .q-export + .lib-collapse { margin-left: 0; }
 .q-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
 .q-card { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--card-border); border-radius: var(--radius-lg); background: var(--card-bg); }
 .q-text { margin: 0; color: var(--color-text); cursor: pointer; font-size: var(--fs-base); line-height: var(--lh-relaxed); }
