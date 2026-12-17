@@ -396,3 +396,4 @@
 .q-del { margin-block: calc(var(--space-1) * -1); }
 .q-del { margin-left: auto; }
 .q-export:hover::after, .q-export:focus-within::after { top: calc(100% + var(--space-2)); bottom: auto; left: auto; right: 0; transform: none; white-space: nowrap; }
+.q-story .lnk { padding: 0; }
