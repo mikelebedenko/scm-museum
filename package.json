@@ -16,7 +16,7 @@
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "@scm/platform": "git+https://github.com/mikelebedenko/scm-platform.git#v0.18.14"
+    "@scm/platform": "git+https://github.com/mikelebedenko/scm-platform.git#v0.18.15"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
