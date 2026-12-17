@@ -379,34 +379,37 @@ export function LibPanel(p: Props) {
                   >
                     «{q.text}»
                   </p>
-                  <div className="q-meta">
-                    <span className="q-who">{m.speaker}</span>
-                    {[m.recorded, when(q)].filter(Boolean).map((x) => ` · ${x}`)}
-                  </div>
-                  <div className="q-foot">
-                    <span className="q-story">
-                      <Icon n={TYPE_ICON[m.kind]} s="sm" />
-                      <LinkButton onClick={() => openKind(m.storyId, m.kind)}>{m.story}</LinkButton>
-                    </span>
-                    {delId === q.id ? (
-                      <Button
-                        size="sm"
-                        variant="danger"
-                        className="q-del"
-                        autoFocus
-                        onBlur={() => setDelId("")}
-                        onClick={() => {
-                          act.removeQuote(q.id)
-                          setDelId("")
-                        }}
-                      >
-                        Прибрати?
-                      </Button>
-                    ) : (
-                      <IconButton size="sm" className="q-del" aria-label="Прибрати зі збірки" onClick={() => setDelId(q.id)}>
-                        <Icon n="trash" s="sm" />
-                      </IconButton>
-                    )}
+                  <div className="q-src">
+                    <div className="q-meta">
+                      <span className="q-who">{m.speaker}</span>
+                      {[m.recorded, when(q)].filter(Boolean).map((x) => ` · ${x}`)}
+                    </div>
+                    <div className="q-foot">
+                      <span className="q-story">
+                        <Icon n={TYPE_ICON[m.kind]} s="sm" />
+                        <LinkButton onClick={() => openKind(m.storyId, m.kind)}>{m.story}</LinkButton>
+                      </span>
+                      {delId === q.id ? (
+                        <Button
+                          size="sm"
+                          variant="danger"
+                          className="q-del"
+                          autoFocus
+                          onBlur={() => setDelId("")}
+                          onClick={() => {
+                            act.removeQuote(q.id)
+                            setDelId("")
+                          }}
+                        >
+                          Прибрати?
+                        </Button>
+                      ) : (
+                        <IconButton size="sm" className="q-del" aria-label="Прибрати зі збірки" onClick={() => setDelId(q.id)}>
+                          <Icon n="trash" s="sm" />
+                        </IconButton>
+                      )}
+                    </div>
+
                   </div>
                 </li>
               )
