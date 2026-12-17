@@ -391,8 +391,6 @@
 .q-story { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-muted); font-size: var(--fs-sm); min-width: 0; }
 .q-story .lnk { font-size: var(--fs-sm); }
 .q-card { gap: var(--space-3); }
-.q-src { display: grid; gap: var(--space-1); }
-.q-src .q-foot { gap: var(--space-1); }
 .q-del { margin-block: calc(var(--space-1) * -1); }
 .q-del { margin-left: auto; }
 .q-export:hover::after, .q-export:focus-within::after { top: calc(100% + var(--space-2)); bottom: auto; left: auto; right: 0; transform: none; white-space: nowrap; }

@@ -351,7 +351,6 @@ export function LibPanel(p: Props) {
   } else if (nav.v === "quotes") {
     title = "Вибрані цитати"
     const qs = data.quotes
-    const when = (q: (typeof qs)[number]) => (mat(q.mid).kind === "text" ? "" : q.b > q.a ? `${fmt(q.a)}–${fmt(q.b)}` : fmt(q.a))
     if (qs.length > 0)
       crumbAction = (
         <span className="tipw q-export" data-tip="Експорт у Word">
@@ -369,6 +368,31 @@ export function LibPanel(p: Props) {
           <ul className="q-list">
             {qs.map((q) => {
               const m = mat(q.mid)
+              const link = (
+                <span className="q-story">
+                  <LinkButton onClick={() => openKind(m.storyId, m.kind)}>{m.story}</LinkButton>
+                </span>
+              )
+              const del =
+                delId === q.id ? (
+                  <Button
+                    size="sm"
+                    variant="danger"
+                    className="q-del"
+                    autoFocus
+                    onBlur={() => setDelId("")}
+                    onClick={() => {
+                      act.removeQuote(q.id)
+                      setDelId("")
+                    }}
+                  >
+                    Прибрати?
+                  </Button>
+                ) : (
+                  <IconButton size="sm" className="q-del" aria-label="Прибрати зі збірки" onClick={() => setDelId(q.id)}>
+                    <Icon n="trash" s="sm" />
+                  </IconButton>
+                )
               return (
                 <li key={q.id} className="q-card">
                   <p
@@ -379,36 +403,12 @@ export function LibPanel(p: Props) {
                   >
                     «{q.text}»
                   </p>
-                  <div className="q-src">
-                    <div className="q-meta">
-                      <span className="q-who">{m.speaker}</span>
-                      {[m.recorded, when(q)].filter(Boolean).map((x) => ` · ${x}`)}
-                    </div>
-                    <div className="q-foot">
-                      <span className="q-story">
-                        <LinkButton onClick={() => openKind(m.storyId, m.kind)}>{m.story}</LinkButton>
-                      </span>
-                      {delId === q.id ? (
-                        <Button
-                          size="sm"
-                          variant="danger"
-                          className="q-del"
-                          autoFocus
-                          onBlur={() => setDelId("")}
-                          onClick={() => {
-                            act.removeQuote(q.id)
-                            setDelId("")
-                          }}
-                        >
-                          Прибрати?
-                        </Button>
-                      ) : (
-                        <IconButton size="sm" className="q-del" aria-label="Прибрати зі збірки" onClick={() => setDelId(q.id)}>
-                          <Icon n="trash" s="sm" />
-                        </IconButton>
-                      )}
-                    </div>
-
+                  <div className="q-foot">
+                    <span className="q-meta">
+                      — <span className="q-who">{m.speaker}</span>
+                      {m.recorded && `, ${m.recorded}`}, {link}
+                    </span>
+                    {del}
                   </div>
                 </li>
               )
