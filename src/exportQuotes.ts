@@ -7,7 +7,7 @@ type Row = { q: Quote; tags: string[] }
 const rows = (quotes: Quote[], tags: UserTag[], assign: Record<string, string[]>): Row[] =>
   quotes.map((q) => ({
     q,
-    tags: (assign[q.id] ?? []).map((id) => tags.find((t) => t.id === id)?.name).filter((x): x is string => !!x),
+    tags: (assign[mat(q.mid).storyId] ?? []).map((id) => tags.find((t) => t.id === id)?.name).filter((x): x is string => !!x),
   }))
 
 const time = (q: Quote) => {

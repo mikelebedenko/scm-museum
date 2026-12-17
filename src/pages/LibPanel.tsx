@@ -6,7 +6,7 @@ import { IconButton } from "../components/IconButton"
 import { LinkButton } from "../components/LinkButton"
 import { Icon, Tip, toast, type IconName } from "../ui"
 import Media from "./Media"
-import { LibFilter, NO_FILTER, TagPicker, UserTagChips } from "./shared"
+import { LibFilter, NO_FILTER } from "./shared"
 import { download, quotesCsv, quotesDoc } from "../exportQuotes"
 import { Chip } from "../components/Chip"
 import { useActions, useMe, useStore } from "../store"
@@ -380,8 +380,7 @@ export function LibPanel(p: Props) {
                   </p>
                   <div className="q-meta">{[m.speaker, m.recorded, when(q)].filter(Boolean).join(" · ")}</div>
                   <div className="q-foot">
-                    <UserTagChips storyId={q.id} removable />
-                    <TagPicker storyId={q.id} />
+                    <span className="q-story">Історія: {m.story}</span>
                     <IconButton size="sm" className="q-del" aria-label="Прибрати зі збірки" onClick={() => act.removeQuote(q.id)}>
                       <Icon n="trash" s="sm" />
                     </IconButton>
