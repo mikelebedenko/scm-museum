@@ -7,7 +7,7 @@ import { LinkButton } from "../components/LinkButton"
 import { Icon, Tip, toast, type IconName } from "../ui"
 import Media from "./Media"
 import { LibFilter, NO_FILTER } from "./shared"
-import { download, quotesCsv, quotesDoc } from "../exportQuotes"
+import { download, quotesDoc } from "../exportQuotes"
 import { Chip } from "../components/Chip"
 import { useActions, useMe, useStore } from "../store"
 import {
@@ -356,13 +356,9 @@ export function LibPanel(p: Props) {
       ) : (
         <>
           <div className="q-tools">
-            <Button size="sm" onClick={() => download("збірка-цитат.csv", "text/csv", quotesCsv(qs, data.tags, data.assign))}>
-              <Icon n="download" s="sm" />
-              CSV для Excel
-            </Button>
             <Button size="sm" onClick={() => download("збірка-цитат.doc", "application/msword", quotesDoc(qs, data.tags, data.assign))}>
               <Icon n="download" s="sm" />
-              Word
+              Експорт у Word
             </Button>
           </div>
           <ul className="q-list">
