@@ -25,7 +25,7 @@ const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 /** Цитата з довідкою: «текст» (ім’я, дата запису, таймкод, оригінальне інтерв’ю). plain — звичайний текст із адресою; html — слова «оригінальне інтерв’ю» стають посиланням. */
 export const citation = (m: Material, text: string, a?: number, b?: number) => {
   const time = m.kind === "text" || a === undefined ? "" : b === undefined || b === a ? fmt(a) : `${fmt(a)}–${fmt(b)}`
-  const head = [m.speaker, `запис ${m.recorded}`, time].filter(Boolean)
+  const head = [m.speaker?.trim(), m.recorded && `запис ${m.recorded}`, time].filter(Boolean) as string[]
   const label = m.kind === "text" ? "оригінальний текст" : "оригінальне інтерв’ю"
   const url = materialUrl(m, a, b)
   const quote = text.trim()

@@ -222,7 +222,7 @@ export function LibPanel(p: Props) {
     const heading = asText ? "Інтерв'ю або сторонній матеріал" : m.title
     const desc = asText
       ? "Текст розмови або матеріал від третьої сторони"
-      : `${m.speaker} · ${m.recorded}`
+      : [m.speaker, m.recorded].filter(Boolean).join(" · ")
     return (
       <article className={`lib-story is-${kind} is-mat ${current ? "selected" : ""}`}>
         <span className="lib-kind-ico lib-kind-ico-lg">
@@ -404,10 +404,9 @@ export function LibPanel(p: Props) {
                     «{q.text}»
                   </p>
                   <div className="q-src">
-                    <div className="q-meta">
-                      — {m.speaker}
-                      {m.recorded && `, ${m.recorded}`}
-                    </div>
+                    {(m.speaker || m.recorded) && (
+                      <div className="q-meta">— {[m.speaker, m.recorded].filter(Boolean).join(", ")}</div>
+                    )}
                     <div className="q-foot">
                       {link}
                       {del}
