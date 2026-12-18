@@ -1,6 +1,6 @@
 import type { Quote, UserTag } from "./types"
 import { mat } from "./data"
-import { citation, fmt, materialUrl } from "./lib"
+import { author, citation, fmt, materialUrl } from "./lib"
 
 type Row = { q: Quote; tags: string[] }
 
@@ -34,7 +34,7 @@ export function quotesCsv(quotes: Quote[], tags: UserTag[], assign: Record<strin
   const head = ["Цитата", "Респондент", "Дата запису", "Таймкод", "Матеріал", "Посилання", "Теги"]
   const body = rows(quotes, tags, assign).map(({ q, tags: t }) => {
     const m = mat(q.mid)
-    return [q.text, m.speaker, m.recorded, time(q), m.title, materialUrl(m, q.a, q.b), t.join(", ")]
+    return [q.text, author(m), m.recorded, time(q), m.title, materialUrl(m, q.a, q.b), t.join(", ")]
   })
   return "\ufeff" + [head, ...body].map((r) => r.map(cell).join(";")).join("\r\n")
 }

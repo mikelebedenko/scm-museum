@@ -23,9 +23,14 @@ export const materialUrl = (m: Material, a?: number, b?: number) => {
 const escapeHtml = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!)
 
 /** Цитата з довідкою: «текст» (ім’я, дата запису, таймкод, оригінальне інтерв’ю). plain — звичайний текст із адресою; html — слова «оригінальне інтерв’ю» стають посиланням. */
+/** Ім'я для цитати: для анонімних («Анонімний свідок», «Анонімна авторка») нічого не показуємо. */
+export const author = (m: Material) => {
+  const n = m.speaker?.trim() ?? ""
+  return /^анонім/i.test(n) ? "" : n
+}
 export const citation = (m: Material, text: string, a?: number, b?: number) => {
   const time = m.kind === "text" || a === undefined ? "" : b === undefined || b === a ? fmt(a) : `${fmt(a)}–${fmt(b)}`
-  const head = [m.speaker?.trim(), m.recorded && `запис ${m.recorded}`, time].filter(Boolean) as string[]
+  const head = [author(m), m.recorded && `запис ${m.recorded}`, time].filter(Boolean) as string[]
   const label = m.kind === "text" ? "оригінальний текст" : "оригінальне інтерв’ю"
   const url = materialUrl(m, a, b)
   const quote = text.trim()

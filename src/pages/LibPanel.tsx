@@ -20,7 +20,7 @@ import {
   genreOf,
   type Material,
 } from "../data"
-import { fmt, dt } from "../lib"
+import { author, fmt, dt } from "../lib"
 
 type Nav =
   | { v: "menu" }
@@ -404,8 +404,8 @@ export function LibPanel(p: Props) {
                     «{q.text}»
                   </p>
                   <div className="q-src">
-                    {(m.speaker || m.recorded) && (
-                      <div className="q-meta">— {[m.speaker, m.recorded].filter(Boolean).join(", ")}</div>
+                    {(author(m) || m.recorded) && (
+                      <div className="q-meta">— {[author(m), m.recorded].filter(Boolean).join(", ")}</div>
                     )}
                     <div className="q-foot">
                       {link}
