@@ -375,19 +375,22 @@ export function LibPanel(p: Props) {
               )
               const del =
                 delId === q.id ? (
-                  <Button
-                    size="sm"
-                    variant="danger"
-                    className="q-del"
-                    autoFocus
-                    onBlur={() => setDelId("")}
-                    onClick={() => {
-                      act.removeQuote(q.id)
-                      setDelId("")
-                    }}
-                  >
-                    Прибрати?
-                  </Button>
+                  <span className="q-del q-confirm" onKeyDown={(e) => e.key === "Escape" && setDelId("")}>
+                    <Button size="sm" onClick={() => setDelId("")}>
+                      Скасувати
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="danger"
+                      autoFocus
+                      onClick={() => {
+                        act.removeQuote(q.id)
+                        setDelId("")
+                      }}
+                    >
+                      Прибрати цитату
+                    </Button>
+                  </span>
                 ) : (
                   <IconButton size="sm" className="q-del" aria-label="Прибрати зі збірки" onClick={() => setDelId(q.id)}>
                     <Icon n="trash" s="sm" />
