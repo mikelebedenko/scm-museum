@@ -388,7 +388,7 @@ export function LibPanel(p: Props) {
                         setDelId("")
                       }}
                     >
-                      Прибрати цитату
+                      Прибрати
                     </Button>
                   </span>
                 ) : (
