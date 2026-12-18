@@ -221,7 +221,9 @@ export default function Search() {
                 first.kind === "video" ? "Відео" : first.kind === "audio" ? "Аудіо" : "Текст",
                 first.speaker,
                 `${rows.length} ${plural(rows.length, "фрагмент", "фрагменти", "фрагментів")}`,
-              ].join(" · ")}
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             </span>
           </div>
           <IconButton

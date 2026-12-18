@@ -439,7 +439,7 @@ export default function Media({
                         {textual ? "Текст" : m.kind === "video" ? "Відео" : "Аудіо"}
                       </span>
                     )}
-                    {m.speaker} · {m.recorded}
+                    {[m.speaker, m.recorded].filter(Boolean).join(" · ")}
                     {!textual && m.duration > 0 && ` · ${fmt(m.duration)}`}
                     {m.kind === "text" && m.readMin ? ` · ${m.readMin} хв читання` : ""}
                     {(!textual || m.lang === "ru") && ` · ${LANG[m.lang]}`}

@@ -185,7 +185,7 @@ export function makeScript(prompt: string, ids: string[], params?: ScriptParams)
             ? ""
             : `, ${range(fragStart(f), fragEnd(f))}`
         }.\n${
-          fragQuote(f) ? `${mat(f.mid).speaker}: «${fragQuote(f)}»` : ""
+          fragQuote(f) ? `${mat(f.mid).speaker ? `${mat(f.mid).speaker}: ` : ""}«${fragQuote(f)}»` : ""
         }\n`,
     )
     .join("")
